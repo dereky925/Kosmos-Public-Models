@@ -1,4 +1,11 @@
-# Kosmos Trees
+# Kosmos Public Models
+
+| Collection | Files |
+| --- | --- |
+| Vegetation | [Tree models](trees/) and the Godot viewer below |
+| Aviation | [AGM-84L Harpoon display model](harpoon/) · [GLB](harpoon/harpoon.glb) · [Blender generator](harpoon/build.py) |
+
+## Kosmos Trees
 
 A standalone Godot 4.8 stable Forward+ viewer and 336 GLB models. Explore 34 plants across 11 illustrative landscapes, or inspect 112 growth forms. The scenes include cultivated species and are intended for visual comparison.
 
