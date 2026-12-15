@@ -67,3 +67,9 @@ godot --resolution 1920x1080 --fixed-fps 60 --write-movie atlas.avi --quit-after
 | Japanese garden | Japanese black pine | [11.395 m](trees/blackpine_v0_0.glb) | [9.134 m](trees/blackpine_v1_0.glb) | [9.895 m](trees/blackpine_v2_0.glb) |
 | Japanese garden | Japanese cedar | [26.0 m](trees/sugi_v0_0.glb) | [19.76 m](trees/sugi_v1_0.glb) | [24.701 m](trees/sugi_v2_0.glb) |
 | Japanese garden | Flowering cherry | [8.505 m](trees/cherry_v0_0.glb) | [8.003 m](trees/cherry_v1_0.glb) | [7.363 m](trees/cherry_v2_0.glb) |
+
+## Ridge scene
+
+Press R to switch between the atlas and the forest hillside. The hillside uses 1,793 placements. Trees close to the camera use 3D branch and foliage geometry. On the slope, the viewer generates 15 transparent silhouettes from the highest-detail GLBs at startup. This replaces large, solid leaf clusters with the actual tree outlines at lower rendering cost. The distant silhouettes and their lighting are designed for the narrow camera arc. They will look flat from other angles.
+
+Run `godot --resolution 1920x1080 --disable-vsync res://Ridge.tscn -- --bench` for a 90-frame warm-up and a separate 360-frame ridge benchmark.

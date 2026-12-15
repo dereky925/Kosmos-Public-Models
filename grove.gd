@@ -204,7 +204,7 @@ func _ready():
         label.add_theme_color_override("font_shadow_color",Color(0,0,0,.5))
     canvas.visible=!gallery
     guide.visible=!film and !snap and !bench
-    guide.text="KOSMOS    /    FIELD ATLAS       ◀  ▶   Browse      Tab   View      Space   Pause      H   Hide"
+    guide.text="KOSMOS    /    FIELD ATLAS       ◀  ▶   Browse      Tab   View      R   Ridge      Space   Pause      H   Hide"
     var sky=Sky.new()
     var sky_mat=ProceduralSkyMaterial.new()
     sky_mat.sky_top_color=Color(.22,.47,.78)
@@ -241,7 +241,7 @@ func _ready():
     select(0)
     get_viewport().size_changed.connect(layout)
     layout()
-    print("ATLAS ",ids.size()," species ",get_viewport().size," ",RenderingServer.get_video_adapter_name())
+    print("ATLAS ",get_viewport().size," ",RenderingServer.get_video_adapter_name())
 
 func layout():
     var h=get_viewport().size.y
@@ -306,6 +306,7 @@ func _input(e):
         if e.button_index==MOUSE_BUTTON_WHEEL_DOWN: zoom=minf(2.,zoom*1.1)
     if e is InputEventKey and e.pressed and !e.echo:
         match e.keycode:
+            KEY_R: get_tree().change_scene_to_file("res://Ridge.tscn")
             KEY_TAB:
                 specimen=!specimen
                 select(ids.find(regions[scene][3].split(" ")[0])*3 if specimen else scene)
