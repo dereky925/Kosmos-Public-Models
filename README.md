@@ -2,6 +2,7 @@
 
 | Collection | Files |
 | --- | --- |
+| City | [91 models and previews](city/) · [Full city ZIP](https://github.com/dereky925/Kosmos-Public-Models/releases/download/city-v1.0.0/city-v1.0.0.zip) |
 | Vegetation | [Tree models](trees/) and the Godot viewer below |
 | Aviation | [AGM-84L Harpoon display model](harpoon/) · [GLB](harpoon/harpoon.glb) · [Blender generator](harpoon/build.py) |
 

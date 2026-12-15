@@ -1,0 +1,1276 @@
+[
+  {
+    "path": "architecture/LM10HudsonYards.glb",
+    "bytes": 2794296,
+    "sha256": "18bfc4e964430d878cf8a808b7a11cb7257b7d576cfb37823dc37d3d8ebbb4e2",
+    "triangles": 37652,
+    "xyz_m": [
+      89.445,
+      273.158,
+      54.7
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "architecture/LM15HudsonYards.glb",
+    "bytes": 5873476,
+    "sha256": "2202bbef2207fdee98e7101ac803f9d5568fc5de38a8810a75e32ba766ba2cb5",
+    "triangles": 77592,
+    "xyz_m": [
+      28.94,
+      138.807,
+      44.34
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "architecture/LM30HudsonYards.glb",
+    "bytes": 6156432,
+    "sha256": "f83cea6cf92c4a9edfbd980eb0a9111b8597e81551379fd2f21425fad0ba7ef5",
+    "triangles": 85620,
+    "xyz_m": [
+      62.729,
+      286.01,
+      49.403
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "architecture/LM35HudsonYards.glb",
+    "bytes": 5297508,
+    "sha256": "cde029fda2f7b46567d89bf269becde20736072130b2803bdb1cbe83fc597631",
+    "triangles": 70652,
+    "xyz_m": [
+      45.371,
+      309.3,
+      49.074
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "architecture/LM50HudsonYards.glb",
+    "bytes": 2777308,
+    "sha256": "157568c476e60095ee89fd093ea9c70c4c0b0ffbba946aed989f9182b9b3d05d",
+    "triangles": 37356,
+    "xyz_m": [
+      96.501,
+      282.285,
+      51.258
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "architecture/LM55HudsonYards.glb",
+    "bytes": 2893612,
+    "sha256": "6e563a0dc7a47764e5fcd7d5193937214eca1a6333e487e738906648e5743dab",
+    "triangles": 38840,
+    "xyz_m": [
+      45.281,
+      197.675,
+      49.18
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "architecture/LMCentralParkTower.glb",
+    "bytes": 3564224,
+    "sha256": "06d7c9101de4ecef08856d3a453e7c1ffcf839a9987afb833a1625148604e209",
+    "triangles": 47492,
+    "xyz_m": [
+      31.951,
+      429.89,
+      31.38
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "architecture/LMChryslerBuilding.glb",
+    "bytes": 12253928,
+    "sha256": "db38d2a0a0231dd9b81a7f2672c429080f1387e3c05d568c04a103c73ae28bb4",
+    "triangles": 175632,
+    "xyz_m": [
+      34.197,
+      71.873,
+      41.197
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "architecture/LMOneWorldTradeCenter.glb",
+    "bytes": 4721000,
+    "sha256": "a57609c30dbab0073eb251775d72198f560e89140c921946dba63a21bf4ca8d6",
+    "triangles": 67856,
+    "xyz_m": [
+      61.74,
+      478.911,
+      61.74
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "architecture/LMTheShed.glb",
+    "bytes": 5421352,
+    "sha256": "8d296f6c70dffa45431033af81c21806f331260d533a4ffb056de8a233725dbc",
+    "triangles": 73476,
+    "xyz_m": [
+      56.0,
+      47.46,
+      48.2
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "landmarks/ESBDetails.glb",
+    "bytes": 12311780,
+    "sha256": "8fde984acacd9bdda66fa729904fada7bd882d4f2538f9cebec1b9ca0d7a9dda",
+    "triangles": 173600,
+    "xyz_m": [
+      50.0,
+      118.064,
+      36.75
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "landmarks/LMVessel.glb",
+    "bytes": 221070484,
+    "sha256": "020aff411bee36a54808629468b76f33f6bd420d52cfd9546c7c070adf295a5e",
+    "triangles": 2046939,
+    "xyz_m": [
+      96.0,
+      47.08,
+      118.908
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": true
+  },
+  {
+    "path": "landmarks/LMVesselPaving.glb",
+    "bytes": 1006108,
+    "sha256": "c22e9656133abb9fd655deb96f4205b4ad88ffceeb6b4e8c3c88d78fe67e147f",
+    "triangles": 9306,
+    "xyz_m": [
+      85.0,
+      0.033,
+      106.454
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/instances/TSPerson00.glb",
+    "bytes": 1582116,
+    "sha256": "e39cecb43fe498697b401182f23c5bcfa34585c8d6bc4d503d8cb56c7a6773ce",
+    "triangles": 19262,
+    "xyz_m": [
+      0.714,
+      1.785,
+      0.756
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/instances/TSPerson01.glb",
+    "bytes": 1364900,
+    "sha256": "955298c1a5fb05b882d00f35f0c0a08dc4b2a0c796eca2e6b8e1da5938e35d82",
+    "triangles": 19574,
+    "xyz_m": [
+      0.587,
+      1.68,
+      0.373
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/instances/TSPerson02.glb",
+    "bytes": 1192716,
+    "sha256": "035e30795a69e64d7f94f05ecf12e3d9f190a84e060296eede79d2ed01a6757b",
+    "triangles": 19382,
+    "xyz_m": [
+      0.582,
+      1.785,
+      0.335
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/instances/TSPerson03.glb",
+    "bytes": 1440192,
+    "sha256": "04dd9f558455f6964947fd4830d05b5177111177bd837f485f15c2ec7d87a810",
+    "triangles": 19330,
+    "xyz_m": [
+      0.681,
+      1.785,
+      0.352
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/instances/TSPerson04.glb",
+    "bytes": 1099776,
+    "sha256": "3184cef205b5e69f0ede88042138d58a2e03011a7fc1f5e7c493f65e190fecdd",
+    "triangles": 19960,
+    "xyz_m": [
+      0.679,
+      1.785,
+      0.373
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/instances/TSPerson05.glb",
+    "bytes": 2207232,
+    "sha256": "e5c3910cee0d5a1ff6480907d4663a552e472cdbd953b4fa119f64024474803e",
+    "triangles": 18888,
+    "xyz_m": [
+      0.709,
+      1.785,
+      0.402
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/instances/TSPerson06.glb",
+    "bytes": 1470732,
+    "sha256": "540f10231bcf3c23f4e115707013cf6c2ef2c4118b5e4eddc288559e91803332",
+    "triangles": 19994,
+    "xyz_m": [
+      0.677,
+      1.785,
+      0.357
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/instances/TSPerson07.glb",
+    "bytes": 1613700,
+    "sha256": "75a0cdbc8ed7faa0588408935063f0de73376ff235ed09c92b311f5815a90262",
+    "triangles": 19228,
+    "xyz_m": [
+      0.827,
+      1.34,
+      1.044
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/instances/TSPerson08.glb",
+    "bytes": 1053828,
+    "sha256": "7263307ecd78f130136933dcc0346217224a2db80904010ef695515460498f72",
+    "triangles": 18808,
+    "xyz_m": [
+      0.545,
+      1.68,
+      0.301
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/instances/TSPerson09.glb",
+    "bytes": 1358644,
+    "sha256": "653aec48f813607c1be6d63e2b2923f3467aba8b7fff3a2f383c648bbfb4f473",
+    "triangles": 19284,
+    "xyz_m": [
+      0.621,
+      1.785,
+      0.377
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/instances/TSPerson10.glb",
+    "bytes": 1278112,
+    "sha256": "a6596c5af17cadb431aae2c0a5c316ded2614ba52e703dbb015556232b71132c",
+    "triangles": 19894,
+    "xyz_m": [
+      0.537,
+      1.68,
+      0.377
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/instances/TSPerson11.glb",
+    "bytes": 1536192,
+    "sha256": "8f28540d39e8d3a57f84ae09343025801b25264ac045ceb7896b45ae82043205",
+    "triangles": 19592,
+    "xyz_m": [
+      0.629,
+      1.785,
+      0.575
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/instances/TSPerson12.glb",
+    "bytes": 1344100,
+    "sha256": "ad51ee5c372f56f923cf757e0cbcb311fe776407f6efcfd1fc97d90198ac650c",
+    "triangles": 19204,
+    "xyz_m": [
+      0.672,
+      1.785,
+      0.803
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/instances/TSPerson13.glb",
+    "bytes": 1355876,
+    "sha256": "931921286e42dd3e505ba50f500c76d471ec7dd98c5b81a52b54e5247c813536",
+    "triangles": 18878,
+    "xyz_m": [
+      0.728,
+      1.68,
+      0.521
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/instances/TSPerson14.glb",
+    "bytes": 1453568,
+    "sha256": "090d76999e68994f8811226ccd035f03a23961e550fbe11d1dc43c1c877eb2a6",
+    "triangles": 18646,
+    "xyz_m": [
+      0.642,
+      1.68,
+      0.331
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/instances/TSPerson15.glb",
+    "bytes": 1221232,
+    "sha256": "2ef20adbb0cf8aa1b6c63535e137813602e15686218065f585b72bddb6323b0b",
+    "triangles": 19430,
+    "xyz_m": [
+      0.572,
+      1.68,
+      0.359
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/instances/TSPerson16.glb",
+    "bytes": 1450144,
+    "sha256": "93c3f9b8d6e87d3aaf175362d7ee0420509453326825ad24f9d89d5705a94864",
+    "triangles": 19658,
+    "xyz_m": [
+      0.608,
+      1.68,
+      0.353
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/instances/TSPerson17.glb",
+    "bytes": 1501264,
+    "sha256": "4ae6d25fa5aa721b091a5394c553129fad8cfea0b9144f7ff27b0cd4a47a6e9a",
+    "triangles": 19588,
+    "xyz_m": [
+      0.59,
+      1.68,
+      0.39
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/instances/TSPerson18.glb",
+    "bytes": 1551728,
+    "sha256": "ce51ecbd3ccd779f001d3479eaa44ce2220681fe2ca4d219a2d72ad88d2bc6f1",
+    "triangles": 18822,
+    "xyz_m": [
+      0.798,
+      1.68,
+      0.307
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/instances/TSPerson19.glb",
+    "bytes": 1494604,
+    "sha256": "907ce69e4507e7186800e8832234d987da9b8e17b7464b0a07b2cd13a303cdc6",
+    "triangles": 19330,
+    "xyz_m": [
+      0.639,
+      1.785,
+      0.366
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/mint/hiker-with-backpack.glb",
+    "bytes": 1697380,
+    "sha256": "d4b7e1d45ecf6eaf4243bac66c5dc23ec23f06fd28af19dbc8c5a9dc9415ee6d",
+    "triangles": 19262,
+    "xyz_m": [
+      0.762,
+      1.905,
+      0.807
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/mint/japanese-woman-in-casual-clothes.glb",
+    "bytes": 1482256,
+    "sha256": "ffed88a09b960289b61746c5fbbdddaa39c0d989dbc770d4e17d204125479324",
+    "triangles": 19574,
+    "xyz_m": [
+      0.663,
+      1.898,
+      0.422
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/mint/korean-man-in-casual-clothes.glb",
+    "bytes": 1309020,
+    "sha256": "c5a4e9c1559db42fd0860c15fee4443df913b33c091c9910f96983dacd7ac3dc",
+    "triangles": 19382,
+    "xyz_m": [
+      0.623,
+      1.91,
+      0.358
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/mint/man-in-casual-clothes.glb",
+    "bytes": 1556244,
+    "sha256": "b3a25bd422ce6115f305ab94facb96984840ae2df3b081d216796676299f764b",
+    "triangles": 19330,
+    "xyz_m": [
+      0.728,
+      1.907,
+      0.376
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/mint/man-in-raincoat.glb",
+    "bytes": 1219548,
+    "sha256": "543c8f6468d471997eade34f0ec83ac9f058d3d0a0a032d7bfbc1aba67344f1e",
+    "triangles": 19960,
+    "xyz_m": [
+      0.726,
+      1.907,
+      0.399
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/mint/man-in-winter-coat.glb",
+    "bytes": 2320316,
+    "sha256": "6d3e383f2e9b4a0f3cf538c654e40c8256933bf616b0bba48b0d874200a82a3b",
+    "triangles": 18888,
+    "xyz_m": [
+      0.756,
+      1.902,
+      0.429
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/mint/middle-aged-man.glb",
+    "bytes": 1590708,
+    "sha256": "15dabe5726d2a44f91f85c8f759bedc01a3130548470e0bab95ce6a217f3125b",
+    "triangles": 19994,
+    "xyz_m": [
+      0.724,
+      1.907,
+      0.382
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/mint/person-in-wheelchair.glb",
+    "bytes": 1728808,
+    "sha256": "c20436b1e814c65e5c880c5dc79aa0e5452de09874a324d7f4bcd4dbe542ab45",
+    "triangles": 19228,
+    "xyz_m": [
+      1.168,
+      1.893,
+      1.474
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/mint/realistic-middle-aged-woman.glb",
+    "bytes": 1166720,
+    "sha256": "93dde0c6185f00f70d3b6991e155db3687d530366c4adff71b0443e28aff7bb2",
+    "triangles": 18808,
+    "xyz_m": [
+      0.616,
+      1.898,
+      0.34
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/mint/realistic-young-man-in-hoodie.glb",
+    "bytes": 1474140,
+    "sha256": "a6e27db1fcede22ba0d49ad27f8ec2de2d2fe7a3369a21a67dcb38892bbf3a7c",
+    "triangles": 19284,
+    "xyz_m": [
+      0.663,
+      1.905,
+      0.402
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/mint/realistic-young-woman-in-hoodie.glb",
+    "bytes": 1397484,
+    "sha256": "d0f523682f39f3785c4b7acc1d3438f24140c712127332f9d3f90e66fdad23cc",
+    "triangles": 19894,
+    "xyz_m": [
+      0.605,
+      1.894,
+      0.425
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/mint/tourist-with-camera.glb",
+    "bytes": 1653600,
+    "sha256": "8ee9f585cfe47d91cfd2e266c79c06ca025fdbd5ea12b204b711e0a9dc373dc1",
+    "triangles": 19592,
+    "xyz_m": [
+      0.673,
+      1.911,
+      0.616
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/mint/walking-pedestrian-man.glb",
+    "bytes": 1459244,
+    "sha256": "02bedaa10f19ccaf907e8f7de7accdd09a6fc9393e8c4fb6f2c5b79b3d2a2ab2",
+    "triangles": 19204,
+    "xyz_m": [
+      0.716,
+      1.902,
+      0.856
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/mint/walking-pedestrian-woman.glb",
+    "bytes": 1469000,
+    "sha256": "492eaed08a7a494749ae00959265510eee9c36f00a163425486fb5c4467fd1f9",
+    "triangles": 18878,
+    "xyz_m": [
+      0.823,
+      1.898,
+      0.589
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/mint/woman-in-casual-clothes.glb",
+    "bytes": 1565460,
+    "sha256": "81aadb23e9488b11f45644697c95b09cccfad418be7b507cc12ce645f6212457",
+    "triangles": 18646,
+    "xyz_m": [
+      0.73,
+      1.911,
+      0.376
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/mint/woman-in-hijab.glb",
+    "bytes": 1337692,
+    "sha256": "966b7114d3afddc789c95757cd3b582510fc7ca82a56b0ea6d0c8064883f9c1a",
+    "triangles": 19430,
+    "xyz_m": [
+      0.645,
+      1.896,
+      0.405
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/mint/woman-in-raincoat.glb",
+    "bytes": 1567884,
+    "sha256": "c087120ba0dea48d39075bc6440c61857415a3586c0dd5e5a32e767a7bbecb40",
+    "triangles": 19658,
+    "xyz_m": [
+      0.688,
+      1.902,
+      0.399
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/mint/woman-in-winter-coat.glb",
+    "bytes": 1618868,
+    "sha256": "eb34cdebe098c5b93d7e7092b594d85646e409399b081c0feac2d07a27a34ca4",
+    "triangles": 19588,
+    "xyz_m": [
+      0.669,
+      1.903,
+      0.441
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/mint/woman-with-shopping-bags.glb",
+    "bytes": 1664480,
+    "sha256": "7e159076952bbef19be0f5d29476de1bfecdd1dca9eac3fd72b6025e07e451a8",
+    "triangles": 18822,
+    "xyz_m": [
+      0.908,
+      1.912,
+      0.35
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/mint/young-man-in-leather-jacket.glb",
+    "bytes": 1610632,
+    "sha256": "b23a2bbb197a19954ae334fcf1f7189c99efd35e93b1feeaa55fd1f828d6fe87",
+    "triangles": 19330,
+    "xyz_m": [
+      0.684,
+      1.911,
+      0.392
+    ],
+    "material": "PBR",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/street/Cyclist.glb",
+    "bytes": 141772,
+    "sha256": "c8921f9b99a755ab6facbbd4e49b4c7e1e672bf06a116111511abdaa7202204b",
+    "triangles": 2156,
+    "xyz_m": [
+      1.8,
+      1.748,
+      0.571
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/street/Person0.glb",
+    "bytes": 84260,
+    "sha256": "177c9555023d1e6f1f6eeb943da5bb381d9e99b26b8ff515a13cf312d7ebe7aa",
+    "triangles": 1264,
+    "xyz_m": [
+      0.475,
+      1.654,
+      0.599
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/street/Person1.glb",
+    "bytes": 85096,
+    "sha256": "2438b42e44f359659bf9b2f65fa9c7121a70ba77f019b25e6aac7038d345a5f3",
+    "triangles": 1276,
+    "xyz_m": [
+      0.563,
+      1.761,
+      0.624
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/street/Person2.glb",
+    "bytes": 96800,
+    "sha256": "2038bf4011969f8d658253e82f42a215d081e33d77ae3b1e2623b28254e0ece0",
+    "triangles": 1456,
+    "xyz_m": [
+      0.705,
+      1.805,
+      0.647
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/street/Person3.glb",
+    "bytes": 84260,
+    "sha256": "ea78c5722e3fd5c49dce14c8c295250a22d422452dd0722d619a21da4dbb58ec",
+    "triangles": 1264,
+    "xyz_m": [
+      0.468,
+      1.703,
+      0.614
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/street/Person4.glb",
+    "bytes": 94228,
+    "sha256": "8f1f329add0ce93f9359047b564957c3843e010555103410cdb0731d6a90771f",
+    "triangles": 1412,
+    "xyz_m": [
+      0.582,
+      1.876,
+      0.661
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/street/Person5.glb",
+    "bytes": 84256,
+    "sha256": "4b1d2c1a7d7bf29e49c5cf57d71e17401c9b0878e3a44602a85adc6c50334c96",
+    "triangles": 1264,
+    "xyz_m": [
+      0.444,
+      1.768,
+      0.635
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "pedestrians/street/Person6.glb",
+    "bytes": 84256,
+    "sha256": "b920770c5456c94f3699ec498d4c1314bb097d45d55a5a440819fe641305bebe",
+    "triangles": 1264,
+    "xyz_m": [
+      0.45,
+      1.831,
+      0.655
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "street-furniture/Bags.glb",
+    "bytes": 30788,
+    "sha256": "5f0db1ea1e17ec1a7213f9ec76cc64429c37f39e5272c3b36712af3ca6d0fe89",
+    "triangles": 440,
+    "xyz_m": [
+      0.769,
+      0.762,
+      0.891
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "street-furniture/Bench.glb",
+    "bytes": 12752,
+    "sha256": "5f0aa8ddf228fb0b92bf029b86beba201c41e365d3d904cee13a4a0900897a4c",
+    "triangles": 168,
+    "xyz_m": [
+      1.92,
+      1.047,
+      0.552
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "street-furniture/BikeRack.glb",
+    "bytes": 364028,
+    "sha256": "acf512a0f2689c3cb52f34a7f3c9dd35c94130519ec97cbdb4f2c3b5e2f809e0",
+    "triangles": 5544,
+    "xyz_m": [
+      1.8,
+      0.989,
+      4.325
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "street-furniture/Bin.glb",
+    "bytes": 30296,
+    "sha256": "ba0a096b87ed121d3666a1ff4975ce273de8ede4f26949c624140863232e04dc",
+    "triangles": 468,
+    "xyz_m": [
+      0.684,
+      0.919,
+      0.684
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "street-furniture/Cafe.glb",
+    "bytes": 20428,
+    "sha256": "fe0300fb2d6ea2b586f5e2639e87e19f367ad513245fc8b9fdeda2211990ba56",
+    "triangles": 328,
+    "xyz_m": [
+      2.84,
+      2.69,
+      2.84
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "street-furniture/Cart.glb",
+    "bytes": 93012,
+    "sha256": "7bdc126515352de6a615cb409164c417870c9babcfe9485fd62daf50d9385fa8",
+    "triangles": 1448,
+    "xyz_m": [
+      3.18,
+      3.174,
+      1.96
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "street-furniture/Hydrant.glb",
+    "bytes": 19088,
+    "sha256": "2252c779ac72ab2f8027ed3c6a50215aa474d93c2314fdd219e5795ee2764c76",
+    "triangles": 284,
+    "xyz_m": [
+      0.474,
+      1.055,
+      0.547
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "street-furniture/LightPole.glb",
+    "bytes": 18224,
+    "sha256": "3c553dfc5ff8a914d686638154ff3ea6b76214aa50878f31671b685976392352",
+    "triangles": 268,
+    "xyz_m": [
+      3.387,
+      7.497,
+      0.382
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "street-furniture/Planter.glb",
+    "bytes": 132864,
+    "sha256": "ecdb5cc5a703837991c3f45c31d615948336a27c6dc766ec2c8a675dd0014526",
+    "triangles": 1944,
+    "xyz_m": [
+      1.366,
+      1.279,
+      1.338
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "street-furniture/Shelter.glb",
+    "bytes": 17744,
+    "sha256": "55c980dc431c310e8c1bac86aa157da446a04d62dc57238e103f719243357bf2",
+    "triangles": 264,
+    "xyz_m": [
+      4.78,
+      2.912,
+      1.82
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "street-furniture/Signal0.glb",
+    "bytes": 37100,
+    "sha256": "02589979bcf725aa25f2eb15da04c007c2368f79cb15459be0bdb11d66e868bf",
+    "triangles": 576,
+    "xyz_m": [
+      0.495,
+      5.38,
+      3.414
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "street-furniture/Signal1.glb",
+    "bytes": 37100,
+    "sha256": "49bf9dad0aab6bde48d519542385053d0661b122b7b2ab89c5737a8e5055125f",
+    "triangles": 576,
+    "xyz_m": [
+      0.495,
+      5.38,
+      3.414
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "street-furniture/Tree0.glb",
+    "bytes": 1830696,
+    "sha256": "c1ff21e5ac5813bcff006e872e7b98018c07838fc8bba0af683e71c44c445e38",
+    "triangles": 18992,
+    "xyz_m": [
+      6.184,
+      8.147,
+      5.84
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "street-furniture/Tree1.glb",
+    "bytes": 1830700,
+    "sha256": "cbf261eaf2278243f9fdd6c13f1944b10967bc136a8ddc5d87544ccddb89dcf6",
+    "triangles": 18992,
+    "xyz_m": [
+      5.705,
+      8.079,
+      6.064
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "street-furniture/Tree2.glb",
+    "bytes": 1830696,
+    "sha256": "d3be2888987031a2593a18a57eee4de8bc81f12352553d457615f8d1ca4c5ccb",
+    "triangles": 18992,
+    "xyz_m": [
+      6.554,
+      7.383,
+      6.613
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "vehicles/AutoBlack.glb",
+    "bytes": 586616,
+    "sha256": "c42f9fe821514c732d1b83b37fcb61eb13d30544f691cbfb1db641961b1c70a9",
+    "triangles": 11696,
+    "xyz_m": [
+      5.388,
+      1.898,
+      2.446
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "vehicles/AutoBlue.glb",
+    "bytes": 578168,
+    "sha256": "e628922ccd56903da08dac237b2327d92c808698591bfe459a127a966bdce525",
+    "triangles": 11568,
+    "xyz_m": [
+      5.022,
+      1.481,
+      2.34
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "vehicles/AutoCherry.glb",
+    "bytes": 556284,
+    "sha256": "86bf5c50f735d5d6306676baf5c9be64171b2d935bd0499b73d83694114436a3",
+    "triangles": 11248,
+    "xyz_m": [
+      4.796,
+      1.425,
+      2.31
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "vehicles/AutoPearl.glb",
+    "bytes": 564732,
+    "sha256": "d70086bbe702633594403f01c7694c6d6c413c9e61454065771d064e766f80b0",
+    "triangles": 11376,
+    "xyz_m": [
+      4.942,
+      1.76,
+      2.358
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "vehicles/AutoSilver.glb",
+    "bytes": 556284,
+    "sha256": "f482defba86ec830c5b2f88459d79d504985a96f59a57e0f592ac1e1bbe8ab19",
+    "triangles": 11248,
+    "xyz_m": [
+      4.922,
+      1.511,
+      2.258
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "vehicles/AutoTaxi.glb",
+    "bytes": 603944,
+    "sha256": "4c11323cc2a0c6cf422e2311ec92b09890298be0b97a3173509776a11e3be053",
+    "triangles": 11960,
+    "xyz_m": [
+      5.062,
+      1.722,
+      2.304
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "vehicles/AutoVan.glb",
+    "bytes": 517400,
+    "sha256": "e1005cc38c1e9cb1c9588800fad783c825943072bf3548e71f44e8c625cd6076",
+    "triangles": 10656,
+    "xyz_m": [
+      5.544,
+      2.177,
+      2.515
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "vehicles/Black.glb",
+    "bytes": 117720,
+    "sha256": "41520c6cd35eb7533edf68ed8b3fa565e4040a5e132f03f3478155496e36e3cc",
+    "triangles": 1896,
+    "xyz_m": [
+      4.733,
+      1.66,
+      2.174
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "vehicles/Blue.glb",
+    "bytes": 117720,
+    "sha256": "d826f2abd55ebbdb8525db99fa967aa27122266aff3dfa41692015f3ffe89a03",
+    "triangles": 1896,
+    "xyz_m": [
+      4.733,
+      1.43,
+      2.174
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "vehicles/Cherry.glb",
+    "bytes": 117720,
+    "sha256": "6f23981ce37436a8ad469b7ec29403dffa9211e731b18555243053dd53aaad39",
+    "triangles": 1896,
+    "xyz_m": [
+      4.733,
+      1.478,
+      2.174
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "vehicles/CityBus.glb",
+    "bytes": 144116,
+    "sha256": "386b3421da30485bf6f033a5b0be241d65954d79fe565a2cc546d1d8181be21c",
+    "triangles": 2284,
+    "xyz_m": [
+      11.767,
+      3.35,
+      2.726
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "vehicles/Pearl.glb",
+    "bytes": 117720,
+    "sha256": "506b3395fb7a9d018b25095944f2803dea97859f573e265e97413df834fc874c",
+    "triangles": 1896,
+    "xyz_m": [
+      4.733,
+      1.54,
+      2.174
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "vehicles/Silver.glb",
+    "bytes": 117724,
+    "sha256": "d1c68400f7b10945f9d2fd2c5bc22572aa992c5d98d9cce135796fe65a0ac307",
+    "triangles": 1896,
+    "xyz_m": [
+      4.733,
+      1.449,
+      2.174
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "vehicles/Taxi.glb",
+    "bytes": 129624,
+    "sha256": "eac2921f5434eee3d6ee10d89e5a4677b06d566710b5a3710dab377808ed3ff6",
+    "triangles": 2088,
+    "xyz_m": [
+      4.733,
+      1.862,
+      2.174
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  },
+  {
+    "path": "vehicles/Van.glb",
+    "bytes": 121076,
+    "sha256": "10b0a2c800341ca810efb994fa5fcfbbc7e1b8f245c1bfd7a8a7433f41c34c26",
+    "triangles": 1944,
+    "xyz_m": [
+      4.733,
+      1.94,
+      2.174
+    ],
+    "material": "UV0",
+    "lod_levels": 1,
+    "release_only": false
+  }
+]
