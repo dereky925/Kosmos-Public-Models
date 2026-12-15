@@ -1,6 +1,6 @@
 # Kosmos Trees
 
-A standalone Godot 4.8 stable Forward+ viewer and 306 GLB models. Explore 34 plants across 11 illustrative landscapes, or inspect three different growth forms per plant. The scenes include cultivated species and are intended for visual comparison.
+A standalone Godot 4.8 stable Forward+ viewer and 336 GLB models. Explore 34 plants across 11 illustrative landscapes, or inspect 112 growth forms. The scenes include cultivated species and are intended for visual comparison.
 
 Download the repository ZIP or clone it, then import **project.godot** in Godot. Let the initial mesh import finish and press F5. No external plugins or account are required.
 
@@ -8,7 +8,7 @@ Download the repository ZIP or clone it, then import **project.godot** in Godot.
 | --- | --- |
 | R | Switch between the atlas and forest ridge |
 | Tab | Switch between a landscape and the first specimen in that scene |
-| Left and right | Browse landscapes or step through the 102 specimens |
+| Left and right | Browse landscapes or step through the 112 specimens |
 | Scroll | Zoom in specimen view |
 | Space | Pause the camera. Wind keeps moving. |
 | H | Toggle labels |
@@ -16,11 +16,11 @@ Download the repository ZIP or clone it, then import **project.godot** in Godot.
 
 ## Models
 
-Files in `trees/` are Y-up in metres. For example, `elm_v2_0.glb` is the third American elm at the highest detail level. Forms v0, v1 and v2 have species-specific silhouettes. The last digit denotes near (0), middle (1) or distant (2) geometry. Bark and Leaves use double-sided geometry and linear vertex colors. The Godot shader adds lighting and motion.
+Files in `trees/` are Y-up in metres. For example, `elm_v2_0.glb` is the third American elm at the highest detail level. Saguaros have ten forms (v0–v9), chollas have six (v0–v5), and the other plants each have three (v0–v2). The last digit denotes near (0), middle (1) or distant (2) geometry. Bark and Leaves use double-sided geometry and linear vertex colors. The Godot shader adds lighting and motion.
 
 ### Foliage
 
-The tree meshes contain their own textures. For 267 models, the Leaves material uses the glTF MASK alpha mode with a cutoff of 0.36. Preserve the embedded texture, UVs, alpha test and vertex color if you assign a custom material. Replacing the material with opaque vertex color exposes large polygons. The other 39 models use directly modeled plant parts, including cactus joints, spines, small shrub leaves and individual palm fan segments.
+The tree meshes contain their own textures. For 267 models, the Leaves material uses the glTF MASK alpha mode with a cutoff of 0.36. Preserve the embedded texture, UVs, alpha test and vertex color if you assign a custom material. Replacing the material with opaque vertex color exposes large polygons. The other 69 models use directly modeled plant parts, including cactus joints, spines, small shrub leaves and individual palm fan segments.
 
 In the viewer, the tree line uses transparent silhouettes rendered from complete high-detail crowns at startup. Nearby trees use 3D geometry. Initial loading and silhouette rendering add startup cost. These silhouettes are for the fixed flybys and are unsuitable for arbitrary camera angles.
 
@@ -40,8 +40,8 @@ godot --resolution 1920x1080 --fixed-fps 60 --write-movie atlas.avi --quit-after
 
 | Scene | Plant | Form 1 | Form 2 | Form 3 |
 | --- | --- | --- | --- | --- |
-| Sonoran Desert | Saguaro | [8.973 m](trees/saguaro_v0_0.glb) | [9.691 m](trees/saguaro_v1_0.glb) | [7.089 m](trees/saguaro_v2_0.glb) |
-| Sonoran Desert | Cholla | [1.542 m](trees/cholla_v0_0.glb) | [1.368 m](trees/cholla_v1_0.glb) | [1.587 m](trees/cholla_v2_0.glb) |
+| Sonoran Desert | Saguaro | [8.753 m](trees/saguaro_v0_0.glb) | [10.517 m](trees/saguaro_v1_0.glb) | [4.869 m](trees/saguaro_v2_0.glb) |
+| Sonoran Desert | Cholla | [1.533 m](trees/cholla_v0_0.glb) | [1.359 m](trees/cholla_v1_0.glb) | [1.808 m](trees/cholla_v2_0.glb) |
 | Sonoran Desert | Creosote bush | [1.528 m](trees/creosote_v0_0.glb) | [1.354 m](trees/creosote_v1_0.glb) | [1.485 m](trees/creosote_v2_0.glb) |
 | Mojave Basin | Joshua tree | [6.285 m](trees/joshua_v0_0.glb) | [5.2 m](trees/joshua_v1_0.glb) | [7.016 m](trees/joshua_v2_0.glb) |
 | Mojave Basin | Saltbush | [1.278 m](trees/saltbush_v0_0.glb) | [1.023 m](trees/saltbush_v1_0.glb) | [1.387 m](trees/saltbush_v2_0.glb) |
@@ -75,6 +75,14 @@ godot --resolution 1920x1080 --fixed-fps 60 --write-movie atlas.avi --quit-after
 | Japanese garden | Japanese cedar | [26.0 m](trees/sugi_v0_0.glb) | [19.76 m](trees/sugi_v1_0.glb) | [24.701 m](trees/sugi_v2_0.glb) |
 | Japanese garden | Flowering cherry | [8.505 m](trees/cherry_v0_0.glb) | [8.003 m](trees/cherry_v1_0.glb) | [7.363 m](trees/cherry_v2_0.glb) |
 
+**Saguaro additional forms**
+
+v3 [7.051 m](trees/saguaro_v3_0.glb) · v4 [9.494 m](trees/saguaro_v4_0.glb) · v5 [8.004 m](trees/saguaro_v5_0.glb) · v6 [6.214 m](trees/saguaro_v6_0.glb) · v7 [11.266 m](trees/saguaro_v7_0.glb) · v8 [3.580 m](trees/saguaro_v8_0.glb) · v9 [8.955 m](trees/saguaro_v9_0.glb)
+
+**Cholla additional forms**
+
+v3 [1.708 m](trees/cholla_v3_0.glb) · v4 [1.459 m](trees/cholla_v4_0.glb) · v5 [1.685 m](trees/cholla_v5_0.glb)
+
 ## Ridge scene
 
 Press R to switch between the atlas and the forest hillside. The hillside uses 1,793 placements. Trees close to the camera use 3D branch and foliage geometry. On the slope, the viewer generates 15 transparent silhouettes from the highest-detail GLBs at startup. This replaces large, solid leaf clusters with the actual tree outlines at lower rendering cost. The distant silhouettes and their lighting are designed for the narrow camera arc. They will look flat from other angles.
@@ -84,9 +92,9 @@ Run `godot --resolution 1920x1080 --disable-vsync res://Ridge.tscn -- --bench` f
 
 ## Check all three detail levels
 
-Create a proof folder and run the following from the project directory. The command writes 102 images, each showing one form at near, middle and distant detail, left to right. They are normalized to the same display size to expose silhouette differences. A distant model will look simpler when enlarged.
+Create a proof folder and run the following from the project directory. The command writes 112 images, each showing one form at near, middle and distant detail, left to right. They are normalized to the same display size to expose silhouette differences. A distant model will look simpler when enlarged.
 
 ```sh
 mkdir -p proof
-godot --resolution 1920x1080 res://Inspect.tscn --write-movie proof/row.png --fixed-fps 1 --quit-after 102 -- --gallery
+godot --resolution 1920x1080 res://Inspect.tscn --write-movie proof/row.png --fixed-fps 1 --quit-after 112 -- --gallery
 ```

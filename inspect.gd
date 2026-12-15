@@ -2,6 +2,8 @@ extends "res://grove.gd"
 var row=[]
 func bed(i):
     for id in regions[i][3].split(" "):
+        for form in FORM_COUNTS.get(id,3):
+            specimens.append(Vector2i(ids.size(),form))
         ids.append(id)
         names[id]=id
 func _ready():
@@ -21,7 +23,8 @@ func _ready():
         row.append(s)
 func _process(_delta):
     for j in 3:
-        var mesh=tree(ids[int(frame/3.)%ids.size()],j,frame%3)
+        var ref=specimens[frame%specimens.size()]
+        var mesh=tree(ids[ref.x],j,ref.y)
         var a=mesh.get_aabb()
         var scale_factor=.93/maxf(a.size.y,a.size.x)
         row[j].mesh=mesh

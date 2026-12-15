@@ -7,6 +7,9 @@ var beds=[]
 var models={}
 var names={}
 var ids=[]
+var specimens=[]
+var first_specimen={}
+const FORM_COUNTS={"saguaro":10,"cholla":6}
 var rng=RandomNumberGenerator.new()
 var grain=ImageTexture.new()
 var solo=MeshInstance3D.new()
@@ -122,6 +125,9 @@ func bed(i):
     var groups={}
     for j in keys.size():
         var id=keys[j]
+        first_specimen[id]=specimens.size()
+        for form_index in FORM_COUNTS.get(id,3):
+            specimens.append(Vector2i(ids.size(),form_index))
         ids.append(id)
         names[id]=info[4].split("|")[j]
         var x=[-.47,.47,.04,1.07][j]
@@ -154,7 +160,7 @@ func bed(i):
             level=3
             shade=false
             xf.basis=Basis(Vector3.UP,atan2(-x,1.6-z)).scaled(Vector3.ONE*xf.basis.x.length())
-        var key=[id,level,(j*7+i)%3,shade]
+        var key=[id,level,(j*7+i)%FORM_COUNTS.get(id,3),shade]
         if !groups.has(key): groups[key]=[]
         groups[key].append(xf)
     for key in groups:
@@ -168,8 +174,9 @@ func bed(i):
             var pts=[]
             for k in 27:
                 pts.append(place(rng.randf_range(-1.36,1.36),rng.randf_range(-.73,.92),h,rng.randf_range(.38,.94)))
-            for form in 3:
-                batch(b,tree(id,1,form),pts.slice(form*9,form*9+9),true)
+            var count=FORM_COUNTS.get(id,3)
+            for form in count:
+                batch(b,tree(id,1,form),pts.slice(floori(27.0*form/count),floori(27.0*(form+1)/count)),true)
     bake_floor(b,soil,h)
 
 # Soft ambient contact under trunks and crown footprints, independent of the shadow map.
@@ -279,14 +286,15 @@ func select(i):
     t=0.
     zoom=1.
     if specimen:
-        item=posmod(i,ids.size()*3)
-        var idx=int(item/3.)
-        solo.mesh=tree(ids[idx],0,item%3)
+        item=posmod(i,specimens.size())
+        var idx=specimens[item].x
+        var form=specimens[item].y
+        solo.mesh=tree(ids[idx],0,form)
         sun.look_at(Vector3(.8,-.72,-.48))
         sun.light_color=Color(1.,.9,.79)
         sun.directional_shadow_max_distance=solo.mesh.get_aabb().size.length()*2.4
         title.text=names[ids[idx]]
-        caption.text="FORM   %d / 3     •     SPECIES   %02d / %02d      •      Scroll to zoom"%[item%3+1,idx+1,ids.size()]
+        caption.text="FORM   %d / %d     •     SPECIES   %02d / %02d      •      Scroll to zoom"%[form+1,FORM_COUNTS.get(ids[idx],3),idx+1,ids.size()]
     else:
         scene=posmod(i,regions.size())
         var info=regions[scene]
@@ -326,7 +334,7 @@ func _input(e):
             KEY_R: get_tree().change_scene_to_file("res://Ridge.tscn")
             KEY_TAB:
                 specimen=!specimen
-                select(ids.find(regions[scene][3].split(" ")[0])*3 if specimen else scene)
+                select(first_specimen[regions[scene][3].split(" ")[0]] if specimen else scene)
             KEY_LEFT,KEY_RIGHT: select((item if specimen else scene)+(1 if e.keycode==KEY_RIGHT else -1))
             KEY_SPACE: paused=!paused
             KEY_H: canvas.visible=!canvas.visible
