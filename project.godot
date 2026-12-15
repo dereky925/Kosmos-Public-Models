@@ -1,0 +1,14 @@
+config_version=5
+[application]
+config/name="Kosmos | Field Atlas"
+run/main_scene="res://Grove.tscn"
+[rendering]
+renderer/rendering_method="forward_plus"
+lights_and_shadows/directional_shadow/size=2048
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=2
+anti_aliasing/screen_space_roughness_limiter/enabled=true
+[editor]
+movie_writer/mjpeg_quality=0.97
+[display]
+window/size/viewport_width=1920
+window/size/viewport_height=1080

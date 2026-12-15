@@ -1,0 +1,69 @@
+# Kosmos Trees
+
+A standalone Godot 4.5.1 Forward+ viewer and 306 GLB models. Explore 34 plants across 11 illustrative landscapes, or inspect three different growth forms per plant. The scenes include cultivated species and are intended for visual comparison.
+
+Download the repository ZIP or clone it, then import **project.godot** in Godot. Let the initial mesh import finish and press F5. No external plugins or account are required.
+
+| Control | Action |
+| --- | --- |
+| Tab | Switch between a landscape and the first specimen in that scene |
+| Left and right | Browse landscapes or step through the 102 specimens |
+| Scroll | Zoom in specimen view |
+| Space | Pause the camera. Wind keeps moving. |
+| H | Toggle labels |
+| Escape | Quit |
+
+## Models
+
+Files in `trees/` are Y-up in metres. For example, `elm_v2_0.glb` is the third American elm at the highest detail level. Forms v0, v1 and v2 have species-specific silhouettes. The last digit denotes near (0), middle (1) or distant (2) geometry. Bark and Leaves use double-sided geometry and linear vertex colors. The Godot shader adds lighting and motion.
+
+The viewer chooses detail per placement along a fixed path. MultiMesh batches repeat forms with varied orientation, scale and color. The far versions simplify the outline and should remain small on screen. Free-roaming scenes will need their own distance thresholds and transitions.
+
+## Reproduce the flyby and benchmark
+
+Run from the project folder with Godot on PATH. The benchmark prints elapsed milliseconds between process callbacks for each 240-frame pass after 60 warm-up frames per landscape. It excludes import, scene switches and video encoding.
+
+```sh
+godot --headless --import
+godot --resolution 1920x1080 --disable-vsync -- --bench
+godot --resolution 1920x1080 --fixed-fps 60 --write-movie atlas.avi --quit-after 2640 -- --film
+```
+
+## Species index
+
+| Scene | Plant | Form 1 | Form 2 | Form 3 |
+| --- | --- | --- | --- | --- |
+| Sonoran Desert | Saguaro | [8.973 m](trees/saguaro_v0_0.glb) | [9.691 m](trees/saguaro_v1_0.glb) | [7.089 m](trees/saguaro_v2_0.glb) |
+| Sonoran Desert | Cholla | [1.542 m](trees/cholla_v0_0.glb) | [1.368 m](trees/cholla_v1_0.glb) | [1.587 m](trees/cholla_v2_0.glb) |
+| Sonoran Desert | Creosote bush | [1.528 m](trees/creosote_v0_0.glb) | [1.354 m](trees/creosote_v1_0.glb) | [1.485 m](trees/creosote_v2_0.glb) |
+| Mojave Basin | Joshua tree | [6.285 m](trees/joshua_v0_0.glb) | [5.2 m](trees/joshua_v1_0.glb) | [7.016 m](trees/joshua_v2_0.glb) |
+| Mojave Basin | Saltbush | [1.278 m](trees/saltbush_v0_0.glb) | [1.023 m](trees/saltbush_v1_0.glb) | [1.387 m](trees/saltbush_v2_0.glb) |
+| Mojave Basin | Greasewood | [1.974 m](trees/greasewood_v0_0.glb) | [1.487 m](trees/greasewood_v1_0.glb) | [1.786 m](trees/greasewood_v2_0.glb) |
+| Lower Colorado | Fremont cottonwood | [21.0 m](trees/cottonwood_v0_0.glb) | [17.64 m](trees/cottonwood_v1_0.glb) | [20.16 m](trees/cottonwood_v2_0.glb) |
+| Lower Colorado | Mexican fan palm | [18.402 m](trees/fanpalm_v0_0.glb) | [14.251 m](trees/fanpalm_v1_0.glb) | [16.973 m](trees/fanpalm_v2_0.glb) |
+| Lower Colorado | Salt cedar | [5.4 m](trees/tamarisk_v0_0.glb) | [4.374 m](trees/tamarisk_v1_0.glb) | [4.698 m](trees/tamarisk_v2_0.glb) |
+| Lower Colorado | Weeping willow | [14.24 m](trees/willow_v0_0.glb) | [13.335 m](trees/willow_v1_0.glb) | [12.452 m](trees/willow_v2_0.glb) |
+| California foothills | Coast live oak | [11.5 m](trees/liveoak_v0_0.glb) | [10.005 m](trees/liveoak_v1_0.glb) | [10.465 m](trees/liveoak_v2_0.glb) |
+| California foothills | Eucalyptus | [24.0 m](trees/eucalyptus_v0_0.glb) | [21.12 m](trees/eucalyptus_v1_0.glb) | [22.32 m](trees/eucalyptus_v2_0.glb) |
+| Southern Rockies | Ponderosa pine | [24.001 m](trees/ponderosa_v0_0.glb) | [18.961 m](trees/ponderosa_v1_0.glb) | [22.468 m](trees/ponderosa_v2_0.glb) |
+| Southern Rockies | Quaking aspen | [16.714 m](trees/aspen_v0_0.glb) | [15.607 m](trees/aspen_v1_0.glb) | [14.507 m](trees/aspen_v2_0.glb) |
+| Pacific Northwest | Douglas-fir | [32.0 m](trees/douglas_v0_0.glb) | [24.64 m](trees/douglas_v1_0.glb) | [30.722 m](trees/douglas_v2_0.glb) |
+| Pacific Northwest | Western redcedar | [29.0 m](trees/redcedar_v0_0.glb) | [22.62 m](trees/redcedar_v1_0.glb) | [26.392 m](trees/redcedar_v2_0.glb) |
+| Florida flatwoods | Loblolly pine | [25.161 m](trees/loblolly_v0_0.glb) | [19.001 m](trees/loblolly_v1_0.glb) | [25.391 m](trees/loblolly_v2_0.glb) |
+| Florida flatwoods | Cabbage palm | [10.193 m](trees/cabbage_v0_0.glb) | [7.867 m](trees/cabbage_v1_0.glb) | [9.405 m](trees/cabbage_v2_0.glb) |
+| Florida flatwoods | Saw palmetto | [1.621 m](trees/palmetto_v0_0.glb) | [1.425 m](trees/palmetto_v1_0.glb) | [1.834 m](trees/palmetto_v2_0.glb) |
+| Appalachian woodland | Sweetgum | [19.793 m](trees/sweetgum_v0_0.glb) | [18.55 m](trees/sweetgum_v1_0.glb) | [17.267 m](trees/sweetgum_v2_0.glb) |
+| Appalachian woodland | Tulip poplar | [27.043 m](trees/tulip_v0_0.glb) | [25.387 m](trees/tulip_v1_0.glb) | [23.372 m](trees/tulip_v2_0.glb) |
+| Appalachian woodland | Red maple | [16.769 m](trees/redmaple_v0_0.glb) | [15.543 m](trees/redmaple_v1_0.glb) | [14.496 m](trees/redmaple_v2_0.glb) |
+| Appalachian woodland | White oak | [19.973 m](trees/whiteoak_v0_0.glb) | [18.841 m](trees/whiteoak_v1_0.glb) | [17.439 m](trees/whiteoak_v2_0.glb) |
+| Great Lakes | Sugar maple | [22.095 m](trees/sugarmaple_v0_0.glb) | [20.378 m](trees/sugarmaple_v1_0.glb) | [18.978 m](trees/sugarmaple_v2_0.glb) |
+| Great Lakes | Eastern white pine | [27.087 m](trees/whitepine_v0_0.glb) | [20.521 m](trees/whitepine_v1_0.glb) | [25.453 m](trees/whitepine_v2_0.glb) |
+| Great Lakes | Paper birch | [14.699 m](trees/birch_v0_0.glb) | [13.723 m](trees/birch_v1_0.glb) | [12.722 m](trees/birch_v2_0.glb) |
+| Great Lakes | Red spruce | [21.0 m](trees/spruce_v0_0.glb) | [14.91 m](trees/spruce_v1_0.glb) | [18.482 m](trees/spruce_v2_0.glb) |
+| Eastern parkland | American elm | [21.983 m](trees/elm_v0_0.glb) | [20.66 m](trees/elm_v1_0.glb) | [19.116 m](trees/elm_v2_0.glb) |
+| Eastern parkland | American sycamore | [24.012 m](trees/sycamore_v0_0.glb) | [22.424 m](trees/sycamore_v1_0.glb) | [20.84 m](trees/sycamore_v2_0.glb) |
+| Eastern parkland | Honey locust | [15.674 m](trees/honeylocust_v0_0.glb) | [14.735 m](trees/honeylocust_v1_0.glb) | [13.668 m](trees/honeylocust_v2_0.glb) |
+| Eastern parkland | Northern red oak | [22.003 m](trees/redoak_v0_0.glb) | [20.578 m](trees/redoak_v1_0.glb) | [19.124 m](trees/redoak_v2_0.glb) |
+| Japanese garden | Japanese black pine | [11.395 m](trees/blackpine_v0_0.glb) | [9.134 m](trees/blackpine_v1_0.glb) | [9.895 m](trees/blackpine_v2_0.glb) |
+| Japanese garden | Japanese cedar | [26.0 m](trees/sugi_v0_0.glb) | [19.76 m](trees/sugi_v1_0.glb) | [24.701 m](trees/sugi_v2_0.glb) |
+| Japanese garden | Flowering cherry | [8.505 m](trees/cherry_v0_0.glb) | [8.003 m](trees/cherry_v1_0.glb) | [7.363 m](trees/cherry_v2_0.glb) |
