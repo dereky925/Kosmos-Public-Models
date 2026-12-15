@@ -78,7 +78,13 @@ func bed(i):
     beds.append(b)
     rng.seed=7623
     land(b)
-    turf(b)
+    var floor_layer=Node3D.new()
+    b.add_child(floor_layer)
+    turf(floor_layer)
+    var roots=[]
+    var floor_mat=b.get_child(0).material_override
+    if not "--baseline" in args:
+        floor_layer.queue_free()
     var groups={}
 
     var tree_count=0
@@ -110,11 +116,16 @@ func bed(i):
         var mesh=tree(a[0],0,a[1])
         var factor=a[4]/mesh.get_aabb().size.y
         var xf=Transform3D(Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3(factor*1.16,factor,factor*1.16)),point(a[2],a[3])-Vector3.UP*.09)
+        roots.append(Vector2(a[2],a[3]))
         batch(b,mesh,[xf],false)
         batch(b,tree(a[0],1,a[1]),[xf],true)
         b.get_child(-1).cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
         tree_count+=1
     print("RIDGE total ",tree_count)
+    if not "--baseline" in args:
+        load("res://ground_cover.gd").new().populate(b,point,"forest",1.0,Callable(),roots)
+        floor_mat.set_shader_parameter("contacts",preload("res://contact_field.gd").bake(b,roots))
+        floor_mat.set_shader_parameter("detailed",true)
 
 func _ready():
     super._ready()
@@ -126,6 +137,7 @@ func _ready():
     env.sky.sky_material=clouds
     sun.look_at(Vector3(-.82,-.68,-.29))
     sun.light_color=Color(1.,.945,.845)
+    sun.shadow_contact_shadows_allow=not ("--baseline" in args or "--no-contact" in args)
     sun.light_energy=3.78
     sun.directional_shadow_max_distance=59.
     env.ambient_light_energy=.87
@@ -138,24 +150,33 @@ func _ready():
 func _input(e):
     if e is InputEventKey and e.pressed:
         if e.keycode==KEY_SPACE: paused=!paused
+        if e.keycode==KEY_C and not e.echo:
+            sun.shadow_contact_shadows_allow=!sun.shadow_contact_shadows_allow
         if e.keycode==KEY_ESCAPE: get_tree().quit()
         if e.keycode==KEY_R: get_tree().change_scene_to_file("res://Grove.tscn")
 
 func pose(u):
-    cam.position=Vector3(-3.+6.*u,3.75+u*1.9,32.-u*8.)
-    cam.look_at(Vector3(-2.,13.2,-69.))
+    if "--wide" in args:
+        cam.position=Vector3(-3.+6.*u,3.75+u*1.9,32.-u*8.)
+        cam.look_at(Vector3(-2.,13.2,-69.))
+        return
+    var x=-4.0+6.0*u+1.45*sin(PI*u)
+    var z=20.0-19.0*u
+    var h=0.78+1.42*pow(1.-u,3.)+1.2*pow(u,6.)
+    cam.position=point(x,z)+Vector3.UP*h
+    cam.look_at(Vector3(1.2+3.*sin(PI*u),0.45+2.6*pow(u,5.),z-9.0))
 
 func _process(delta):
     if !atlas_ready: return
     if bench:
         var now=Time.get_ticks_usec()
-        if frame>=90: samples.append((now-last)*.001)
+        if frame>120: samples.append((now-last)*.001)
         last=now
-        pose(frame/89. if frame<90 else (frame-90)/359.)
-        if frame==449:
+        pose(frame/119. if frame<120 else (frame-120)/480.)
+        if frame==600:
             print("TIMES ",samples)
             get_tree().quit()
-    elif film or snap: pose(.45 if snap else frame/479.)
+    elif film or snap: pose(.45 if snap else clampf((frame-12)/479.,0.,1.))
     else:
         if !paused: t+=delta
         pose(.5-.5*cos(t*.31))

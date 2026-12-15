@@ -3,6 +3,8 @@ config_version=5
 config/name="Kosmos | Field Atlas"
 run/main_scene="res://Grove.tscn"
 [rendering]
+lights_and_shadows/contact_shadow/enabled=true
+lights_and_shadows/contact_shadow/shadow_length=0
 renderer/rendering_method="forward_plus"
 lights_and_shadows/directional_shadow/size=2048
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=2

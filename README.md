@@ -95,7 +95,11 @@ v3 [1.708 m](trees/cholla_v3_0.glb) · v4 [1.459 m](trees/cholla_v4_0.glb) · v5
 
 Press R to switch between the atlas and the forest hillside. The hillside uses 1,793 placements. Trees close to the camera use 3D branch and foliage geometry. On the slope, the viewer generates 15 transparent silhouettes from the highest-detail GLBs at startup. This replaces large, solid leaf clusters with the actual tree outlines at lower rendering cost. The distant silhouettes and their lighting are designed for the narrow camera arc. They will look flat from other angles.
 
-Run `godot --resolution 1920x1080 --disable-vsync res://Ridge.tscn -- --bench` for a 90-frame warm-up and a separate 360-frame ridge benchmark.
+Run `godot --resolution 1920x1080 --disable-vsync res://Ridge.tscn -- --bench` for a 120-frame warm-up and 480 timed intervals on the low route. Use `--wide` after the argument separator for the original panorama. The camera path is fixed, and grass detail is concentrated near that route.
+
+The ridge uses a seeded ground layer with bent grass blades, flowers, clover, ferns, leaf litter, moss, fallen logs and stones. Godot 4.8 directional contact shadows supplement a static ground shading texture. Press C to toggle the native shadows. For comparisons, pass `--baseline` to restore the earlier ground cover or `--no-contact` to disable only the native contact shadows. These options follow the Godot argument separator `--`.
+
+For placement in another scene, see `ground_cover.gd`. The surface callback takes local X and Z coordinates in metres and returns a local Vector3. The optional mask returns 0 for excluded areas and 1 for plantable areas. Trunk positions guide the forest floor plant clusters. Forest, park, desert and wetland placement rules are included. Only the ridge is linked to this viewer.
 
 
 ## Check all three detail levels

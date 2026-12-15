@@ -254,6 +254,7 @@ func _ready():
     sun.light_color=Color(1.,.875,.72)
     sun.light_energy=4.9
     sun.shadow_enabled=true
+    sun.shadow_contact_shadows_allow=false
     sun.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
     sun.shadow_normal_bias=1.1
     sun.shadow_bias=.025
