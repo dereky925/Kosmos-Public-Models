@@ -225,7 +225,7 @@ func _ready():
         label.add_theme_color_override("font_shadow_color",Color(0,0,0,.5))
     canvas.visible=!gallery
     guide.visible=!film and !snap and !bench
-    guide.text="KOSMOS    /    FIELD ATLAS       ◀  ▶   Browse      Tab   View      R   Ridge      Space   Pause      H   Hide"
+    guide.text="KOSMOS    /    FIELD ATLAS       ◀  ▶   Browse      Tab   View      R   Ridge     A   Alpine     D   Desert     Space   Pause      H   Hide"
     var sky=Sky.new()
     var sky_mat=ProceduralSkyMaterial.new()
     sky_mat.sky_top_color=Color(.22,.47,.78)
@@ -332,6 +332,8 @@ func _input(e):
         if e.button_index==MOUSE_BUTTON_WHEEL_DOWN: zoom=minf(2.,zoom*1.1)
     if e is InputEventKey and e.pressed and !e.echo:
         match e.keycode:
+            KEY_D: get_tree().change_scene_to_file("res://Desert.tscn")
+            KEY_A: get_tree().change_scene_to_file("res://Alpine.tscn")
             KEY_R: get_tree().change_scene_to_file("res://Ridge.tscn")
             KEY_TAB:
                 specimen=!specimen
@@ -376,7 +378,7 @@ func _process(delta):
 
 var skyline={}
 var background_ready=true
-const GRID=9
+const GRID=10
 
 func background_tree(id,form):
     var key=[id,form]
@@ -431,7 +433,7 @@ func render_background():
         plane.material.set_shader_parameter("tile",Vector2(col,row))
         var side=plane.size.y
         node.scale=Vector3.ONE/side
-        node.position=Vector3(col-4,4-row,0)-a.get_center()/side
+        node.position=Vector3(col-(GRID-1)*.5,(GRID-1)*.5-row,0)-a.get_center()/side
         vp.add_child(node)
         i+=1
     await RenderingServer.frame_post_draw

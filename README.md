@@ -8,15 +8,17 @@
 
 ## Kosmos Trees
 
-A standalone Godot 4.8 stable Forward+ viewer and 336 GLB models. Explore 34 plants across 11 illustrative landscapes, or inspect 112 growth forms. The scenes include cultivated species and are intended for visual comparison.
+A standalone Godot 4.8 stable Forward+ viewer and 363 tree and plant GLBs in `trees/`. Explore 37 plants across 12 illustrative landscapes, or inspect 121 growth forms. The scenes include cultivated species and are intended for visual comparison.
 
 Download the repository ZIP or clone it, then import **project.godot** in Godot. Let the initial mesh import finish and press F5. No external plugins or account are required.
 
 | Control | Action |
 | --- | --- |
+| A | Fly over the alpine stand. R returns to Ridge. |
+| D | Follow rolling tumbleweeds in the Sonoran Desert. R returns to the atlas. |
 | R | Switch between the atlas and forest ridge |
 | Tab | Switch between a landscape and the first specimen in that scene |
-| Left and right | Browse landscapes or step through the 112 specimens |
+| Left and right | Browse landscapes or step through the 121 specimens |
 | Scroll | Zoom in specimen view |
 | Space | Pause the camera. Wind keeps moving. |
 | H | Toggle labels |
@@ -28,7 +30,7 @@ Files in `trees/` are Y-up in metres. For example, `elm_v2_0.glb` is the third A
 
 ### Foliage
 
-The tree meshes contain their own textures. For 267 models, the Leaves material uses the glTF MASK alpha mode with a cutoff of 0.36. Preserve the embedded texture, UVs, alpha test and vertex color if you assign a custom material. Replacing the material with opaque vertex color exposes large polygons. The other 69 models use directly modeled plant parts, including cactus joints, spines, small shrub leaves and individual palm fan segments.
+The tree meshes contain their own textures. For 294 models, the Leaves material uses the glTF MASK alpha mode with a cutoff of 0.36. Preserve the embedded texture, UVs, alpha test and vertex color if you assign a custom material. Replacing the material with opaque vertex color exposes large polygons. The other 69 models use directly modeled plant parts, including cactus joints, spines, small shrub leaves and individual palm fan segments.
 
 In the viewer, the tree line uses transparent silhouettes rendered from complete high-detail crowns at startup. Nearby trees use 3D geometry. Initial loading and silhouette rendering add startup cost. These silhouettes are for the fixed flybys and are unsuitable for arbitrary camera angles.
 
@@ -41,7 +43,7 @@ Run from the project folder with Godot on PATH. The first movie frame initialize
 ```sh
 godot --headless --import
 godot --resolution 1920x1080 --disable-vsync -- --bench
-godot --resolution 1920x1080 --fixed-fps 60 --write-movie atlas.avi --quit-after 2641 -- --film
+godot --resolution 1920x1080 --fixed-fps 60 --write-movie atlas.avi --quit-after 2881 -- --film
 ```
 
 ## Species index
@@ -82,6 +84,9 @@ godot --resolution 1920x1080 --fixed-fps 60 --write-movie atlas.avi --quit-after
 | Japanese garden | Japanese black pine | [11.395 m](trees/blackpine_v0_0.glb) | [9.134 m](trees/blackpine_v1_0.glb) | [9.895 m](trees/blackpine_v2_0.glb) |
 | Japanese garden | Japanese cedar | [26.0 m](trees/sugi_v0_0.glb) | [19.76 m](trees/sugi_v1_0.glb) | [24.701 m](trees/sugi_v2_0.glb) |
 | Japanese garden | Flowering cherry | [8.505 m](trees/cherry_v0_0.glb) | [8.003 m](trees/cherry_v1_0.glb) | [7.363 m](trees/cherry_v2_0.glb) |
+| Alpine forest | Subalpine fir | [20.5 m](trees/alpinefir_v0_0.glb) | [15.58 m](trees/alpinefir_v1_0.glb) | [18.656 m](trees/alpinefir_v2_0.glb) |
+| Alpine forest | Engelmann spruce | [22.2 m](trees/engelmann_v0_0.glb) | [16.248 m](trees/engelmann_v1_0.glb) | [18.69 m](trees/engelmann_v2_0.glb) |
+| Alpine forest | European larch | [22.0 m](trees/larch_v0_0.glb) | [16.5 m](trees/larch_v1_0.glb) | [20.731 m](trees/larch_v2_0.glb) |
 
 **Saguaro additional forms**
 
@@ -90,6 +95,14 @@ v3 [7.051 m](trees/saguaro_v3_0.glb) · v4 [9.494 m](trees/saguaro_v4_0.glb) · 
 **Cholla additional forms**
 
 v3 [1.708 m](trees/cholla_v3_0.glb) · v4 [1.459 m](trees/cholla_v4_0.glb) · v5 [1.685 m](trees/cholla_v5_0.glb)
+
+## Tumbleweeds
+
+Press D in the atlas or open `Desert.tscn` for a six-second rolling pass among saguaro, cholla and creosote. [Three separate GLBs and the Python generator](tumbleweed/) use center pivots. The scripted roll and hops in `desert.gd` follow the branch outlines on flat ground. Space pauses and R returns to the atlas.
+
+## Alpine forest
+
+Open `Alpine.tscn` to fly over 4,703 trees. Bright larch contrasts with darker subalpine fir and Engelmann spruce. The fixed route uses three forms of each species and standing deadwood. See the [field notes and benchmarks](docs/vegetation.md) and [vegetation skill](.agents/skills/kosmos-vegetation/SKILL.md) for the comparison workflow.
 
 ## Ridge scene
 
@@ -104,9 +117,9 @@ For placement in another scene, see `ground_cover.gd`. The surface callback take
 
 ## Check all three detail levels
 
-Create a proof folder and run the following from the project directory. The command writes 112 images, each showing one form at near, middle and distant detail, left to right. They are normalized to the same display size to expose silhouette differences. A distant model will look simpler when enlarged.
+Create a proof folder and run the following from the project directory. The command writes 121 images, each showing one form at near, middle and distant detail, left to right. They are normalized to the same display size to expose silhouette differences. A distant model will look simpler when enlarged.
 
 ```sh
 mkdir -p proof
-godot --resolution 1920x1080 res://Inspect.tscn --write-movie proof/row.png --fixed-fps 1 --quit-after 112 -- --gallery
+godot --resolution 1920x1080 res://Inspect.tscn --write-movie proof/row.png --fixed-fps 1 --quit-after 121 -- --gallery
 ```

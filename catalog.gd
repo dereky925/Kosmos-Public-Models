@@ -10,4 +10,5 @@ const regions=[
 ["Appalachian woodland",23.0,"546326","sweetgum tulip redmaple whiteoak","Sweetgum|Tulip poplar|Red maple|White oak"],
 ["Great Lakes",23.0,"63743b","sugarmaple whitepine birch spruce","Sugar maple|Eastern white pine|Paper birch|Red spruce"],
 ["Eastern parkland",21.0,"627839","elm sycamore honeylocust redoak","American elm|American sycamore|Honey locust|Northern red oak"],
-["Japanese garden",18.0,"667039","blackpine sugi cherry","Japanese black pine|Japanese cedar|Flowering cherry"]]
+["Japanese garden",18.0,"667039","blackpine sugi cherry","Japanese black pine|Japanese cedar|Flowering cherry"],
+["Alpine forest",22.0,"546b39","alpinefir engelmann larch","Subalpine fir|Engelmann spruce|European larch"]]

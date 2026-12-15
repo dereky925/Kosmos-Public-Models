@@ -153,6 +153,7 @@ func _input(e):
         if e.keycode==KEY_C and not e.echo:
             sun.shadow_contact_shadows_allow=!sun.shadow_contact_shadows_allow
         if e.keycode==KEY_ESCAPE: get_tree().quit()
+        if e.keycode==KEY_A: get_tree().change_scene_to_file("res://Alpine.tscn")
         if e.keycode==KEY_R: get_tree().change_scene_to_file("res://Grove.tscn")
 
 func pose(u):
@@ -183,13 +184,18 @@ func _process(delta):
     frame+=1
 
 const TYPES=["douglas","redcedar","spruce","whitepine","aspen"]
+func species_list():
+    return TYPES
+
 var patches={}
 var atlas_ready=false
 # Render the actual high-detail crowns once into a separate, transparent world.
 # The restricted camera arc allows a fixed view per stem on the distant slope.
 func bake_silhouettes():
     var vp=SubViewport.new()
-    vp.size=Vector2i(2560,1536)
+    var kinds=species_list()
+    var pixels=768 if kinds.size()==3 else 512
+    vp.size=Vector2i(pixels*kinds.size(),pixels*3)
     vp.own_world_3d=true
     vp.transparent_bg=true
     vp.msaa_3d=Viewport.MSAA_2X
@@ -208,17 +214,17 @@ func bake_silhouettes():
     eye.environment.adjustment_enabled=false
     var keylight=DirectionalLight3D.new()
     vp.add_child(keylight)
-    keylight.look_at(Vector3(-.82,-.68,-.29))
+    keylight.look_at(Vector3(-.82,-.68,-.29) if kinds.size()==5 else Vector3(.76,-.61,.39))
     keylight.light_energy=3.8
     keylight.light_color=Color(1.,.95,.84)
-    for col in TYPES.size():
+    for col in kinds.size():
         for row in 3:
             var model=MeshInstance3D.new()
-            model.mesh=tree(TYPES[col],0,row)
+            model.mesh=tree(kinds[col],0,row)
             var a=model.mesh.get_aabb()
             var s=.935/a.size.y
             model.scale=Vector3.ONE*s
-            model.position=Vector3(col-2,1-row,0)-Vector3(0,a.get_center().y,0)*s
+            model.position=Vector3(col-(kinds.size()-1)*.5,1-row,0)-Vector3(0,a.get_center().y,0)*s
             vp.add_child(model)
     await RenderingServer.frame_post_draw
     var image=vp.get_texture().get_image()
