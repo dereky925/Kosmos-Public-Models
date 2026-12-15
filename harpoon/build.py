@@ -71,6 +71,13 @@ def blade(points, width, angle, material=paint):
     obj.modifiers.new('Highlights', 'WEIGHTED_NORMAL')
 
 
+# Published display dimensions in metres. See README for source precision.
+length = 151.5 * .0254
+diameter = 13.5 * .0254
+span = 36 * .0254
+radial_scale = diameter / .34
+tip = span / (2 * radial_scale)
+
 curve = [(-1.92+.48*i/32, .17*(1-(1-i/32)**2.55)) for i in range(33)]
 turned('Shell', curve+[(1.81,.17),(1.836,.168),(1.874,.154),(1.888,.149)], skin)
 turned('Lip', [(1.887,.149),(1.894,.149),(1.896,.145),(1.896,.13),
@@ -81,7 +88,7 @@ for x in [-1.41, -.835, -.21, .02, .79, 1.42, 1.81]:
     turned('Binding', [(x+.003,.17),(x+.006,.172),(x+.018,.172),(x+.021,.17)])
 for i in range(4):
     a = pi/4+i*pi/2
-    blade([(-.055,.166),(.715,.166),(.59,.465),(.31,.465)], .009, a)
+    blade([(-.055,.166),(.715,.166),(.59,tip),(.31,tip)], .009, a)
     blade([(-.073,.164),(.727,.164),(.701,.183),(-.04,.183)], .018, a)
     blade([(1.57,.162),(1.833,.162),(1.858,.403),(1.783,.403)], .006, a)
     blade([(1.54,.165),(1.84,.165),(1.82,.182),(1.58,.182)], .014, a)
@@ -100,4 +107,8 @@ bpy.context.view_layer.objects.active = bpy.data.objects['Shell']
 bpy.ops.object.convert(target='MESH')
 bpy.ops.object.join()
 bpy.context.object.name = 'Kosmos AGM-84L Display'
+# Bake into vertices so importers can retain unit scale.
+obj = bpy.context.object
+obj.scale = (length / obj.dimensions.x, radial_scale, radial_scale)
+bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
 bpy.ops.export_scene.gltf(filepath=str(folder/'harpoon.glb'), export_apply=True)
