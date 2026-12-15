@@ -38,7 +38,13 @@ func tree(id,lod,form=0):
         for j in mesh.get_surface_count():
             var mat=ShaderMaterial.new()
             mat.shader=preload("res://plant.gdshader")
-            mat.set_shader_parameter("foliage",j==1)
+            if j==1 and mesh.surface_get_format(j)&Mesh.ARRAY_FORMAT_TEX_UV:
+                var source=mesh.surface_get_material(j) as StandardMaterial3D
+                assert(source.albedo_texture!=null, key)
+                mat.shader=preload("res://spray.gdshader")
+                mat.set_shader_parameter("spray",source.albedo_texture)
+            else:
+                mat.set_shader_parameter("foliage",j==1)
             mat.set_shader_parameter("height",mesh.get_aabb().size.y)
             mat.set_shader_parameter("breeze",0. if id in ["saguaro","cholla"] else 1.)
             mesh.surface_set_material(j,mat)
@@ -143,11 +149,19 @@ func bed(i):
         if i>=2 and z < -1.4 and xf.basis.x.length() < .64:
             level=2
         var shade=level==1 and z> -1.97 and absf(x)<2.5
+        # Each fixed flyby uses complete crowns on its skyline. Never enlarge individual leaves.
+        if i>=2 and z < -1.04 and id not in ["palmetto","fanpalm","cabbage"]:
+            level=3
+            shade=false
+            xf.basis=Basis(Vector3.UP,atan2(-x,1.6-z)).scaled(Vector3.ONE*xf.basis.x.length())
         var key=[id,level,(j*7+i)%3,shade]
         if !groups.has(key): groups[key]=[]
         groups[key].append(xf)
     for key in groups:
-        batch(b,tree(key[0],key[1],key[2]),groups[key],key[3])
+        if key[1]==3:
+            batch(b,background_tree(key[0],key[2]),groups[key],false)
+        else:
+            batch(b,tree(key[0],key[1],key[2]),groups[key],key[3])
     if i in [0,1,6]:
         for id in keys:
             if tree(id,0).get_aabb().size.y>3: continue
@@ -239,6 +253,9 @@ func _ready():
     for i in regions.size(): bed(i)
     get_viewport().use_taa=!gallery and !snap
     select(0)
+    if !specimen: pose(0.)
+    if !skyline.is_empty() and !gallery and DisplayServer.get_name()!="headless":
+        render_background()
     get_viewport().size_changed.connect(layout)
     layout()
     print("ATLAS ",get_viewport().size," ",RenderingServer.get_video_adapter_name())
@@ -316,6 +333,7 @@ func _input(e):
             KEY_ESCAPE: get_tree().quit()
 
 func _process(delta):
+    if !background_ready: return
     if bench:
         var k=frame%300
         var now=Time.get_ticks_usec()
@@ -346,3 +364,72 @@ func _process(delta):
         if !specimen and t>8.: select(scene+1)
         pose(t/24. if specimen else t/8.)
     frame+=1
+
+var skyline={}
+var background_ready=true
+const GRID=9
+
+func background_tree(id,form):
+    var key=[id,form]
+    if skyline.has(key): return skyline[key]
+    var a=tree(id,0,form).get_aabb()
+    var dim=maxf(a.size.x,a.size.y)*1.085
+    var plane=QuadMesh.new()
+    plane.size=Vector2.ONE*dim
+    plane.center_offset=Vector3(a.get_center().x,a.get_center().y,0.)
+    var mat=ShaderMaterial.new()
+    mat.shader=preload("res://canopy.gdshader")
+    mat.set_shader_parameter("grid",Vector2(GRID,GRID))
+    mat.set_shader_parameter("width",1.)
+    plane.material=mat
+    skyline[key]=plane
+    return plane
+
+# Orthographic renders of complete near meshes, cached once per run.
+func render_background():
+    background_ready=false
+    var vp=SubViewport.new()
+    vp.size=Vector2i.ONE*GRID*352
+    vp.own_world_3d=true
+    vp.transparent_bg=true
+    vp.render_target_update_mode=SubViewport.UPDATE_ONCE
+    add_child(vp)
+    var eye=Camera3D.new()
+    vp.add_child(eye)
+    eye.position=Vector3(0,0,4)
+    eye.projection=Camera3D.PROJECTION_ORTHOGONAL
+    eye.size=GRID
+    eye.environment=env.duplicate()
+    eye.environment.background_mode=Environment.BG_COLOR
+    eye.environment.fog_enabled=false
+    eye.environment.ssao_enabled=false
+    eye.environment.tonemap_mode=Environment.TONE_MAPPER_LINEAR
+    eye.environment.adjustment_enabled=false
+    var light=DirectionalLight3D.new()
+    vp.add_child(light)
+    light.look_at(Vector3(.86,-.68,-.17))
+    light.light_energy=3.4
+    light.light_color=Color(1.,.9,.76)
+    var i=0
+    for key in skyline:
+        var node=MeshInstance3D.new()
+        node.mesh=tree(key[0],0,key[1])
+        var a=node.mesh.get_aabb()
+        var col=i%GRID
+        var row=int(i/float(GRID))
+        assert(row<GRID)
+        var plane=skyline[key]
+        plane.material.set_shader_parameter("tile",Vector2(col,row))
+        var side=plane.size.y
+        node.scale=Vector3.ONE/side
+        node.position=Vector3(col-4,4-row,0)-a.get_center()/side
+        vp.add_child(node)
+        i+=1
+    await RenderingServer.frame_post_draw
+    var image=vp.get_texture().get_image()
+    image.fix_alpha_edges()
+    image.generate_mipmaps()
+    var tex=ImageTexture.create_from_image(image)
+    for plane in skyline.values(): plane.material.set_shader_parameter("atlas",tex)
+    vp.queue_free()
+    background_ready=true

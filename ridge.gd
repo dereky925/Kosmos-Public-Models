@@ -48,12 +48,14 @@ func turf(parent):
     green.shader=preload("res://sward.gdshader")
     st.set_material(green)
     var pts=[]
-    for i in 27500:
+    for i in 21500:
         var z=22.-pow(rng.randf(),1.7)*46.
         var x=rng.randf_range(-1.,1.)*(32.-z)*.87
         var s=(1.+.37*cos(x*1.16+z*.52)+.15*sin(x*3.+z*4.))*rng.randf_range(.55,1.32)
         pts.append(Transform3D(Basis(Vector3.UP,TAU*rng.randf()).scaled(Vector3.ONE*s),point(x,z)))
     batch(parent,st.commit(),pts,false)
+    # Preserve the seeded positions as the grass budget changes.
+    for unused in 24000: rng.randf()
     var stone=SphereMesh.new()
     stone.radial_segments=7
     stone.rings=4
@@ -88,7 +90,7 @@ func bed(i):
         var id=conifers[rng.randi()%conifers.size()]
         if z> -95. and rng.randf()<.19: id="aspen"
         var form=rng.randi()%3
-        var level=1 if z> -26. and absf(x)<30. and id!="aspen" else 2
+        var level=2
         var key=[id,level,form]
         if !groups.has(key): groups[key]=[]
         var h=rng.randf_range(9.,20.)*(.79+.21*sin(x*.17+z*.047))
@@ -117,6 +119,7 @@ func bed(i):
 func _ready():
     super._ready()
     canvas.visible=false
+    env.ssao_enabled=false
     var clouds=ShaderMaterial.new()
     clouds.shader=preload("res://mountain_sky.gdshader")
     clouds.set_shader_parameter("grain",grain)
@@ -130,7 +133,7 @@ func _ready():
     env.fog_light_color=Color(.65,.76,.87)
     env.fog_sky_affect=.23
     cam.fov=44.
-    bake_silhouettes()
+    if DisplayServer.get_name()!="headless": bake_silhouettes()
 
 func _input(e):
     if e is InputEventKey and e.pressed:

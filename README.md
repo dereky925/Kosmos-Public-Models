@@ -1,11 +1,12 @@
 # Kosmos Trees
 
-A standalone Godot 4.5.1 Forward+ viewer and 306 GLB models. Explore 34 plants across 11 illustrative landscapes, or inspect three different growth forms per plant. The scenes include cultivated species and are intended for visual comparison.
+A standalone Godot 4.8 stable Forward+ viewer and 306 GLB models. Explore 34 plants across 11 illustrative landscapes, or inspect three different growth forms per plant. The scenes include cultivated species and are intended for visual comparison.
 
 Download the repository ZIP or clone it, then import **project.godot** in Godot. Let the initial mesh import finish and press F5. No external plugins or account are required.
 
 | Control | Action |
 | --- | --- |
+| R | Switch between the atlas and forest ridge |
 | Tab | Switch between a landscape and the first specimen in that scene |
 | Left and right | Browse landscapes or step through the 102 specimens |
 | Scroll | Zoom in specimen view |
@@ -17,16 +18,22 @@ Download the repository ZIP or clone it, then import **project.godot** in Godot.
 
 Files in `trees/` are Y-up in metres. For example, `elm_v2_0.glb` is the third American elm at the highest detail level. Forms v0, v1 and v2 have species-specific silhouettes. The last digit denotes near (0), middle (1) or distant (2) geometry. Bark and Leaves use double-sided geometry and linear vertex colors. The Godot shader adds lighting and motion.
 
+### Foliage
+
+The tree meshes contain their own textures. For 267 models, the Leaves material uses the glTF MASK alpha mode with a cutoff of 0.36. Preserve the embedded texture, UVs, alpha test and vertex color if you assign a custom material. Replacing the material with opaque vertex color exposes large polygons. The other 39 models use directly modeled plant parts, including cactus joints, spines, small shrub leaves and individual palm fan segments.
+
+In the viewer, the tree line uses transparent silhouettes rendered from complete high-detail crowns at startup. Nearby trees use 3D geometry. Initial loading and silhouette rendering add startup cost. These silhouettes are for the fixed flybys and are unsuitable for arbitrary camera angles.
+
 The viewer chooses detail per placement along a fixed path. MultiMesh batches repeat forms with varied orientation, scale and color. The far versions simplify the outline and should remain small on screen. Free-roaming scenes will need their own distance thresholds and transitions.
 
 ## Reproduce the flyby and benchmark
 
-Run from the project folder with Godot on PATH. The benchmark prints elapsed milliseconds between process callbacks for each 240-frame pass after 60 warm-up frames per landscape. It excludes import, scene switches and video encoding.
+Run from the project folder with Godot on PATH. The first movie frame initializes the tree line. Allow one extra frame when recording and trim the first frame. The benchmark prints elapsed milliseconds between process callbacks for each 240-frame pass after 60 warm-up frames per landscape. It excludes import, scene switches and video encoding.
 
 ```sh
 godot --headless --import
 godot --resolution 1920x1080 --disable-vsync -- --bench
-godot --resolution 1920x1080 --fixed-fps 60 --write-movie atlas.avi --quit-after 2640 -- --film
+godot --resolution 1920x1080 --fixed-fps 60 --write-movie atlas.avi --quit-after 2641 -- --film
 ```
 
 ## Species index
@@ -73,3 +80,13 @@ godot --resolution 1920x1080 --fixed-fps 60 --write-movie atlas.avi --quit-after
 Press R to switch between the atlas and the forest hillside. The hillside uses 1,793 placements. Trees close to the camera use 3D branch and foliage geometry. On the slope, the viewer generates 15 transparent silhouettes from the highest-detail GLBs at startup. This replaces large, solid leaf clusters with the actual tree outlines at lower rendering cost. The distant silhouettes and their lighting are designed for the narrow camera arc. They will look flat from other angles.
 
 Run `godot --resolution 1920x1080 --disable-vsync res://Ridge.tscn -- --bench` for a 90-frame warm-up and a separate 360-frame ridge benchmark.
+
+
+## Check all three detail levels
+
+Create a proof folder and run the following from the project directory. The command writes 102 images, each showing one form at near, middle and distant detail, left to right. They are normalized to the same display size to expose silhouette differences. A distant model will look simpler when enlarged.
+
+```sh
+mkdir -p proof
+godot --resolution 1920x1080 res://Inspect.tscn --write-movie proof/row.png --fixed-fps 1 --quit-after 102 -- --gallery
+```
