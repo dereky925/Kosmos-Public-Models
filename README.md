@@ -3,7 +3,7 @@
 | Collection | Files |
 | --- | --- |
 | City | [91 models and previews](city/) · [Full city ZIP](https://github.com/dereky925/Kosmos-Public-Models/releases/download/city-v1.0.0/city-v1.0.0.zip) |
-| Weather | [Nine cloud presets for Godot 4.8](clouds/) · [Forest preview scene](clouds/CloudRidge.tscn) |
+| Weather | [12 Godot 4.8 presets including storms and rainbows](clouds/) · [Forest preview scene](clouds/CloudRidge.tscn) |
 | Vegetation | [Tree models](trees/) and the Godot viewer below |
 | Aviation | [AGM-84L Harpoon display model](harpoon/) · [GLB](harpoon/harpoon.glb) · [Blender generator](harpoon/build.py) |
 

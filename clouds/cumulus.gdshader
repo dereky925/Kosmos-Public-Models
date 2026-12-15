@@ -41,6 +41,8 @@ vec3 high_clouds(vec3 bg, vec3 eye, vec3 rd, vec3 sun){
 }
 
 // Aerial background for the standalone sky study only.
+#include "res://clouds/storm.gdshaderinc"
+
 vec3 land(vec3 sky,vec3 eye,vec3 rd){
     if(!landscape || rd.y>=-.0001 || eye.y<=.12) return sky;
     float range=-eye.y/rd.y;
@@ -52,7 +54,14 @@ vec3 land(vec3 sky,vec3 eye,vec3 rd){
     ground*=.57+.6*grain;
     ground=mix(vec3(.018,.062,.094),ground,smoothstep(.318,.332,n));
     float occlusion=sample_field(vec3((coord+offset_km-wind_mps*seconds*.001)*.148,.04));
-    ground*=mix(1.,.35,smoothstep(.39,.66,occlusion));
+    if(formation>=9){
+        vec2 local=coord+offset_km-cell_km-wind_mps*seconds*.001;
+        vec2 displaced=local+normalize(to_sun).xz*3.8;
+        float shade=length(displaced/vec2(8.,6.))+.44*(occlusion-.5);
+        ground*=mix(1.,.17,(1.-smoothstep(.68,1.21,shade))*maturity);
+    }else{
+        ground*=mix(1.,.35,smoothstep(.39,.66,occlusion));
+    }
     float haze=1.-exp(-.039*range);
     vec3 distance_color = mix(sky, vec3(.34,.53,.77),smoothstep(.012,.29,-rd.y));
     return mix(sky,mix(ground,distance_color,haze),smoothstep(.12,.45,eye.y));
@@ -194,6 +203,9 @@ void sky(){
         vec3 o=POSITION*.001;
         clear=land(clear,o,EYEDIR);
         if(o.y<8.7) clear=high_clouds(clear,o,EYEDIR,s);
+        if(formation>=9){
+            COLOR=storm(o,EYEDIR,s,clear);
+        }else{
         o.y-=base_m*.001;
         o.xz+=offset_km;
         if(formation!=6) o.xz-=wind_mps*(seconds*.001);
@@ -201,6 +213,7 @@ void sky(){
         if(formation!=1) c=march(o,EYEDIR,s,clear);
         if(POSITION.y>=8700.) c=high_clouds(c,POSITION*.001,EYEDIR,s);
         COLOR=c;
+        }
     }else{
         COLOR=HALF_RES_COLOR.rgb;
     }

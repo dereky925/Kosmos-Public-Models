@@ -1,6 +1,6 @@
 extends RefCounted
 const Weather = preload("res://clouds/weather.gd")
-var kind := 0
+var kind := 9
 var variation := 0
 var adjustment := 0.0
 
@@ -19,4 +19,4 @@ func next(key: int) -> bool:
 
 func apply(material: ShaderMaterial):
     Weather.apply(material,kind,variation,adjustment)
-    DisplayServer.window_set_title("Kosmos   /   %s   •   %02d of 09   /   ← → weather     R vary     [ ] cover" % [Weather.NAMES[kind],kind+1])
+    DisplayServer.window_set_title("Kosmos   /   %s   •   %02d of 12   /   ← → weather     R vary     [ ] cover" % [Weather.NAMES[kind],kind+1])
