@@ -169,8 +169,9 @@ void fragment() {
                 sheen = 0.745*bell((pos.z-0.99)*1.37)*(1.0-smoothstep(.745,1.14,h));
                 sheen += 0.062*smoothstep(.30,.33,r.y);
             } else if (angle) {
-                sheen = 0.445*smoothstep(-.11,.71,-pos.x+.65*(h-.82))*smoothstep(.69,1.18,h);
-                sheen += 0.09*smoothstep(.11,.16,r.y)*face;
+                float bank = -pos.x+.52*(h-.86)+.09*r.x;
+                sheen = (0.12+0.19*smoothstep(.73,1.19,h))*smoothstep(-.07,.47,bank);
+                sheen += (0.036 + 0.064*smoothstep(.09,.18,r.y))*face;
             } else if (front) {
                 sheen = 0.064*(1.0-smoothstep(.73,1.24,h))*(0.47+left)+.03*left;
                 sheen *= 0.56+0.44*(1.0-smoothstep(-.12,-.09,pos.x));

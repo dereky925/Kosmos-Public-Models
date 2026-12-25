@@ -91,10 +91,10 @@ def film():
         a.location=(x,y)
         return a
     gl=node('BsdfAnisotropic',-180,-520)
-    gl.inputs['Color'].default_value=(.021,.016,.014,1)
-    gl.inputs['Roughness'].default_value=.202
+    gl.inputs['Color'].default_value=(.0045,.0034,.0030,1)
+    gl.inputs['Roughness'].default_value=.11
     body=node('BsdfDiffuse',-180,-750)
-    body.inputs['Color'].default_value=(.013,.009,.009,1)
+    body.inputs['Color'].default_value=(.011,.0075,.007,1)
     clear=node('BsdfTransparent',-180,-910)
     clear.inputs['Color'].default_value=(.008,.005,.004,1)
     for i,other in enumerate([body,clear]):

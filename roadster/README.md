@@ -45,19 +45,19 @@ Frames from [Tesla's event recording](https://digitalassets.tesla.com/tesla-cont
 | 13:57 | Door opening, seats, display and steering yoke |
 | 15:12 | Deployed wing and diffuser |
 
-In a 920-pixel-wide frame at 09:22 the hub centers are about 241 pixels apart and the car spans about 367 pixels. The model uses a 2.856 m wheelbase and approximately 4.45 m overall length including projections. The GLB contains 403,084 triangles in 484 meshes. The 0.342 m front tire radius, 0.36 m rear tire radius and 1.73 m track are estimates. The underside, cockpit details and mechanisms are interpretations. Panel clearances and extreme poses may show intersections. Raise the chassis before deploying the lift jets for clearance. The showroom provides visual motion only.
+In a 920-pixel-wide frame at 09:22 the hub centers are about 241 pixels apart and the car spans about 367 pixels. The model uses a 2.856 m wheelbase and approximately 4.45 m overall length including projections. The GLB contains 405,436 triangles in 480 meshes. The 0.342 m front tire radius, 0.36 m rear tire radius and 1.73 m track are estimates. The underside, cockpit details and mechanisms are interpretations. Panel clearances and extreme poses may show intersections. Raise the chassis before deploying the lift jets for clearance. The showroom provides visual motion only.
 
 ## Studio photo comparison
 
-The three original Tesla photos linked above guided the model. The body and glass were checked against 31 hand-traced features using the same calibrated view for each model revision. The table gives mean curve error in native crop pixels. Coverage counts reference points within 0.5% of each crop width. The overall coverage changed from 71.4% to 90.4% with equal weighting by view and then by feature. These numbers measure geometry on the fitting photos. They exclude color, surface detail and the rear mechanisms.
+The three original Tesla photos linked above guided the model. The body and glass were checked against 31 hand-traced features using the same calibrated view for each model revision. The table gives mean curve error in native crop pixels. Coverage counts reference points within 0.5% of each crop width. The overall coverage changed from 90.4% to 96.3% with equal weighting by view and then by feature. These numbers measure geometry on the fitting photos. They exclude color, surface detail and the rear mechanisms.
 
-| View | Crop | Original b3e6dd0 | Pearl white | Final coverage |
+| View | Crop | Pearl white 5accda2 | Revised | Final coverage |
 | --- | --- | ---: | ---: | ---: |
-| Three-quarter | 2020 × 864 | 12.70 | 6.86 | 77.4% |
-| Profile | 2080 × 700 | 5.59 | 3.37 | 99.2% |
-| Front | 1000 × 650 | 4.14 | 1.96 | 94.6% |
+| Three-quarter | 2020 × 864 | 6.86 | 5.10 | 94.2% |
+| Profile | 2080 × 700 | 3.37 | 3.81 | 99.0% |
+| Front | 1000 × 650 | 1.96 | 1.86 | 95.7% |
 
-The near bonnet seam and front arch in the three-quarter view have the largest remaining offsets. The event cameras on keys 5–7 remain available. Earlier event-frame scores have not been remeasured for this version.
+The three-quarter front arch error fell from 11.32 to 4.42 pixels and the near hood seam error fell from 18.57 to 7.66 pixels. Both triangular inserts at the windshield base have been removed. The crown of the roof still sits slightly low in the three-quarter view. Reflections were reviewed visually. The event cameras on keys 5–7 remain available. Earlier event-frame scores have not been remeasured for this version.
 
 ![Active wing, fans and nozzle bank](aft.jpg)
 

@@ -95,25 +95,25 @@ profile=[
 (-1.66,1.041,.576,.861,.752,.538,.712,.715),
 (-1.50,1.055,.591,.889,.816,.511,.776,.776),
 (-1.31,1.058,.605,.868,.819,.674,.804,.817),
-(-1.09,1.039,.632,.886,.817,.731,.86,.892),
-(-.875,1.029,.687,.895,.814,.741,.936,.973),
+(-1.09,1.039,.632,.891,.817,.731,.86,.892),
+(-.875,1.029,.687,.904,.814,.741,.936,.973),
 (-.48,1.009,.718,.871,.812,.635,1.072,1.109),
 (-.13,.996,.757,.842,.845,.573,1.167,1.185),
 (.14,1.004,.787,.837,.872,.559,1.171,1.191),
 (.39,1.015,.81,.829,.90,.547,1.168,1.188),
-(.66,1.019,.842,.806,.931,.547,1.147,1.168),
-(.9,1.021,.852,.753,.968,.52,1.107,1.136),
+(.66,1.019,.842,.815,.937,.547,1.147,1.168),
+(.9,1.021,.852,.761,.974,.52,1.107,1.136),
 (1.04,1.025,.860,.704,1.009,.434,1.08,1.108),
 (1.29,1.028,.861,.764,.972,.395,1.043,1.068),
 (1.57,1.019,.855,.832,.937,.336,.997,1.02),
-(1.739,1.01,.866,.87,.924,.279,.948,.952),
+(1.739,1.01,.866,.87,.924,.279,.974,.978),
 (1.835,1.002,.891,.923,.906,.304,.938,.944),
 (2.14,.96,.884,.919,.89,.43,.89,.89)]
 # Glazing stations (y, height, slope). The screen, rails, removable panels
 # and backlight share tangents instead of meeting at independent lofts.
 crown=[(-1.50,.776,.348),(-.50,1.114,.303),(-.26,1.173,.158),
-       (-.045,1.195,.051),(.19,1.201,0),(.55,1.188,-.071),
-       (1.04,1.133,-.159),(1.53,1.023,-.29),(1.739,.952,-.17)]
+       (-.045,1.194,.051),(.19,1.200,0),(.55,1.188,-.071),
+       (1.04,1.133,-.159),(1.53,1.032,-.228),(1.739,.978,-.263)]
 span=[(-1.325,.864,-.232),(-.26,.590,-.169),(.055,.559,-.036),
       (.53,.553,-.022),(.85,.551,-.025),(1.095,.535,-.153),
       (1.37,.417,-.454),(1.739,.279,-.20)]
@@ -200,8 +200,8 @@ def bodywork(s):
             inset=.003 if cy<0 else .005
             arc.append((s*(x-inset),y,(.342 if cy<0 else .36)+rz*cos(a)))
         if cy<0:
-            arc.insert(0, (s*(curve(profile,-1.80)[0]-.003),-1.80,.304))
-            arc.append((s*(curve(profile,-1.02)[0]-.003),-1.02,.304))
+            arc.insert(0, (s*(curve(profile,-1.80)[0]-.006),-1.80,.304))
+            arc.append((s*(curve(profile,-1.02)[0]-.006),-1.02,.304))
         for i in (0,-1):
             v=sill(arc[i][1],s)
             if v[2]>.36:
@@ -231,7 +231,16 @@ def bodywork(s):
             shoulder.append([(x+s*.012*q*q*4*t*(1-t),y,z+.007*q*q*4*t*(1-t))
                  for t in seq(0,1,10) for x,y,z in [mix(a,b,t)]])
         grid('Haunch',body,shoulder,silver,s,.004)
-        grid('Arch flange',body,[r[1:] for r in rows],silver,s,.004)
+        # Roll the return into a narrow highlight along the opening.
+        if cy<0:
+            def flange(b,c):
+                span=Vector(b)-Vector(c)
+                length=span.length
+                return [b,mix(c,b,min(.45,.018/length)),mix(c,b,min(.25,.006/length)),
+                        (c[0]-s*.001,c[1],c[2]+.002),c]
+            grid('Arch flange',body,[flange(b,c) for a,b,c in rows],silver,s,.003)
+        else:
+            grid('Arch flange',body,[r[1:] for r in rows],silver,s,.004)
         grid('Inner tub',body,[[(s*.622,y,.142),(s*.622,y,z-.010)] for x,y,z in arc],rubber,s)
     for lo,hi in [(-2.23,-1.8),(1.8,2.14)]:
         ys=seq(lo,hi,24)
@@ -252,13 +261,6 @@ def bodywork(s):
     strip('Blade',body,ys,lambda y:section(y,s)[2:0:-1],silver,s,.004)
     line('Hood shut',body,[section(y,s)[2] for y in ys],graphite,.00165)
     line('Service cover',body,[roof(-1.66,s,f) for f in seq(0,1,10)],graphite,.00125)
-    # Triangular recesses either side of the scuttle panel.
-    def recess(y):
-        x,_,z=section(y,s)[2]
-        depth=(y+1.66)/.16
-        return [(x-s*.004,y,z+.003),(x-s*(.005+.041*depth),y,z+.003)]
-    strip('Cowl inlet',body,seq(-1.66,-1.50,12),recess,rubber,s)
-    line('Cowl lip',body,[recess(y)[0] for y in seq(-1.66,-1.50,12)],silver,.004)
     # Clear aperture, eight individual reflector wells and an illuminated brow.
     def cell(y,t,h=0):
         v=mix(*section(y,s)[2:0:-1],t)
@@ -319,7 +321,8 @@ for ob in body.children:
         v.co.y+=math.copysign(.018*weight,y)
     ob.data.update()
 bpy.context.view_layer.update()
-import finishes
+import finishes, surfacing
+surfacing.apply(scene)
 finishes.apply(scene)
 bpy.ops.export_scene.gltf(filepath=os.path.join(os.path.dirname(base),'roadster.glb'),export_apply=True,export_extras=True)
 finishes.film()

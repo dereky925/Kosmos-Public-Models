@@ -83,6 +83,45 @@ strip=box((-1.8,-5.4,.45),3.1,.72,43,cool,(0,-2,.46))
 bounce=box((2,4.8,.38),2.1,.48,7,(1,.87,.74),(0,2,.32))
 # Broad pearl highlight up high on the windshield.
 sky=box((-3.7,4.8,2.85),3.2,1.6,194,(1,.935,.88),(0,0,1.05),20)
+# Rectangular reflection flag. The horizontal feather makes the leading edge
+# of the softbox fade across the glass when the camera moves past the A-pillar.
+def card(name,center,target,width,height,strength,tint,rotation):
+    bpy.ops.mesh.primitive_plane_add(size=2)
+    ob=bpy.context.object
+    ob.name=name
+    aim(ob,center,target)
+    ob.rotation_euler.rotate_axis('Z',math.radians(rotation))
+    ob.scale=(width/2,height/2,1)
+    ob.visible_camera=ob.visible_shadow=ob.visible_diffuse=False
+    ob.visible_transmission=False
+    mat=bpy.data.materials.new(name)
+    mat.use_nodes=True
+    tree=mat.node_tree
+    for n in list(tree.nodes):tree.nodes.remove(n)
+    def add(kind):
+        return tree.nodes.new('ShaderNode'+kind)
+    uv=add('TexCoord')
+    split=add('SeparateXYZ')
+    tree.links.new(uv.outputs['UV'],split.inputs[0])
+    ramp=add('ValToRGB')
+    tree.links.new(split.outputs[0],ramp.inputs[0])
+    ramp.color_ramp.interpolation='EASE'
+    for e in ramp.color_ramp.elements:e.color=(0,0,0,1)
+    for f,v in [(.48,1),(.96,.46)]:
+        ramp.color_ramp.elements.new(f).color=(v,v,v,1)
+    em=add('Emission')
+    em.inputs[0].default_value=(*tint,1)
+    em.inputs[1].default_value=strength
+    mix=add('MixShader')
+    tree.links.new(ramp.outputs[0],mix.inputs[0])
+    tree.links.new(add('BsdfTransparent').outputs[0],mix.inputs[1])
+    tree.links.new(em.outputs[0],mix.inputs[2])
+    tree.links.new(mix.outputs[0],add('OutputMaterial').inputs[0])
+    ob.data.materials.append(mat)
+    return em
+flag=card('Canopy bank',(-2.94,1.41,2.80),(0,-.65,1),1.70,5.0,7.0,(1,.94,.91),-2)
+sidelight=card('Quarterlight bank',(1.55,1.81,2.31),(.85,-.35,.86),1.34,1.31,4,(1,.94,.9),-18)
+profile_card=card('Profile bank',(1.60,-2.4,3.54),(.7,-.52,.95),2.15,2.9,1,(1,.91,.86),28)
 bpy.ops.object.camera_add()
 cam=scene.camera=bpy.context.object
 rest_lift=bpy.data.objects['WingLift'].location.copy()
@@ -118,8 +157,11 @@ for view in os.getenv('VIEWS','front').split(','):
       'canopy':(.89,.583,6.4,3.94,(0,-.16,.95)),
       'nose':(.47,.265,3.6,1.55,(.59,-2.02,.445)),
     }[view]
+    flag.inputs[1].default_value=19.0 if view in ('front','roof','pearl','head') else 1.0
+    sidelight.inputs[1].default_value=5.2 if view in ('front','roof','pearl') else .55
+    profile_card.inputs[1].default_value=18 if view=='side' else .2
     hero=view in ('front','head','nose')
-    sky.data.energy=270 if view in ('front','roof','head','rail') else 60
+    sky.data.energy=135 if view in ('front','roof','head','rail') else 60
     bounce.data.energy=2 if hero else 10
     kick.data.energy=1.0 if hero else 13
     edgebox.data.energy=2 if hero else (45 if view in ('side','wheel') else 18)
