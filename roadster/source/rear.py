@@ -162,22 +162,6 @@ def build(root):
         x=i*.317; r=.009 if abs(i)<2 else .029
         loft("Separator",p,dark,[[(v,y,z) for y,z in [(1.863,.155),(1.97,.405),(2.19,.409),(2.21,.389),(2.165,.169 if abs(i)==2 else .226),(2.121,.14 if abs(i)==2 else .212)]] for v in [x-r,x+r]],.005)
     for i in range(4):
-        # Top row, vectorable bell with folded lip and dark throat.
-        c=(.264*(i-1.5),2.111,.436)
-        x,y,z=c
-        lathe("Jet cradle",p,gray,c,[(-.047,.044),(.019,.053),(.027,.036),(.03,.025)])
-        q=joint("Nozzle_"+str(i+1),p,c)
-        q['limit_degrees']=9.
-        lathe("Bell",q,heat,c,[(0,.018),(.034,.023),(.042,.032),(.064,.04),(.104,.044),(.106,.041),(.072,.038),(.05,.031),(.034,.018),(.028,.016)],n=48)
-        lathe("Throat",q,void,c,[(.028,.016),(.036,.016)])
-        lathe("Reinforcing rib",q,lip,c,[(.088,.043),(.088,.045),(.094,.045),(.094,.0435),(.0939,.042),(.0882,.042)])
-        lathe("Polished tip",q,lip,c,[(.101,.044),(.102,.045),(.107,.045),(.107,.041),(.103,.0405),(.101,.041)],n=48)
-        # Fluted heat shield, rolled lip, and a dark inner throat.
-        lathe("Bell jacket",q,trim,c,[(.047,.035),(.051,.038),(.078,.043),(.082,.043),(.082,.041),(.047,.033)],n=48)
-        for t,r in [(.055,.0395),(.065,.0415),(.075,.043)]:
-            lathe("Reinforcing rib",q,heat,c,[(t,r-.002),(t,r),(t+.002,r),(t+.002,r-.002)],n=48)
-        # Shadowed liner ring inside the bell. Attached to the gimbal.
-        lathe("Reinforcing rib",q,void,c,[(.047,.029),(.053,.030),(.053,.028),(.047,.027)],n=48)
         # Lower row, counter-rotating fans. Swept blades are a single mesh per fan.
         c=(.311*(i-1.5),2.082,.288)
         x,y,z=c
@@ -203,17 +187,8 @@ def build(root):
                 sections.append(row)
             blades.append(sections)
         skins("Fan blades",q,gray,blades,.0009,True)
-    # Vertical jets, two behind each axle.
-    for s,lr in [(-1,'L'),(1,'R')]:
-        for end,x,y,z in [('F',.845,-.80,.195),('R',.82,1.921,.39)]:
-            c=(s*x,y,z)
-            q=joint("LiftJet_"+end+lr,root,c)
-            q['travel_m']=.09
-            lathe("Jet mount",p,dark,c,[(-.059,.057),(.015,.057),(.024,.045)],True)
-            lathe("Ram",q,gray,c,[(-.111,.033),(.036,.033)],True)
-            lathe("Coupler",q,lip,c,[(.022,.04),(.026,.043),(.035,.043),(.037,.033)],True)
-            lathe("Lift bell",q,heat,c,[(.035,.026),(.05,.021),(.09,.032),(.092,.029),(.05,.016)],True)
-            lathe("Jet core",q,void,c,[(.051,.016),(.055,.016)],True)
+    import propulsion
+    propulsion.build(root,p,dark,gray,lip,void,trim)
     # Wing moves aft as it rises, before pitch adjustment.
     center=(0,2.031,.914)
     lift=joint("WingLift",root,center)

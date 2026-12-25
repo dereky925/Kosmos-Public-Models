@@ -11,7 +11,7 @@ var missing := PackedStringArray()
 
 
 func _ready() -> void:
-    var names := ["Door_L", "Door_R", "Seat_L", "Seat_R", "Yoke", "WingLift", "WingTilt"]
+    var names := ["Door_L", "Door_R", "Seat_L", "Seat_R", "Yoke", "WingLift", "WingTilt", "SideJet_L", "SideJet_R"]
     for c in CORNERS:
         for prefix in ["Suspension_", "Steer_", "Spin_", "LiftJet_"]:
             names.append(prefix + c)
@@ -73,6 +73,11 @@ func set_seat(side: String, aft_m: float) -> void:
 func set_wing(amount: float, pitch_deg: float) -> void:
     _pose("WingLift", Basis.IDENTITY, Vector3(0, 0.165, -0.12) * clampf(amount, 0.0, 1.0))
     _pose("WingTilt", Basis(Vector3.RIGHT, deg_to_rad(clampf(pitch_deg, 0.0, 15.0))))
+
+
+func set_side_jet(side: String, amount: float) -> void:
+    var direction := Vector3.RIGHT if side == "L" else Vector3.LEFT
+    _pose("SideJet_" + side, Basis.IDENTITY, direction * 0.05 * clampf(amount, 0.0, 1.0))
 
 
 func set_lift_jet(corner: String, amount: float) -> void:

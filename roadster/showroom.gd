@@ -31,6 +31,8 @@ const VIEWS = [
 var preset := 0
 
 func set_view(id: int) -> void:
+    get_meta("studio_floor").visible = true
+    if elevation < 0: elevation = 0.035
     if preset >= 5: elevation = maxf(elevation, 0.035)
     preset = id
     preload("res://lighting.gd").set_view(self, id)
@@ -63,7 +65,7 @@ func _ready() -> void:
     var ui := CanvasLayer.new()
     add_child(ui)
     for row in [["KOSMOS   /   ROADSTER     +     SPACEX", 26, 20],
-            ["Drag to orbit    ·    Scroll to zoom    ·    1–4 studio   ·   5–7 event    ·    A / D steer    ·    Space rolls wheels    ·    O doors    ·    W wing    ·    J jets    ·    R reset", 664, 16]]:
+            ["Drag to orbit    ·    Scroll to zoom    ·    1–4 studio   ·   5–7 event    ·    A / D steer    ·    Space rolls wheels    ·    O doors    ·    W wing    ·    J jets   ·   U underside   ·   R reset", 664, 16]]:
         var label := Label.new()
         label.text = row[0]
         label.position = Vector2(34, row[1])
@@ -77,7 +79,8 @@ func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
         if preset: set_view(0)
         azimuth -= event.relative.x * 0.008
-        elevation = clampf(elevation + event.relative.y * 0.006, 0.035, 1.51)
+        elevation = clampf(elevation + event.relative.y * 0.006, -1.55, 1.51)
+        get_meta("studio_floor").visible = elevation >= 0
     if event is InputEventMouseButton and event.pressed:
         if preset and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
             set_view(0)
@@ -91,6 +94,12 @@ func _unhandled_input(event: InputEvent) -> void:
             KEY_SPACE: roll = not roll
             KEY_O: doors = not doors
             KEY_W: foil = not foil
+            KEY_U:
+                set_view(0)
+                elevation = -1.48
+                azimuth = PI / 2
+                radius = 7.95
+                get_meta("studio_floor").visible = false
             KEY_J: jets = not jets
             KEY_R:
                 set_view(0)
@@ -116,6 +125,7 @@ func _process(delta: float) -> void:
     ground.set_shader_parameter("lift",deployed * 0.37)
     rig.position.y = deployed * 0.37
     for side in ["L", "R"]:
+        rig.set_side_jet(side, deployed)
         rig.set_door(side, smoothstep(0, 1, opened))
     rig.set_wing(wing, 13 * smoothstep(0.3, 1, wing))
     for corner in rig.CORNERS:

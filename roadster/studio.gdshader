@@ -207,5 +207,12 @@ void fragment() {
     } else if (finish == 0 && has_map) {
         color *= grain;
     }
+    // Inspection softbox fades in as the camera passes beneath the chassis.
+    if (finish == 0 && reference_view == 0) {
+        float under = smoothstep(.06,.65,-eye.y);
+        float rake = max(0.0,dot(n,normalize(vec3(.51,-.78,.37))));
+        float glint = bell((r.z + .18)*3.4);
+        color = mix(color, color*(1.5 + .95*rake) + vec3(.05,.061,.08)*glint, under);
+    }
     ALBEDO = OUTPUT_IS_SRGB ? color : pow(color,vec3(2.2));
 }

@@ -41,8 +41,9 @@ Every value is absolute relative to the imported pose. Use corners `FL`, `FR`, `
 | `set_wing(amount, pitch_deg)` | 0 to 1 raises the carrier 0.165 m and moves it 0.12 m aft. The foil pivots 0° to 15° about X. |
 | `set_nozzle(index, pitch_deg, yaw_deg)` | Pitch about X followed by yaw about Y, each limited to ±9°. |
 | `set_fans(angle_rad)` | Fans rotate alternately around the longitudinal axis. |
+| `set_side_jet(side, amount)` | Left or right nose outlet, 0 seated to 1 extended 0.05 m outward. |
 | `set_lift_jet(corner, amount)` | 0 retracted to 1 extended by 0.09 m downward. |
-| `reset_pose()` | Restores all 31 joint transforms. |
+| `reset_pose()` | Restores all 33 joint transforms. |
 
 ## Verify the export
 
@@ -52,4 +53,4 @@ From the folder containing `project.godot`, `roadster.glb`, `roadster.gd`, and `
 godot --headless --path . --script test.gd
 ```
 
-The test loads the GLB directly through GLTFDocument, checks the wheel hierarchy and hub positions, exercises every joint, then verifies that the neutral pose is restored. A passing run prints `Roadster GLB | 31 pivots | 0 failed checks` and exits with status 0.
+The test loads the GLB directly through GLTFDocument, checks the wheel hierarchy and hub positions, exercises every joint, then verifies that the neutral pose is restored. A passing run prints `Roadster GLB | 33 pivots | 0 failed checks` and exits with status 0.

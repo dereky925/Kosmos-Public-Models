@@ -50,6 +50,7 @@ static func setup(rig: Node3D, camera: Camera3D, stage: Node3D) -> ShaderMateria
     var ground := finish(5)
     floor_mesh.material_override = ground
     stage.add_child(floor_mesh)
+    stage.set_meta("studio_floor", floor_mesh)
     # A finite cyclorama continues the floor radiance above the horizon.
     var backdrop := MeshInstance3D.new()
     var shell := SphereMesh.new()

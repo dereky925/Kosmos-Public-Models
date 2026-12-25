@@ -48,6 +48,7 @@ func _process(delta: float) -> void:
     for side in ["L","R"]: rig.set_door(side,opened)
     rig.set_wing(wing,14 * smoothstep(0.24,1.0,wing))
     for corner in rig.CORNERS: rig.set_lift_jet(corner,deployed)
+    for side in ["L","R"]: rig.set_side_jet(side,deployed)
     rig.set_fans(32 * smoothstep(6.5,12.9,t))
     for i in range(1,5): rig.set_nozzle(i,8 * wing,5 * sin(3*t) * wing)
     camera.position = focus + 1.36*radius * Vector3(sin(azimuth)*cos(elevation),sin(elevation),cos(azimuth)*cos(elevation))

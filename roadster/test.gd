@@ -81,6 +81,15 @@ func run() -> void:
         check(bell.basis.z.y < -0.1 and bell.basis.z.x > 0.1, "nozzle %d" % i)
         var fan: Node3D = j["Fan_%d" % i]
         check((fan.basis.x.y > 0) == (i % 2 == 1), "fan %d" % i)
+    for side in ["L", "R"]:
+        var key := "SideJet_" + str(side)
+        var jet: Node3D = j[key]
+        var sign_x := 1.0 if side == "L" else -1.0
+        check(jet.global_position.x * sign_x > 0 and jet.global_position.z > 1.8, key + " nose")
+        for t in [-1.0, 0.5, 1.5, 0.0, 1.0]:
+            rig.set_side_jet(side,t)
+            var delta := Vector3(sign_x * 0.05 * clampf(t,0,1),0,0)
+            check(jet.position.is_equal_approx(rig.rest[key].origin + delta), key + " travel")
     rig.reset_pose()
     for key in j:
         check(j[key].transform.is_equal_approx(rig.rest[key]), key + " reset")
