@@ -5,6 +5,7 @@
 | City | [91 models and previews](city/) · [Full city ZIP](https://github.com/dereky925/Kosmos-Public-Models/releases/download/city-v1.0.0/city-v1.0.0.zip) |
 | Weather | [12 Godot 4.8 presets including storms and rainbows](clouds/) · [Forest preview scene](clouds/CloudRidge.tscn) |
 | Vegetation | [Tree models](trees/) and the Godot viewer below |
+| Articulated aviation | [Missile models, Blender files and Godot joint inspector](missiles/) |
 | Aviation | [AGM-84L Harpoon display model](harpoon/) · [GLB](harpoon/harpoon.glb) · [Blender generator](harpoon/build.py) |
 | Vehicles | [Tesla Roadster with SpaceX hardware](roadster/) · [GLB](roadster/roadster.glb) · [Blender scene](roadster/source/roadster.blend) · [Godot controls](roadster/CONTROLS.md) |
 
