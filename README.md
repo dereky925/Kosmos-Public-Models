@@ -6,6 +6,7 @@
 | Weather | [12 Godot 4.8 presets including storms and rainbows](clouds/) · [Forest preview scene](clouds/CloudRidge.tscn) |
 | Vegetation | [Tree models](trees/) and the Godot viewer below |
 | Aviation | [AGM-84L Harpoon display model](harpoon/) · [GLB](harpoon/harpoon.glb) · [Blender generator](harpoon/build.py) |
+| Vehicles | [Tesla Roadster with SpaceX hardware](roadster/) · [GLB](roadster/roadster.glb) · [Blender scene](roadster/source/roadster.blend) · [Godot controls](roadster/CONTROLS.md) |
 
 ## Kosmos Trees
 
