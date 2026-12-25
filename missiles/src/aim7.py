@@ -1,6 +1,6 @@
 """Sparrow in the grey and blue training scheme, with four animated mid wings."""
 from kit import *
-from aim120 import blade, lug, marks, rivets
+from aim120 import blade, lug, marks, rivets, placard, panel
 
 
 def build():
@@ -23,7 +23,7 @@ def build():
         band('Shell',.5*(y+z),z-y,r,m,root)
         band('Seam',y,.0032,r+.00025,dark,root)
         if y!=-1.39:
-            rivets(root,r,y+.014,14,steel)
+            rivets(root,r,y+.014,14,edge,dark)
     for y in (-.668,.279,1.148):
         band('Training band',y,.044,r+.0003,blue,root)
     lathe('Aft bezel',[(1.777,.102),(1.803,.102),(1.815,.097),(1.826,.091),
@@ -35,8 +35,9 @@ def build():
             b=a+s*.38
             box('Long stripe',rad(b,-1.052,r+.00025),(.015,.532,.00065),dark,root,rot=(0,b,0))
         label('Serial','R-72037',-1.027,r+.0006,a,.031,ink,root)
-        marks(root,-1.264,r,a,ink)
         marks(root,-.554,r,a,ink)
+        placard(root,r,a,-.866,'K-07  037',skin_c,ink)
+        panel(root,r,a-copysign(.365,a),.57,skin_b,steel,dark)
         label('Stencil','AIM-7M',-.438,r+.0006,a-.18*copysign(1,a),.023,ink,root)
         label('Small print','INERT',-.438,r+.0006,a+.02*copysign(1,a),.016,ink,root)
         label('Serial','K-7037',.071,r+.00065,a,.021,ink,root)
@@ -56,7 +57,7 @@ def build():
         node=hinge('Wing_'+str(i+1),rad(a,y,r+.008),direction,root,travel=11)
         cyl('Pivot cap',rad(a,y,r+.008),.031,.007,direction,steel,node,24)
         fin('Wing fillet',[(-.104,r+.008),(-.066,r+.022),(.038,r+.022),(.059,r+.008)],a,.025,face,node,.002)
-        blade('Swept wing',node,a,(r+.01,-.317,.152),(.507,.108,.174),face,edge,.019)
+        blade('Swept wing',node,a,(r+.01,-.317,.152),(.507,.108,.174),face,edge,.019,ink,'K-07   W-0'+str(i+1))
         fin('Tail bracket',[(1.398,r-.004),(1.449,r+.009),(1.686,r+.009),(1.723,r-.004)],a,.036,steel,root,.002)
-        blade('Fixed stabilizer',root,a,(r+.003,1.364,1.810),(.403,1.740,1.816),face,edge,.016)
+        blade('Fixed stabilizer',root,a,(r+.003,1.364,1.810),(.403,1.740,1.816),face,edge,.016,ink,'K-07   T-0'+str(i+1))
     return root
