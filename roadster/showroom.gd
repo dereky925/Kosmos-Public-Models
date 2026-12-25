@@ -24,10 +24,14 @@ const VIEWS = [
     [0.543531, 0.050549, 10.08468, 2368.485, 625.0, 0.001671],
     [0.002, 0.032, 14.5, 5505.0, 740.0, 0.0],
     [PI, 0.293, 8.4, 1689.0, 590.0, 0.0],
+    [1.5071054, 0.0310434, 20.9003942, 2341.3895379, 390.0, 0.0020623],
+    [0.0454161, -0.035, 15.1354905, 5032.2382021, 640.0, 0.0106435],
+    [3.0944607, 0.0789403, 23.9129982, 4192.3032053, 380.0, 0.0228056],
 ]
 var preset := 0
 
 func set_view(id: int) -> void:
+    if preset >= 5: elevation = maxf(elevation, 0.035)
     preset = id
     preload("res://lighting.gd").set_view(self, id)
     if id == 0:
@@ -53,12 +57,13 @@ func _ready() -> void:
         return
     add_child(camera)
     camera.fov = 23
+    camera.far = 160
     get_viewport().msaa_3d = Viewport.MSAA_4X
     ground = preload("res://lighting.gd").setup(rig,camera,self)
     var ui := CanvasLayer.new()
     add_child(ui)
     for row in [["KOSMOS   /   ROADSTER     +     SPACEX", 26, 20],
-            ["Drag to orbit    ·    Scroll to zoom    ·    1–4 photos    ·    A / D steer    ·    Space rolls wheels    ·    O doors    ·    W wing    ·    J jets    ·    R reset", 664, 16]]:
+            ["Drag to orbit    ·    Scroll to zoom    ·    1–4 studio   ·   5–7 event    ·    A / D steer    ·    Space rolls wheels    ·    O doors    ·    W wing    ·    J jets    ·    R reset", 664, 16]]:
         var label := Label.new()
         label.text = row[0]
         label.position = Vector2(34, row[1])
@@ -82,7 +87,7 @@ func _unhandled_input(event: InputEvent) -> void:
             radius = minf(13.0, radius + 0.28)
     if event is InputEventKey and event.pressed and not event.echo:
         match event.keycode:
-            KEY_1, KEY_2, KEY_3, KEY_4: set_view(event.keycode - KEY_1 + 1)
+            KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7: set_view(event.keycode - KEY_1 + 1)
             KEY_SPACE: roll = not roll
             KEY_O: doors = not doors
             KEY_W: foil = not foil

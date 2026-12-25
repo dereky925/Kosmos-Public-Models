@@ -13,15 +13,15 @@ def build(body,grid,line,seq,material,black,graphite,rubber,light,silver):
         # The splitter turns down and sweeps aft at the two corners.
         a=max(0.,(abs(f)-.805)/.195)
         a=a*a*(3-2*a)
-        rise=.036*(1-a)
+        rise=.034*(1-a)
         reach=.047*(1-a)
         return [(f*x,y+min(.045,max(0.,.045*(.465-z)/.205))-(.012 if z<.2 else 0.),
-                 z+(.038 if z<.20 else 0)) for x,y,z in [
-            (.670,-2.230,.469+.011*crown),
-            (.671,-2.232,.460+.011*crown),
-            (.673,-2.231,.448+.011*crown),
-            (.674,-2.230,.444+.011*crown),
-            (.677,-2.228,.438+.011*crown),
+                 z+(.048 if z<.20 else .013 if z>.4 else .009 if z>.30 else 0)) for x,y,z in [
+            (.670,-2.230,.469+.007*crown),
+            (.671,-2.232,.460+.007*crown),
+            (.673,-2.231,.448+.007*crown),
+            (.674,-2.230,.444+.007*crown),
+            (.677,-2.228,.438+.007*crown),
             (.689,-2.219,.350+.009*crown),
             (.695,-2.212,.329+.009*crown),
             (.696,-2.208,.317+.004*crown),
@@ -63,9 +63,9 @@ def build(body,grid,line,seq,material,black,graphite,rubber,light,silver):
             return (s*x,y,z)
         # Outer points lie directly on the side panel and rocker profiles.
         def hem(h):
-            t=(.465-h)/.205
-            return point(.676+t*.041,.465-t*.192,-2.23+.045*t)
-        outer=[point(.676,.465)]+[hem(r[i][2]) for i in range(1,9)]
+            t=(.478-h)/.218
+            return point(.676+t*.041,.478-t*.205,-2.23+.045*t)
+        outer=[point(.676,.478)]+[hem(r[i][2]) for i in range(1,9)]
         grid('Front blade return',body,[r[:9],outer],silver,s)
         corner=[outer[-1],hem(.26),point(.70,.253,-2.185),point(.677,.170,-2.185),r[13]]
         inner=[r[8],point(.664,.267,-2.134),point(.659,.24,-2.113),r[11],r[12]]
@@ -75,7 +75,7 @@ def build(body,grid,line,seq,material,black,graphite,rubber,light,silver):
         close('Splitter end',[[r[13],r[14],r[15],r[16]],
               [r[13],point(.7215,.142,-2.185),point(.719333,.129,-2.185),r[16]]],blade,s)
         close('Undertray corner',[[r[16],r[17]],[r[16],point(.59,.105,-2.185)]],black,s)
-        close('Blade top return',[[r[0],point(.674,.467)],[r[0],outer[0]]],silver,s)
+        close('Blade top return',[[r[0],point(.674,.480)],[r[0],outer[0]]],silver,s)
         line('Front seam',body,[outer[0],outer[-1],corner[1]],silver,.0023)
         # Two slim, set-back vertical supports as seen in the End view.
         grid('Splitter brace',body,[[point(x,z,y) for x,y in

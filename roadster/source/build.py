@@ -85,24 +85,24 @@ def curve(tab,y):
     return [(1-f*f*(3-2*f))*B+f*f*(3-2*f)*C+span*f*(1-f)*((1-f)*(C-A)/(c[0]-a[0])-f*(D-B)/(d[0]-b[0])) for A,B,C,D in list(zip(a,b,c,d))[1:]]
 # longitudinal stations, outer width, shoulder, lower glass edge x/z, upper glass edge x/z, crown
 profile=[
-(-2.23,.676,.465,.674,.467,.67,.469,.48),
-(-2.10,.811,.49,.743,.545,.641,.525,.534),
-(-1.84,.965,.548,.838,.684,.586,.645,.657),
-(-1.66,1.006,.576,.867,.742,.538,.709,.713),
-(-1.50,1.016,.591,.889,.801,.509,.764,.771),
+(-2.23,.676,.478,.674,.48,.67,.482,.489),
+(-2.10,.811,.49,.739,.551,.641,.537,.546),
+(-1.84,.965,.548,.812,.675,.586,.645,.657),
+(-1.66,1.006,.576,.861,.742,.538,.709,.713),
+(-1.50,1.016,.591,.889,.801,.509,.752,.742),
 (-1.31,1.019,.605,.862,.804,.674,.804,.817),
-(-1.09,.997,.632,.853,.802,.731,.86,.882),
-(-.875,.994,.673,.852,.792,.741,.936,.961),
-(-.48,.984,.716,.847,.805,.635,1.072,1.100),
+(-1.09,.997,.632,.853,.802,.731,.86,.892),
+(-.875,.994,.693,.852,.805,.741,.936,.973),
+(-.48,.984,.716,.847,.805,.635,1.072,1.109),
 (-.13,.983,.757,.842,.845,.573,1.167,1.185),
 (.14,.991,.787,.837,.872,.559,1.171,1.191),
 (.39,1.004,.81,.829,.90,.547,1.168,1.188),
 (.66,1.01,.83,.806,.931,.547,1.147,1.168),
 (.9,1.015,.835,.753,.968,.52,1.107,1.136),
-(1.04,1.022,.838,.704,1.009,.479,1.08,1.108),
-(1.29,1.028,.842,.764,.972,.429,1.043,1.068),
-(1.57,1.019,.855,.832,.937,.36,.997,1.02),
-(1.739,1.01,.866,.87,.924,.301,.953,.97),
+(1.04,1.022,.838,.704,1.009,.434,1.08,1.108),
+(1.29,1.028,.842,.764,.972,.395,1.043,1.068),
+(1.57,1.019,.855,.832,.937,.336,.997,1.02),
+(1.739,1.01,.866,.87,.924,.279,.948,.952),
 (1.835,1.002,.891,.923,.906,.304,.938,.944),
 (2.14,.96,.884,.919,.89,.43,.89,.89)]
 def section(y,s):
@@ -116,14 +116,14 @@ def edge(y,s):
     # Let the belt crease fade continuously around the front wheel.
     if -1.8<y<-1.02:
         q=max(0.,1-((y+1.41)/.39)**2)
-        arc=.342+.364*math.sqrt(q)+.012
+        arc=.342+.371*math.sqrt(q)+.012
         blend=max(0.,.088-abs(h-arc))
         h=max(h,arc)+blend*blend/.352+.022*q*q
         w-=.006*q*q
     return (s*w,y,h)
 def sill(y,s):
     w=curve(profile,y)[0]
-    z=curve([(-2.23,.273),(-1.8,.253),(-1,.246),(.18,.298),(1.02,.414),(1.78,.51),(2.14,.76)],y)[0]
+    z=curve([(-2.23,.273),(-1.8,.253),(-1,.260),(.18,.314),(1.02,.431),(1.78,.51),(2.14,.76)],y)[0]
     if y>1.77:z=.51+(y-1.78)*.25/.36
     rake=.045*max(0.,1-(y+2.23)/.43)**2
     return (s*(w-.015+.056*max(0,1-abs(y+2.23)/.24)**2 if y<1.78 else 1.015-(y-1.78)*.097),y+rake,z)
@@ -134,7 +134,7 @@ def strip(n,p,ys,fn,mat,s,t=0,sm=True):
     return grid(n,p,[fn(y) for y in ys],mat,s,t,sm)
 def bodywork(s):
     side='R' if s==1 else 'L'
-    door=empty('Door_'+side,root,(s*.891,-.875,.673))
+    door=empty('Door_'+side,root,(s*.891,-.875,.693))
     # door cuts have a forward rake at the hinge and a swept trailing edge
     def doorrow(f):
         y=-.875+1.205*f
@@ -167,7 +167,7 @@ def bodywork(s):
         for a in seq(-pi/2,pi/2,112):
             y=cy+(.377 if cy<0 else .39)*sin(a)
             x=curve(profile,y)[0]
-            rz=.357 if cy<0 else .388
+            rz=.369 if cy<0 else .403
             inset=.011 if cy<0 else .005
             arc.append((s*(x-inset),y,(.342 if cy<0 else .36)+rz*cos(a)))
         if cy<0:
@@ -217,6 +217,13 @@ def bodywork(s):
     strip('Blade',body,ys,lambda y:section(y,s)[2:0:-1],silver,s,.004)
     line('Hood shut',body,[section(y,s)[2] for y in ys],graphite,.0027)
     line('Service cover',body,[roof(-1.66,s,f) for f in seq(0,1,10)],graphite,.002)
+    # Triangular recesses either side of the scuttle panel.
+    def recess(y):
+        x,_,z=section(y,s)[2]
+        depth=(y+1.66)/.16
+        return [(x-s*.004,y,z+.003),(x-s*(.005+.041*depth),y,z+.003)]
+    strip('Cowl inlet',body,seq(-1.66,-1.50,12),recess,rubber,s)
+    line('Cowl lip',body,[recess(y)[0] for y in seq(-1.66,-1.50,12)],silver,.004)
     lens=material("Optics "+side,(.58,.57,.55),.44,.29)
     strip('Matrix',body,seq(-2.213,-1.93,8),lambda y:[(x,y,z+.004) for x,y,z in section(y,s)[2:0:-1]],lens,s)
     line('Lens',body,[(x,y,z+.005) for x,y,z in section(-1.93,s)[2:0:-1]],black,.003)
@@ -244,6 +251,16 @@ for ob in list(scene.objects):
         rename.append((ob,ob.name[:-1]+('L' if ob.name[-1]=='R' else 'R')))
         ob.name='swap_'+ob.name
 for ob,n in rename:ob.name=n
+# Match the hub spacing in the stage profile while retaining the nose and tail.
+# Move wheelhouses rigidly at the axles and blend into the adjacent panels.
+for ob in body.children:
+    if ob.type != 'MESH': continue
+    for v in ob.data.vertices:
+        y=v.co.y
+        a=abs(y)
+        weight=max(0.,min(1.,(a-.89)/.18,(1.845-a)/.09))
+        v.co.y+=math.copysign(.018*weight,y)
+    ob.data.update()
 bpy.context.view_layer.update()
 bpy.ops.export_scene.gltf(filepath=os.path.join(os.path.dirname(base),'roadster.glb'),export_apply=True,export_extras=True)
 for a in bpy.context.screen.areas:

@@ -42,7 +42,7 @@ func run() -> void:
         check(steering.find_child("Caliper_" + c, false, false) != null, c + " caliper")
         check(spin.find_child("Tire_" + c, true, false) != null, c + " tire")
         var origin := spin.global_position
-        var nose := 1.41 if c.begins_with("F") else -1.41
+        var nose := 1.428 if c.begins_with("F") else -1.428
         var lateral := 0.865 if c.ends_with("L") else -0.865
         check(origin.is_equal_approx(Vector3(lateral, 0.342 if c.begins_with("F") else 0.36, nose)), c + " hub position")
         rig.set_wheel(c, PI * 0.5, 12.0, 0.01)

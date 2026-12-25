@@ -62,6 +62,6 @@ static func setup(rig: Node3D, camera: Camera3D, stage: Node3D) -> ShaderMateria
 
 static func set_view(stage: Node3D, view_id: int) -> void:
     var backdrop: MeshInstance3D = stage.get_meta("studio_backdrop")
-    backdrop.visible = view_id != 0
+    backdrop.visible = view_id > 0 and view_id <= 4
     for coating in stage.get_meta("studio_coatings"):
         coating.set_shader_parameter("reference_view",view_id)

@@ -124,8 +124,8 @@ def build(root):
             rows.append([(x,yy,z-h/2),(x,yy,z+h/2),(x,yy-depth,z+h/2),(x,yy-depth,z-h/2)])
         loft(name,p,m,rows,b)
     strip("Rear optical panel",glass,.965,2.164,.834,.129,.072)
-    strip("Glass lens",ruby,.949,2.168,.835,.027,.009)
-    strip("Full width tail",led,.941,2.171,.835,.013,.007)
+    strip("Glass lens",ruby,.923,2.168,.832,.027,.009)
+    strip("Full width tail",led,.908,2.173,.832,.018,.007)
     strip("Upper lens reveal",gray,.94,2.167,.869,.003,.005,b=0)
     strip("Lower lens reveal",gray,.94,2.167,.80,.004,.005,b=0)
     strip("Tail undercut",silver,.958,2.162,.759,.043,.071)
@@ -160,7 +160,7 @@ def build(root):
         loft("Separator",p,dark,[[(v,y,z) for y,z in [(1.863,.155),(1.97,.405),(2.19,.409),(2.21,.389),(2.165,.169 if abs(i)==2 else .226),(2.121,.14 if abs(i)==2 else .212)]] for v in [x-r,x+r]],.005)
     for i in range(4):
         # Top row, vectorable bell with folded lip and dark throat.
-        c=(.264*(i-1.5),2.111,.423)
+        c=(.264*(i-1.5),2.111,.436)
         x,y,z=c
         lathe("Jet cradle",p,gray,c,[(-.047,.044),(.019,.053),(.027,.036),(.03,.025)])
         q=joint("Nozzle_"+str(i+1),p,c)

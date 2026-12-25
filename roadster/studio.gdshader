@@ -69,7 +69,7 @@ void fragment() {
         floor_light += 0.055*pool(p/vec2(6.0,5.0));
         vec2 rect = max(abs(p-vec2(0.20,-0.12))-vec2(0.78,1.82),vec2(0.0));
         float shade = 0.59*pool(rect/(0.36+lift)) + 0.41*pool(rect/(0.09+lift));
-        float contact = pool(max(abs(abs(p)-vec2(0.865,1.41))-vec2(0.13,0.105),vec2(0.0))/(0.093+lift));
+        float contact = pool(max(abs(abs(p)-vec2(0.865,1.428))-vec2(0.13,0.105),vec2(0.0))/(0.093+lift));
         floor_light *= (1.0-(0.92-0.76*lift)*shade)*(1.0-(0.96-2.1*lift)*contact);
         float horizon = smoothstep(4.0,13.0,length(p));
         floor_light = mix(floor_light,0.078+0.045*pool((SCREEN_UV-vec2(0.32,0.55))*3.7),horizon);
@@ -80,7 +80,7 @@ void fragment() {
         color *= smoothstep(-0.24,0.40,pos.y);
     }
     // Photographic presets, 1 profile, 2 three-quarter, 3 frontal, 4 tail.
-    if (reference_view > 0) {
+    if (reference_view > 0 && reference_view <= 4) {
         bool side = reference_view == 1;
         bool angle = reference_view == 2;
         bool front = reference_view == 3;
@@ -123,7 +123,7 @@ void fragment() {
                 shade = 0.91*(1.0-smoothstep(1.69,1.99,-p.y));
                 weight = smoothstep(0.62,1.0,-uv.y);
             }
-            float contact = pool(max(abs(abs(p)-vec2(0.865,1.41))-vec2(0.115,0.082),vec2(0.0))/0.058);
+            float contact = pool(max(abs(abs(p)-vec2(0.865,1.428))-vec2(0.115,0.082),vec2(0.0))/0.058);
             color = mix(vec3(0.974,0.974,1.073)*ambient, vec3(0.983,0.983,1.027)*light*(1.0-shade)*(1.0-0.98*contact),weight);
             if (rear) {color *= vec3(0.975,0.989,1.0);}
         } else if (finish == 1) {
@@ -187,6 +187,15 @@ void fragment() {
             if (front) {color *= 0.40+1.18*left;}
             if (rear) {color *= .07+.66*beam; color += vec3(.082,.088,.097)*beam*strip;}
         }
+    }
+    // Neutral inspection lighting for event camera views.
+    if (reference_view >= 5) {
+        if (finish==1) {
+            color = vec3(0.91,0.935,0.94)*(0.43+0.28*abs(n.y)+0.19*key+0.10*strip+0.07*edge);
+            if (headlamp) {color=vec3(.88,.92,1.0);}
+        }
+        if (finish==2) {color=vec3(.035,.048,.063)+vec3(.07)*strip;}
+        if (finish==0) {color*=1.4;}
     }
     ALBEDO = OUTPUT_IS_SRGB ? color : pow(color,vec3(2.2));
 }

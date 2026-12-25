@@ -259,7 +259,7 @@ def build(root):
         side = -1 if corner[1]=='L' else 1
         halfwidth=132.5 if front else 147.5
         radius=.342 if front else .36
-        mount=link('Suspension_'+corner,root,pos=(.865*side, -1.41 if front else 1.41, radius))
+        mount=link('Suspension_'+corner,root,pos=(.865*side, -1.428 if front else 1.428, radius))
         mount['axis']='Z'
         carrier=link('Steer_'+corner,mount)
         carrier['axis']='Z'
