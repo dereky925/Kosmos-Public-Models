@@ -10,9 +10,14 @@ blends.mkdir(exist_ok=True)
 dest.mkdir(exist_ok=True)
 
 def build(model):
+    from finish import calibrate,coat
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version=0
     root=importlib.import_module(model).build()
+    bpy.context.view_layer.update()
+    size=calibrate(model,root)
+    root["envelope_mm"]=[round(1000*size[k],2) for k in ("length_m","diameter_m","span_m")]
+    coat(model,root,size)
     bpy.context.view_layer.update()
     controls=[]
     for o in bpy.context.scene.objects:
@@ -20,7 +25,7 @@ def build(model):
         x,y,z=o.location
         controls.append(dict(node=o.name, parent=o.parent.name, axis=list(o['axis_godot']),
                              pivot_in_parent=[x,z,-y],preview_degrees=o['preview_degrees']))
-    manifest={'root':root.name,'forward':[0,0,1],'joints':controls}
+    manifest={"nominal":size,'root':root.name,'forward':[0,0,1],'joints':controls}
     (dest/(model+'.json')).write_text(json.dumps(manifest,indent=2)+'\n')
     for a in bpy.context.screen.areas:
         if a.type=='VIEW_3D':
@@ -28,7 +33,7 @@ def build(model):
             v.region_3d.view_distance=4.2
             v.region_3d.view_rotation=Vector((-5,2,-2)).to_track_quat('-Z','Y')
             v.overlay.show_overlays=False
-            v.shading.color_type='MATERIAL'
+            v.shading.color_type='TEXTURE'
             v.shading.show_cavity=True
             v.clip_start=.001
     bpy.ops.wm.save_as_mainfile(filepath=str(blends/(model+'.blend')),compress=True)
@@ -48,8 +53,10 @@ def build(model):
         ob.name=part.name+'_Skin'
         ob.data.transform(ob.matrix_basis)
         ob.matrix_basis=Matrix.Identity(4)
-    bpy.ops.export_scene.gltf(filepath=str(dest/(model+'.glb')),export_format='GLB',
-        export_extras=True,export_yup=True,export_animations=False,export_texcoords=False,
+        if ob.data.uv_layers:
+            ob.modifiers.new("Export triangles","TRIANGULATE")
+    bpy.ops.export_scene.gltf(filepath=str(dest/(model+'.glb')),export_format="GLB",export_apply=True,
+        export_extras=True,export_yup=True,export_animations=False,export_texcoords=True,export_tangents=True,
         export_cameras=False,export_lights=False)
     print('Exported',model,len(controls),'joints')
 

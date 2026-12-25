@@ -151,6 +151,10 @@ func load_item(i: int):
     rig = Hinges.new(model)
     heading.text = items[i][2]
     subtitle.text = "%s    /    %02d independent pivots" % [items[i][1],rig.nodes.size()]
+    var art = model.get_child(0)
+    var mm = art.get_meta("extras", {}).get("envelope_mm", [])
+    if mm.size() == 3:
+        subtitle.text += "    /    L %s    Ø %s    Span %s mm" % mm
     select.clear()
     select.add_item("All joints")
     var keys := rig.nodes.keys()

@@ -10,6 +10,41 @@ func check(condition: bool, message: String) -> void:
 func _initialize() -> void:
     call_deferred("verify")
 
+func measure(model: Node3D, spec: Dictionary) -> void:
+    var start := INF
+    var end := -INF
+    var span := 0.0
+    var diameter := 0.0
+    var wing := 0.0
+    var textured := 0
+    for skin in model.find_children("*", "MeshInstance3D", true, false):
+        for part in skin.mesh.get_surface_count():
+            var mat = skin.mesh.surface_get_material(part)
+            var painted := mat is BaseMaterial3D and mat.albedo_texture != null
+            if painted:
+                textured += 1
+                check(mat.normal_enabled and mat.normal_texture != null, "Missing normal map")
+                check(mat.roughness_texture != null and mat.metallic_texture != null, "Missing finish maps")
+            var shell: bool = painted and mat.albedo_texture.get_width() == 4096
+            for vertex in skin.mesh.surface_get_arrays(part)[Mesh.ARRAY_VERTEX]:
+                var p: Vector3 = skin.global_transform * vertex
+                start = minf(start,p.z)
+                end = maxf(end,p.z)
+                # Orthogonal projection onto the two diagonals through the tips.
+                var extent := sqrt(2.0)*(absf(p.x)+absf(p.y))
+                span = maxf(span,extent)
+                if shell:
+                    diameter = maxf(diameter,Vector2(p.x,p.y).length()*2)
+                if p.z > -.8:
+                    wing = maxf(wing,extent)
+    check(textured >= 5, "Expected a painted body and separate painted moving surfaces")
+    check(absf(end-start-spec.length_m)<.0001,"Length mismatch")
+    check(absf(diameter-spec.diameter_m)<.0001,"Body diameter mismatch")
+    check(absf(span-spec.span_m)<.0001,"Span mismatch")
+    if spec.has("wing_span_m"):
+        check(absf(wing-spec.wing_span_m)<.0001,"Centre wing span mismatch")
+    print("Visible mesh in mm    %.2f x %.2f    span %.2f" % [(end-start)*1000,diameter*1000,span*1000])
+
 func verify() -> void:
     var count := 0
     for id in ["aim9", "aim7", "aim120", "agm84", "agm65"]:
@@ -23,6 +58,7 @@ func verify() -> void:
         root.add_child(model)
         var rig = Hinges.new(model)
         var data = JSON.parse_string(FileAccess.get_file_as_string("res://models/"+id+".json"))
+        measure(model,data.nominal)
         check(rig.nodes.size() == data.joints.size(), id+" count")
         check(rig.nodes.size() == (12 if id == "aim9" else 4), id+" expected hinges")
         var totals := 0

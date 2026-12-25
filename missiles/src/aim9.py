@@ -15,6 +15,7 @@ def build():
     blue = mat("M9 | Azure", "2086CD", 0.14, 0.38)
     ink = mat("M9 | Screen ink", "222D36", 0.02, 0.63)
     bronze = mat("M9 | Bronze", "AD7C4A", 0.72, 0.32)
+    red = mat("M9 | Vermilion", "B64231", .13, .49)
     black = mat("M9 | Shadow", "11161B", 0, 0.87)
     Y = lambda t: t - 1.435
     P = lambda a, t, r: rad(a, Y(t), r)
@@ -32,6 +33,26 @@ def build():
             cyl("Slot", P(a,t,base), .0029, .0010, u, seam, root, n=10)
             cyl("Stud", P(a,t,base+.00045), .0021, .00065, u, bright, root, n=6)
 
+    # Thin conforming strips on the shoulder. Split along the lathe stations
+    # so the edges of the paint follow the changing curvature of the nose.
+    def patch(name, side, a0, a1, stations, color):
+        n=max(1,ceil((a1-a0)/.08))
+        verts=[P(side+a0+(a1-a0)*k/n,t,r) for t,r in stations for k in range(n+1)]
+        faces=[]
+        for i in range(len(stations)-1):
+            for k in range(n):
+                j=i*(n+1)+k
+                faces.append((j,j+1,j+n+2,j+n+1))
+        strip=mesh(name,verts,faces,color,root)
+        for face in strip.data.polygons:
+            face.use_smooth=True
+
+    def badge_fastener(side,t,r):
+        u=rad(side,0,1)
+        cyl("Socket shadow",P(side,t,r),.0039,.001,u,ink,root,n=12)
+        cyl("Socket lip",P(side,t,r+.0004),.0029,.001,u,etched,root,n=12)
+        cyl("Dimple",P(side,t,r+.0009),.00145,.0003,u,black,root,n=6)
+
     # Dark nose glass sits inside three different brushed metal shoulders.
     turn("Dome", [(.032*(1-cos(i*pi/24)), max(.00025,.032*sin(i*pi/24))) for i in range(13)], glass)
     turn("Lens rim", [(.031,.0318),(.032,.034),(.034,.035),(.037,.035)], bright)
@@ -41,6 +62,31 @@ def build():
                       (.335,.0635),(.582,.0635),(.585,.0626)], dark)
     for t,r in ((.053,.0427),(.076,.0496),(.096,.0531),(.111,.0546),(.273,.0629),(.432,.0638)):
         stripe(t,.0019, ink, r)
+    for side in (pi/2,3*pi/2):
+        sign=1 if sin(side)>0 else -1
+        # The red paint mark follows the USAF photo. A fine pale line
+        # accents the mark for close views.
+        mid=side+.30*sign
+        patch("Witness paint",mid,-.180,.180,[(.140,.05722),(.153,.05794)],red)
+        patch("Index",mid,-.180,.180,[(.156,.05808),(.1575,.05817)],pale)
+        for edge in (-.38,.38):
+            patch("Forebody split",side,edge-.009,edge+.009,
+                  [(.166,.05863),(.216,.06129),(.266,.06269),(.271,.06276)],black)
+        patch("Forebody split",side,-.39,.39,[(.165,.0586),(.167,.0587)],black)
+        for t,r in ((.177,.05894),(.244,.0618)):
+            for d in (-.255,.255):
+                badge_fastener(side+d,t,r)
+        # Metal-rimmed inset in the center of each dark side panel.
+        u=rad(side,0,1)
+        for r,width,color in ((.06125,.0111,ink),(.06155,.009,etched),
+                              (.06185,.007,seam),(.06215,.005,black)):
+            cyl("Recess",P(side,.214,r),width,.00055,u,color,root,n=20)
+        for delta in (-.195,.195):
+            patch("Data border",side,delta-.009,delta+.009,
+                  [(.335,.06385),(.412,.06385)],stamp)
+        label("Section print","09  /  17     M",Y(.369),.06392,side+.118*sign,.0062,pale,root)
+        for d in (-.268,-.225,-.182):
+            patch("Tick",side,d-.012,d+.012,[(.319,.06354),(.329,.06372)],pale)
     turn("Body", [(.584,.063),(.588,.0635),(2.846,.0635),(2.854,.0615)], skin)
     for t in (.571,.592,.761,.921,1.266,1.289,2.103,2.264,2.82):
         stripe(t,.0023,seam)
@@ -50,15 +96,27 @@ def build():
         turn("Clamp", [(t-.011,.0634),(t-.008,.065),(t+.008,.065),(t+.011,.0634)],bright)
     for t,r in ((.253,.0621),(.424,.0635),(.560,.0635),(.602,.0635),(1.260,.0635)):
         fasteners(t,r)
+    for t in (.582,.762,.923,1.278):
+        for a in (0.26*pi,.74*pi,1.26*pi,1.74*pi):
+            badge_fastener(a,t,.065)
     # Empty, shaded aft face. No interior components.
     turn("Terminal rim", [(2.852,.061),(2.856,.061),(2.866,.060),(2.87,.0585)], etched)
     for t,r,c in ((2.8702,.055, bright),(2.8705,.051, seam),(2.8709,.046, black)):
         stripe(t,.0006,c,r)
+    for k in range(12):
+        a=(k+.5)*tau/12
+        cyl("Rim dot",P(a,2.87055,.053),.0015,.00045,(0,1,0),ink,root,n=8)
     # Twin mounting shoes and a small dorsal cable fairing.
     for t in (1.315,2.149):
         box("Foot", P(0,t,.063), (.043,.071,.008), skin, root,.002)
         box("Neck", P(0,t,.072), (.015,.053,.014), etched, root,.0015)
         box("Shoe", P(0,t,.079), (.034,.058,.005), bright, root,.001)
+        for off in (-.017,.017):
+            cyl("Mount inset",P(0,t+off,.0815),.005,.00045,(0,0,1),seam,root,n=16)
+            cyl("Mount cap",P(0,t+off,.0818),.0036,.0004,(0,0,1),etched,root,n=6)
+        for f in (-1,1):
+            box("Shoe flange",(f*.011,Y(t),.067),(.009,.05,.002),bright,root,.00065)
+            cyl("Bracket stud",(f*.008,Y(t),.073),.0027,.002,(1,0,0),bright,root,n=8)
     lathe("Dorsal sleeve", [(Y(t),r) for t,r in ((.303,.003),(.324,.010),(.445,.010),
              (.460,.007),(.574,.007),(.583,.003))], seam, root,n=20,center=(0,.065))
     for t in (.341,.355,.542):
@@ -66,6 +124,10 @@ def build():
     box("Socket", P(0,.580,.071),(.032,.062,.024),blue,root,.004)
     box("Plate", P(0,.579,.083),(.018,.043,.002),pale,root,.0007)
 
+    for t in (.565,.593):
+        cyl("Plaque dot",P(0,t,.08395),.0019,.0005,(0,0,1),ink,root,n=8)
+    for t in (.375,.382,.389,.396,.403):
+        cyl("Sleeve rib",P(0,t,.065),.01065,.003,(0,1,0),dark,root,n=16)
     # Thin wrapped borders around the illustrated training labels.
     def stroke(t1,t2,a1,a2,steps):
         v=[P(a1+(a2-a1)*k/steps,t,.06378) for k in range(steps+1) for t in (t1,t2)]
@@ -126,18 +188,41 @@ def build():
               .00938,blue,root,.0003)
         for t in (2.395,2.493,2.612,2.71,2.789):
             cyl("Wing stud",P(a,t,.069),.002,.028,v,seam,root,n=8)
+            cyl("Wing stud rim",P(a,t,.069),.0031,.0276,v,etched,root,n=12)
+            cyl("Wing stud core",P(a,t,.069),.0013,.0284,v,bright,root,n=6)
+        # Stepped strips interrupt the otherwise smooth rail at mid-chord.
+        panel("Rail gasket",[(2.524,.063),(2.524,.073),(2.595,.073),(2.595,.063)],
+              .0278,seam,root,.00025)
+        panel("Rail tab",[(2.526,.062),(2.526,.0715),(2.593,.0715),(2.593,.062)],
+              .0283,skin,root,.00032)
+        panel("Tail tip strip",[(2.681,.2775),(2.681,.266),(2.733,.266),(2.733,.2775)],
+              .0097,etched,root,.0002)
+        for t in (2.691,2.723):
+            cyl("Tip inset",P(a,t,.272),.0029,.010,v,seam,root,n=12)
+            cyl("Tip bolt",P(a,t,.272),.0021,.0105,v,bright,root,n=6)
         # Plates turn about a short radial joint and carry their own rotating discs.
         blade = hinge("Rolleron_"+str(i+1),P(a,2.743,.245),u,root,travel=10)
         outline = [(2.701,.216),(2.701,.234),(2.742,.261),(2.742,.277),
                    (2.838,.277),(2.838,.216)]
-        panel("Bracket",[(2.701,.216),(2.701,.234),(2.742,.261),(2.766,.261),(2.766,.237),(2.838,.237),(2.838,.216)],.0102,etched,blade,.0005)
+        panel("Bracket",[(2.701,.216),(2.701,.234),(2.742,.261),(2.766,.261),(2.766,.231),(2.838,.231),(2.838,.216)],.0102,etched,blade,.0005)
         cyl("Pin",P(a,2.743,.267),.005,.024,u,bright,blade,n=16)
         for t,r in ((2.713,.226),(2.752,.226),(2.825,.226),(2.753,.264)):
+            cyl("Rivet rim",P(a,t,r),.0034,.01435,v,seam,blade,n=12)
+            cyl("Rivet center",P(a,t,r),.00115,.015,v,ink,blade,n=6)
             cyl("Rivet",P(a,t,r),.0023,.0147,v,etched,blade,n=10)
         # Raised cheek plates on both faces leave a visible channel for the wheel.
         for s in (-1,1):
             prism("Cheek", [P(a,t,r)+v*(s*.006) for t,r in outline], v*.002, bright,blade,.0004)
-        hub=P(a,2.796,.266)
+        hub=P(a,2.796,.25590)
+        panel("Rolled edge",[(2.705,.235),(2.738,.256),(2.738,.252),(2.705,.231)],
+              .0147,etched,blade,.00022)
+        rim=[(2.755,.263),(2.767,.250),(2.784,.243),
+             (2.814,.243),(2.825,.252),(2.828,.263)]
+        for face in (-1,1):
+            prism("Rolleron bevel", [P(a,t,r)+v*(face*.00715) for t,r in rim],
+                  v*.00065,etched,blade,.00018)
+        cyl("Hub washer",hub,.011,.0156,v,seam,blade,n=24)
+        cyl("Center recess",hub,.002,.0195,v,ink,blade,n=6)
         cyl("Cap",hub,.009,.017,v,etched,blade,n=18)
         cyl("Axle",hub,.004,.019,v,bright,blade,n=10)
         wheel=hinge("Wheel_"+str(i+1),hub,v,blade,travel=90)

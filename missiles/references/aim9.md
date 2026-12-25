@@ -9,3 +9,9 @@ The exterior combines a training paint scheme with an uncovered nose. Compare th
 Four canards can be posed individually. Each fixed aft wing carries a separate rolleron, which in turn carries a wheel. Rotate a wheel in its parent’s local frame so that it follows the rolleron throughout the pose. The pivots, profiles and example animation angles are approximations for screen use.
 
 The [Spicy110 Sidewinder video](https://www.youtube.com/watch?v=y1kUzjdkxG8) supplied two public YouTube preview frames. The [canard close-up](https://i.ytimg.com/vi/y1kUzjdkxG8/hq2.jpg) informed the small stamped arrow and lettering. The [rolleron close-up](https://i.ytimg.com/vi/y1kUzjdkxG8/hq3.jpg) informed the shape of the exposed teeth between silver cheek plates. The full stream was unavailable. These close-ups are family references and may show an earlier variant.
+
+## Scale and finish
+
+The [USAF AIM-9M illustration caption](https://www.af.mil/About-Us/The-Book/Enlisted-Ranks/igphoto/2000427151/) gives a length of 113 in, a body diameter of 5 in and a span of 22 in. The wheel crests sit inside the nominal tip envelope in the rest pose.
+
+![Paint and fastener detail in Godot](../previews/aim9-detail.jpg)
