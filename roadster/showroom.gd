@@ -17,6 +17,29 @@ var foil := false
 var ready_to_pose := false
 
 var ground: ShaderMaterial
+# Azimuth, elevation, radius, focal length in reference pixels, frame height, roll.
+# The extra margin keeps the showroom controls clear of the body.
+const VIEWS = [
+    [1.508002, 0.017398, 18.02708, 3333.123, 580.0, -0.001763],
+    [0.543531, 0.050549, 10.08468, 2368.485, 625.0, 0.001671],
+    [0.002, 0.032, 14.5, 5505.0, 740.0, 0.0],
+    [PI, 0.293, 8.4, 1689.0, 590.0, 0.0],
+]
+var preset := 0
+
+func set_view(id: int) -> void:
+    preset = id
+    preload("res://lighting.gd").set_view(self, id)
+    if id == 0:
+        radius = 7.9
+        camera.fov = 23
+        return
+    var view: Array = VIEWS[id - 1]
+    azimuth = view[0]
+    elevation = view[1]
+    radius = view[2]
+    camera.fov = rad_to_deg(2.0 * atan(view[4] / (2.0 * view[3])))
+
 
 func _ready() -> void:
     var doc := GLTFDocument.new()
@@ -35,7 +58,7 @@ func _ready() -> void:
     var ui := CanvasLayer.new()
     add_child(ui)
     for row in [["KOSMOS   /   ROADSTER     +     SPACEX", 26, 20],
-            ["Drag to orbit    ·    Scroll to zoom    ·    A / D steer    ·    Space rolls wheels    ·    O doors    ·    W wing    ·    J jets    ·    R reset", 664, 16]]:
+            ["Drag to orbit    ·    Scroll to zoom    ·    1–4 photos    ·    A / D steer    ·    Space rolls wheels    ·    O doors    ·    W wing    ·    J jets    ·    R reset", 664, 16]]:
         var label := Label.new()
         label.text = row[0]
         label.position = Vector2(34, row[1])
@@ -47,20 +70,25 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
+        if preset: set_view(0)
         azimuth -= event.relative.x * 0.008
         elevation = clampf(elevation + event.relative.y * 0.006, 0.035, 1.51)
     if event is InputEventMouseButton and event.pressed:
+        if preset and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+            set_view(0)
         if event.button_index == MOUSE_BUTTON_WHEEL_UP:
             radius = maxf(2.65, radius - 0.28)
         if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
             radius = minf(13.0, radius + 0.28)
     if event is InputEventKey and event.pressed and not event.echo:
         match event.keycode:
+            KEY_1, KEY_2, KEY_3, KEY_4: set_view(event.keycode - KEY_1 + 1)
             KEY_SPACE: roll = not roll
             KEY_O: doors = not doors
             KEY_W: foil = not foil
             KEY_J: jets = not jets
             KEY_R:
+                set_view(0)
                 roll = false
                 doors = false
                 jets = false
@@ -90,7 +118,8 @@ func _process(delta: float) -> void:
     rig.set_fans(travel * 2 + deployed * PI)
     for i in range(1, 5):
         rig.set_nozzle(i, 7 * deployed, steer * 0.35)
-    var focus := Vector3.UP * (0.57 + opened * 0.37 + deployed * 0.37)
-    camera.position = focus + (radius + opened * 1.48) * Vector3(
+    var focus := Vector3.UP * ((0.58 if preset else 0.57) + opened * 0.37 + deployed * 0.37)
+    camera.position = focus + (radius * (1.0 + opened * 0.6) if preset else radius + opened * 1.48) * Vector3(
         sin(azimuth) * cos(elevation), sin(elevation), cos(azimuth) * cos(elevation))
     camera.look_at(focus)
+    if preset: camera.rotate_object_local(Vector3.BACK, VIEWS[preset - 1][5])

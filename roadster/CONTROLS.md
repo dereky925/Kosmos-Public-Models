@@ -33,7 +33,7 @@ Every value is absolute relative to the imported pose. Use corners `FL`, `FR`, `
 
 | Call | Local motion in Godot |
 |---|---|
-| `drive(distance_m, steer_deg)` | All wheels roll about +X using radius 0.36 m. Positive distance means forward. Front wheels steer about +Y, positive to the left. Rear steer and compression reset to zero. The yoke turns four degrees per degree of steering. |
+| `drive(distance_m, steer_deg)` | All wheels roll about +X using a 0.342 m front radius and 0.36 m rear radius. Positive distance means forward. Front wheels steer about +Y, positive to the left. Rear steer and compression reset to zero. The yoke turns four degrees per degree of steering. |
 | `set_wheel(corner, roll_rad, steer_deg, compression_m)` | Per-wheel override. Suspension moves along +Y, then steering turns about +Y, then the hub spins about +X. The brake caliper stays with the steering knuckle. For individual suspension, call this after `drive` or instead of it. |
 | `set_yoke(angle_deg)` | Turns about local −Z on the pitched column. |
 | `set_door(side, amount)` | 0 closed to 1 open. Pivots 65° about X, then 27° outward about the longitudinal axis. |

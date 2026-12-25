@@ -17,14 +17,17 @@ def link(name, parent, data=None, pos=(0, 0, 0)):
 def paints():
     result = {}
     for key, color, metallic, rough in [
-        ('Tire', (.014,.016,.019), 0, .53),
+        ('Tire', (.012,.013,.017), 0, .52),
+        ('Relief', (.019,.021,.025), .07, .32),
+        ('Slot', (.008,.009,.012), .45, .20),
+        ('Edge', (.26,.27,.29), .74, .28),
         ('Liner', (.004,.005,.007), .1, .62),
         ('Black chrome', (.027,.032,.043), .74, .20),
         ('Dark alloy', (.087,.098,.115), .77, .30),
         ('Satin', (.295,.29,.292), .65, .35),
         ('Diamond cut', (.68,.72,.77), .86, .20),
-        ('Rotor', (.25,.24,.22), .73, .38),
-        ('Titanium', (.32,.236,.144), .71, .29)
+        ('Rotor', (.122,.107,.085), .8, .35),
+        ('Titanium', (.21,.145,.093), .72, .29)
     ]:
         mat = bpy.data.materials.new('Wheels | ' + key)
         mat.use_nodes = True
@@ -92,7 +95,7 @@ def tire(t,w):
           (w,320),(w-1,328),(w-3,335),(w-7,342),(w-12,348),(w-19,353),(w-30,357),
           (w-42,359),(w*.33+5,360),(w*.33+3,353),(w*.33-3,353),(w*.33-5,360)]
     t.lathe([(-x,r) for x,r in half]+half[::-1], 'Tire', 96)
-    for rad,x in [(303,w-2),(324,w-.35),(327,w-.65)]:
+    for rad,x in [(299,w-2),(303,w-2),(324,w-.35),(327,w-.65),(330,w-1.5)]:
         t.lathe([(x-.6,rad+.8),(x+.6,rad),(x-.6,rad-.8)], 'Tire')
     for sign in (1,-1):
         for i in range(48):
@@ -102,6 +105,38 @@ def tire(t,w):
                 row = t.row(polar(sign*x,r+.32,a+sign*d) for d in (.004,-.004))
                 if prev: t.seam(prev,row,'Liner',False)
                 prev = row
+
+
+    # Moulded sidewall markings, laid on a cylindrical strip in the direction of reading.
+    strokes = {
+        'T': [(0,1,1,1),(.5,1,.5,0)],
+        'R': [(0,0,0,1),(0,1,.9,1),(.9,1,.9,.53),(.9,.53,0,.53),(.45,.53,1,0)],
+        'O': [(0,.05,0,.95),(0,1,1,1),(1,.95,1,.05),(1,0,0,0)],
+        'F': [(0,0,0,1),(0,1,1,1),(0,.5,.8,.5)],
+        'E': [(0,0,0,1),(0,1,1,1),(0,.5,.8,.5),(0,0,1,0)],
+        'P': [(0,0,0,1),(0,1,.9,1),(.9,1,.9,.53),(.9,.53,0,.53)],
+        'Z': [(0,1,1,1),(1,1,0,0),(0,0,1,0)],
+        ' ': []
+    }
+    for word,phase in [('TROFEO',2.81),('P ZERO',2.81+pi)]:
+        for k,letter in enumerate(word):
+            for n,(u,v,f,g) in enumerate(strokes[letter]):
+                length=((f-u)**2+(g-v)**2)**.5
+                points=[]
+                for along,across in [(-.07,-.103),(length+.07,-.103),(length+.07,.103),(-.07,.103)]:
+                    y=v+(along*(g-v)+across*(f-u))/length
+                    x=u+(along*(f-u)-across*(g-v))/length+.21*y
+                    a=phase-t.side*(k*17+x*12-50)/315
+                    points.append(polar(w+.54+n*.04,307+y*13,a))
+                points=points[::t.side]
+                ids=t.row(points)
+                t.face(ids,'Relief')
+                base=t.row((w-2,y,z) for x,y,z in points)
+                t.seam(base,ids,'Tire',smooth=False)
+        for i in range(4):
+            a=phase-t.side*(.19+i*.018)
+            t.face(t.row(polar(w+.51,r,a+offset) for r,offset in
+                         [(308,.006),(308,-.006),(317-i*1.8,-.013),(317-i*1.8,-.001)]),'Relief')
 
 
 def brakes(rotor,cal,w,front):
@@ -132,19 +167,28 @@ def brakes(rotor,cal,w,front):
             cal.face(row,'Titanium')
         prev=row
     cal.face(prev[::-1],'Titanium')
+    # Cast ribs, piston bosses and fastening bolts visible through the aero slots.
+    for a in (-.397,-.242,0,.242,.397):
+        c=polar(0,r-14,a+(0 if front else pi))[1:]
+        radius=11 if abs(a)>.3 else 19
+        cal.lathe([(x+24,radius),(x+33,radius),(x+36,radius-4)],'Titanium',16,c,True,True)
+        cal.lathe([(x+35,6),(x+38,5)],'Dark alloy',6,c,False,True)
+    for a in (-.29,.29):
+        c=polar(0,r+10,a+(0 if front else pi))[1:]
+        cal.lathe([(x+24,6),(x+33,6)],'Diamond cut',8,c,False,True)
 
 
 def blade(m,w,angle):
     # Face boundaries are equidistant from the adjacent radial slots.
     # Section sweep along radius, upper surface goes from +theta to -theta.
     prev=None
-    for r,x,slot in [(48,w-28,19),(87,w-18,23),(180,w-9,26),(252,w-6,29),(287,w-6,32)]:
+    for r,x,slot in [(51,w-21,14),(71,w-16,24),(95,w-12,26),(180,w-7,30),(252,w-6,32),(287,w-6,34)]:
         h=pi/6-asin(slot/r)
-        b=min(.36*h,4/r)
+        b=min(.36*h,5/r)
         row=m.row(polar(x+dx,r,angle+da) for dx,da in [
             (-4,h),(0,h-b),(.5,0),(0,-h+b),(-4,-h),(-24,-h),(-29,0),(-24,h)])
         if prev:
-            m.seam(prev,row,['Dark alloy','Black chrome','Black chrome','Dark alloy']+['Black chrome']*4,smooth=False)
+            m.seam(prev,row,['Edge','Black chrome','Black chrome','Edge']+['Slot']*4,smooth=False)
         else:
             m.face(row[::-1],'Black chrome')
         prev=row
@@ -152,14 +196,14 @@ def blade(m,w,angle):
 
     # Geometric bevel and radiused outer lip, mirrored on each spoke.
     prev=None
-    for r,dx,slot in [(89,-15,39),(97,-13,39),(141,-8,38),(207,-4,38),(251,-3,38),
-                      (272,-4,38),(282,-6,38),(284,-8,37),(284,-11,36)]:
+    for r,dx,slot in [(101,-9,49),(110,-7,48),(141,-4,46),(199,-2,44),(247,-2,42),
+                      (248,-2,42),(275,-6,39),(283,-7,38),(284,-9,37),(285,-12,37)]:
         h=pi/6-asin(slot/r)
-        row=m.row(polar(w+dx+(1-(j/10-1)**2)*min(4,(r-89)*.05),
+        row=m.row(polar(w+dx+(1-(j/10-1)**2)*min(3,(r-104)*.05),
                         r,angle+h*(1-j/10)) for j in range(21))
         ends=m.row([polar(w+dx-6,r,angle+h),polar(w+dx-6,r,angle-h)])
         if prev:
-            m.seam(prev,row,'Satin'  if r < 284 else 'Diamond cut',False)
+            m.seam(prev,row,'Satin' if r < 284 else 'Diamond cut',False)
             for k in (0,-1):
                 if k==0:
                     m.face([prev[k],row[k],ends[k],old[k]],'Dark alloy')
@@ -176,29 +220,36 @@ def face(m,w):
     m.lathe([(-w+9,279),(-w+8,291),(-w+13,295),(w-10,295),
              (w-6,294),(w-5,291),(w-5,289),(w-8,285),(w-30,278),
              (w-42,268),(-w+25,268)],'Black chrome')
+    # Recessed dark dust shield behind the brake rotor.
+    m.lathe([(w-156,158),(w-156,243),(w-153,244),(w-153,158)],'Slot',64,smooth=False)
     m.lathe([(w-6,291),(w-4,290),(w-5,288)],'Dark alloy')
     for j in range(6):
         a=j*tau/6
         blade(m,w,a)
         # Radial bridges across air slots at the rim.
         prev=None
-        for r,d,h in [(243,37,31),(252,32,32),(281,19,34),(289,15,34)]:
+        for r,d,h in [(199,48,35),(245,35,35),(249,24,35),(281,14,36),(289,12,36)]:
             row=m.row(polar(w-d+dx,r,a+pi/6+sign*h/r) for dx,sign in [(0,1),(0,-1),(-16,-1),(-16,1)])
-            if prev: m.seam(prev,row,'Dark alloy',smooth=False)
+            if prev: m.seam(prev,row,'Dark alloy' if r > 245 else 'Slot',smooth=False)
             else: m.face(row[::-1],'Black chrome')
             prev=row
         m.face(row,'Black chrome')
-    m.lathe([(w-80,62),(w-54,79),(w-36,79),(w-25,56),(w-23,35)],'Black chrome',60,caps=True)
+    m.lathe([(w-80,62),(w-54,76),(w-29,71),(w-19,51),(w-16,45),(w-15,34)],'Black chrome',60,caps=True)
     for j in range(6):
-        c=polar(0,52,(j+.5)*tau/6)[1:]
-        m.lathe([(w-29,10),(w-22,10)],'Liner',12,c,False,True)
-        m.lathe([(w-23,7),(w-20,6)],'Dark alloy',6,c,False,True)
-    m.lathe([(w-26,35),(w-19,35),(w-18,34),(w-17,31)],'Dark alloy',48,caps=True)
-    m.lathe([(w-18,30),(w-16,30)],'Black chrome',48,caps=True)
+        a=(j+.5)*tau/6
+        prev=None
+        for r,d,h in [(40,16,19),(54,16,22),(78,19,24),(86,22,22),(91,24,20)]:
+            row=m.row(polar(w-d+dx,r,a+k*h/r) for dx,k in [(-5,1),(0,.82),(0,-.82),(-5,-1),(-16,-1),(-16,1)])
+            if prev: m.seam(prev,row,['Black chrome','Black chrome','Black chrome','Slot','Slot','Slot'],smooth=False)
+            else: m.face(row[::-1],'Slot')
+            prev=row
+        m.face(row,'Slot')
+    m.lathe([(w-24,37),(w-15,37),(w-12,34),(w-12,30)],'Slot',48,caps=True)
+    m.lathe([(w-13,31),(w-10,30),(w-9,27)],'Dark alloy',48,caps=True)
     # Emblem in the axle cap.
     for profile in [[(0,-21),(3,9),(13,7),(17,11),(5,13),(0,9),(-5,13),(-17,11),(-13,7),(-3,9)],
                     [(-19,12),(-10,14),(0,15),(10,14),(19,12),(20,15),(10,17),(0,18),(-10,17),(-20,15)]]:
-        m.face(m.row((w-15,y,z) for y,z in profile),'Diamond cut')
+        m.face(m.row((w-8,y,z) for y,z in profile),'Black chrome')
 
 
 def build(root):
@@ -207,16 +258,22 @@ def build(root):
         front = corner[0]=='F'
         side = -1 if corner[1]=='L' else 1
         halfwidth=132.5 if front else 147.5
-        mount=link('Suspension_'+corner,root,pos=(.865*side, -1.41 if front else 1.41, .36))
+        radius=.342 if front else .36
+        mount=link('Suspension_'+corner,root,pos=(.865*side, -1.41 if front else 1.41, radius))
         mount['axis']='Z'
         carrier=link('Steer_'+corner,mount)
         carrier['axis']='Z'
         hub=link('Spin_'+corner,carrier)
         hub['axis']='X'
-        hub['radius_m']=.36
+        hub['radius_m']=radius
         tyre,rim,disc,pad=[Part(side) for _ in range(4)]
         tire(tyre,halfwidth)
         face(rim,halfwidth)
         brakes(disc,pad,halfwidth,front)
         for name,part in [('Tire',tyre),('Aero',rim),('Disc',disc),('Caliper',pad)]:
-            part.publish(name+'_'+corner,carrier if part is pad else hub,palette)
+            obj=part.publish(name+'_'+corner,carrier if part is pad else hub,palette)
+            if front:
+                for v in obj.data.vertices:
+                    v.co.y *= radius/.36
+                    v.co.z *= radius/.36
+                obj.data.update()

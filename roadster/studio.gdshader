@@ -3,6 +3,8 @@ render_mode unshaded, cull_disabled;
 
 // Display-referred studio lighting for the showroom's Compatibility renderer.
 uniform int finish;
+uniform int reference_view = 0;
+uniform bool headlamp = false;
 uniform vec3 pigment;
 uniform float lift;
 varying vec3 pos;
@@ -76,6 +78,115 @@ void fragment() {
     } else {
         color = pigment * (0.25 + 0.26*key + 0.30*fill + 0.17*wash + 0.19*strip + 0.15*edge);
         color *= smoothstep(-0.24,0.40,pos.y);
+    }
+    // Photographic presets, 1 profile, 2 three-quarter, 3 frontal, 4 tail.
+    if (reference_view > 0) {
+        bool side = reference_view == 1;
+        bool angle = reference_view == 2;
+        bool front = reference_view == 3;
+        bool rear = reference_view == 4;
+        vec3 cool = vec3(0.953,0.95,1.065);
+        float left = 1.0-smoothstep(-0.9,0.9,pos.x);
+        float face = smoothstep(0.08,0.77,abs(n.x));
+        float fore = smoothstep(0.25,1.75,pos.z);
+        float beam = smoothstep(-0.17,0.11,pos.x - 0.58*(pos.z+2.15)+0.29);
+        if (finish == 5 || finish == 6) {
+            // Measure outgoing rays on the plane through the studio turntable.
+            // Floor and backdrop then agree at the horizon, even with a cropped camera.
+            vec3 v = mat3(VIEW_MATRIX)*eye;
+            vec2 uv = -v.xy/max(0.01,v.z)*length(CAMERA_POSITION_WORLD-vec3(0.0,0.58,0.0));
+            vec2 p = pos.xz;
+            float ambient = 0.042+0.042*pool((uv-vec2(-1.2,0.15))/vec2(2.0,1.15));
+            float light = 0.0;
+            float shade = 0.0;
+            float weight = 0.0;
+            if (side) {
+                ambient = 0.026+0.062*bell((uv.y-0.12)*1.35)+0.084*pool((uv-vec2(-2,-0.05))/vec2(1.2,0.70));
+                light = 0.022 + (0.063+0.61*bell((uv.x+2.45)*0.53)+0.108*bell((uv.x-0.4)*0.52))*bell((uv.y+0.59)*5.8);
+                shade = 0.98*smoothstep(0.0,0.07,1.04-p.x)*smoothstep(0.0,0.13,1.99-p.y);
+                weight = smoothstep(0.427,0.50,-uv.y);
+            } else if (angle) {
+                ambient = 0.065+0.102*pool((uv-vec2(-2.0,-0.16))/vec2(1.45,0.92));
+                light = 0.055 + (0.52*bell((uv.x+2.3)*0.56)+0.105*bell((uv.x-0.1)*0.56))*bell((uv.y+0.71)*2.35);
+                float d = length(max(abs(p-vec2(1.31,-0.29))-vec2(1.86,2.32),vec2(0.0)));
+                shade = (1.0-smoothstep(0.13,0.175,d))*(0.975-0.51*smoothstep(0.45,2.45,p.x)) * (1.0-smoothstep(0.84,0.868,-uv.y));
+                weight = smoothstep(0.39,0.47,-uv.y+uv.x*0.058);
+            } else if (front) {
+                ambient = 0.037+0.094*pool((uv-vec2(-1.1,0.1))/vec2(1.48,0.86));
+                light = 0.109+0.198*bell((uv.x+1.45)*0.7)+0.29*pool((uv-vec2(-1.2,-0.58))/vec2(0.90,0.093));
+                shade = (1.0-smoothstep(2.71,2.77,p.y))*smoothstep(-0.94,-0.84,p.x-0.155*p.y+0.132)*0.89;
+                weight = smoothstep(0.289,0.46,-uv.y+uv.x*.048);
+            } else {
+                ambient = 0.022+0.061*pool(uv*0.6)+0.35*pool((uv-vec2(0.09,0.47))/vec2(1.22,0.26));
+                float cut = smoothstep(-0.78,-0.58,p.x+0.94*(p.y+2.0))*smoothstep(-1.32,-1.01,-p.x-0.94*(p.y+2.0));
+                light = 0.023+cut*(0.42+0.41*pool((p-vec2(0.55,-2.86))/vec2(0.68,1.90)));
+                shade = 0.91*(1.0-smoothstep(1.69,1.99,-p.y));
+                weight = smoothstep(0.62,1.0,-uv.y);
+            }
+            float contact = pool(max(abs(abs(p)-vec2(0.865,1.41))-vec2(0.115,0.082),vec2(0.0))/0.058);
+            color = mix(vec3(0.974,0.974,1.073)*ambient, vec3(0.983,0.983,1.027)*light*(1.0-shade)*(1.0-0.98*contact),weight);
+            if (rear) {color *= vec3(0.975,0.989,1.0);}
+        } else if (finish == 1) {
+            float y = 0.0;
+            if (side) {
+                float flank = 0.117+0.133*wash+0.19*bell((pos.z-1.28)*3.6);
+                flank += 0.34*bell((pos.z+1.22)*4.9)*smoothstep(0.33,0.84,pos.y);
+                flank += 0.525*smoothstep(1.62,1.88,pos.z);
+                float upper = 0.46+0.39*wash+0.13*fore;
+                upper -= 0.30*bell((pos.z-1.23)*4.85)*smoothstep(0.57,0.85,abs(n.x));
+                upper += 0.18*bell((pos.y-0.82+0.086*pos.z)*13.5);
+                y = mix(flank,upper,smoothstep(.05,.64,n.y));
+                y += 0.63*fore*smoothstep(0.77,0.86,pos.y);
+                y -= .21*bell((pos.z-1.26)*4.3);
+                y -= 0.18*smoothstep(1.05,1.6,-pos.z)*panel;
+            } else if (angle) {
+                float body = 0.123+0.084*wash+0.083*fore;
+                body += 0.065*bell((pos.z-0.7)*2.2)*smoothstep(0.3,0.96,pos.y);
+                float top = 0.515+0.281*wash-0.262*smoothstep(1.74,2.18,pos.z);
+                top += 0.088*bell((pos.z-1.67)*4.1);
+                y = mix(body,top,smoothstep(0.14,0.79,n.y));
+                y -= fore*smoothstep(0.55,0.77,abs(pos.x))*panel*face*0.45;
+                y += 0.043*strip+0.06*edge;
+            } else if (front) {
+                float bonnet = 0.289 + 0.214*left+0.078*smoothstep(1.8,2.23,pos.z);
+                float lateral = 0.104+0.68*left + 0.074*max(n.z,0.0);
+                y = mix(bonnet,lateral,smoothstep(0.2,0.59,abs(n.x)));
+                y += 0.17*edge+0.034*strip;
+                if (pos.y>.79 && pos.z>0.2) {y = .83+.17*left;}
+                y *= 0.16+0.84*smoothstep(-.84,.0,pos.z);
+                if (headlamp) {y = .42+.71*bell((pos.z-1.973)*22.0);}
+            } else {
+                float spot = beam*(0.565+0.18*bell((pos.x-0.47)*2.3));
+                y = 0.024+0.047*panel+spot;
+                y += 0.07*strip+0.083*edge;
+                y *= 1.0-0.66*smoothstep(-1.62,-0.88,pos.z);
+            }
+            color = mix(cool,vec3(1.007,0.996,0.994),smoothstep(.24,.87,y))*max(.027,y);
+        } else if (finish == 2) {
+            float h = pos.y-lift;
+            float sheen = 0.0;
+            if (side) {
+                sheen = 0.745*bell((pos.z-0.99)*1.37)*(1.0-smoothstep(.745,1.14,h));
+                sheen += 0.062*smoothstep(.30,.33,r.y);
+            } else if (angle) {
+                sheen = 0.445*smoothstep(-.11,.71,-pos.x+.65*(h-.82))*smoothstep(.69,1.18,h);
+                sheen += 0.09*smoothstep(.11,.16,r.y)*face;
+            } else if (front) {
+                sheen = 0.064*(1.0-smoothstep(.73,1.24,h))*(0.47+left)+.03*left;
+                sheen *= 0.56+0.44*(1.0-smoothstep(-.12,-.09,pos.x));
+            }
+            color = vec3(.076,.057,.058)+vec3(1.0,.86,.78)*(sheen+.012*strip);
+            if (rear) {color = vec3(.017,.02,.03)+vec3(.033,.036,.046)*bell((r.y-.54)*3.8);}
+        } else if (finish == 3) {
+            color = vec3(.74,.002,.006)+vec3(.26,.033,.22)*smoothstep(-.28,.943,pos.x);
+        } else if (finish == 4) {
+            color = vec3(1.0,.992,.949);
+        } else {
+            if (side) {color *= 0.91+0.54*fore+0.21*strip;}
+            if (angle) {color *= 0.75+0.48*fore+0.31*strip;}
+            if (front) {color *= 0.40+1.18*left;}
+            if (rear) {color *= .07+.66*beam; color += vec3(.082,.088,.097)*beam*strip;}
+        }
     }
     ALBEDO = OUTPUT_IS_SRGB ? color : pow(color,vec3(2.2));
 }

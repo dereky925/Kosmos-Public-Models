@@ -3,7 +3,8 @@ extends Node3D
 ## Absolute local articulation controls. No automatic motion or physics.
 
 const CORNERS = ["FL", "FR", "RL", "RR"]
-const RADIUS_M = 0.36
+const FRONT_RADIUS_M = 0.342
+const REAR_RADIUS_M = 0.36
 var joints := {}
 var rest := {}
 var missing := PackedStringArray()
@@ -51,7 +52,8 @@ func set_yoke(angle_deg: float) -> void:
 
 func drive(distance_m: float, steer_deg: float) -> void:
     for c in CORNERS:
-        set_wheel(c, fposmod(distance_m / RADIUS_M, TAU), steer_deg if c.begins_with("F") else 0.0)
+        var radius := FRONT_RADIUS_M if c.begins_with("F") else REAR_RADIUS_M
+        set_wheel(c, fposmod(distance_m / radius, TAU), steer_deg if c.begins_with("F") else 0.0)
     set_yoke(steer_deg * 4.0)
 
 

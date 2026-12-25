@@ -86,36 +86,47 @@ def curve(tab,y):
 # longitudinal stations, outer width, shoulder, lower glass edge x/z, upper glass edge x/z, crown
 profile=[
 (-2.23,.676,.465,.674,.467,.67,.469,.48),
-(-2.10,.84,.49,.732,.556,.634,.523,.536),
-(-1.84,.967,.538,.829,.687,.59,.623,.642),
-(-1.60,1.012,.573,.876,.766,.555,.694,.716),
-(-1.34,1.019,.601,.886,.8,.53,.755,.778),
-(-1.09,.994,.632,.876,.79,.725,.848,.872),
-(-.875,.973,.659,.856,.78,.839,.92,.944),
-(-.48,.955,.706,.842,.799,.733,1.056,1.085),
-(-.13,.955,.749,.837,.838,.645,1.141,1.172),
-(.14,.963,.777,.834,.865,.621,1.153,1.187),
-(.39,.98,.798,.835,.89,.619,1.149,1.181),
-(.66,1,.824,.842,.924,.637,1.128,1.156),
-(.9,1.015,.846,.853,.965,.686,1.095,1.123),
-(1.04,1.022,.857,.861,1.013,.722,1.069,1.10),
-(1.29,1.03,.875,.883,.984,.604,1.038,1.059),
-(1.57,1.027,.886,.907,.943,.455,.997,1.009),
-(1.835,1.002,.891,.923,.906,.43,.946,.946),
+(-2.10,.811,.49,.743,.545,.641,.525,.534),
+(-1.84,.965,.548,.838,.684,.586,.645,.657),
+(-1.66,1.006,.576,.867,.742,.538,.709,.713),
+(-1.50,1.016,.591,.889,.801,.509,.764,.771),
+(-1.31,1.019,.605,.862,.804,.674,.804,.817),
+(-1.09,.997,.632,.853,.802,.731,.86,.882),
+(-.875,.994,.673,.852,.792,.741,.936,.961),
+(-.48,.984,.716,.847,.805,.635,1.072,1.100),
+(-.13,.983,.757,.842,.845,.573,1.167,1.185),
+(.14,.991,.787,.837,.872,.559,1.171,1.191),
+(.39,1.004,.81,.829,.90,.547,1.168,1.188),
+(.66,1.01,.83,.806,.931,.547,1.147,1.168),
+(.9,1.015,.835,.753,.968,.52,1.107,1.136),
+(1.04,1.022,.838,.704,1.009,.479,1.08,1.108),
+(1.29,1.028,.842,.764,.972,.429,1.043,1.068),
+(1.57,1.019,.855,.832,.937,.36,.997,1.02),
+(1.739,1.01,.866,.87,.924,.301,.953,.97),
+(1.835,1.002,.891,.923,.906,.304,.938,.944),
 (2.14,.96,.884,.919,.89,.43,.89,.89)]
 def section(y,s):
     w,h,b,z,u,v,c=curve(profile,y)
+    if y <= -1.5:
+        # Straight bonnet shut lines without a kink at the windshield.
+        u=.509+(-1.5-y)*(.67-.509)/.73
     return [(s*w,y,h),(s*b,y,z),(s*u,y,v),(0,y,c)]
 def edge(y,s):
     w,h,*_=curve(profile,y)
-    d=abs(abs(y)-1.41)
-    arch=.36+math.sqrt(max(0,.39**2-d*d)) if d<=.390001 else 0
-    return (s*w,y,0.5*(h+arch+.01+math.sqrt((h-arch-.01)**2+.0016)) if -1.8<y<-1.02 else h)
+    # Let the belt crease fade continuously around the front wheel.
+    if -1.8<y<-1.02:
+        q=max(0.,1-((y+1.41)/.39)**2)
+        arc=.342+.364*math.sqrt(q)+.012
+        blend=max(0.,.088-abs(h-arc))
+        h=max(h,arc)+blend*blend/.352+.022*q*q
+        w-=.006*q*q
+    return (s*w,y,h)
 def sill(y,s):
     w=curve(profile,y)[0]
-    z=curve([(-2.23,.26),(-1.8,.235),(-1,.232),(.18,.29),(1.02,.414),(1.78,.51),(2.14,.76)],y)[0]
+    z=curve([(-2.23,.273),(-1.8,.253),(-1,.246),(.18,.298),(1.02,.414),(1.78,.51),(2.14,.76)],y)[0]
     if y>1.77:z=.51+(y-1.78)*.25/.36
-    return (s*(w-.015+.056*max(0,1-abs(y+2.23)/.24)**2 if y<1.78 else 1.015-(y-1.78)*.097),y,z)
+    rake=.045*max(0.,1-(y+2.23)/.43)**2
+    return (s*(w-.015+.056*max(0,1-abs(y+2.23)/.24)**2 if y<1.78 else 1.015-(y-1.78)*.097),y+rake,z)
 def roof(y,s,f):
     _,_,(x,_,z),(_,_,c)=section(y,s)
     return (x*f,y,c+(z-c)*f*f)
@@ -123,7 +134,7 @@ def strip(n,p,ys,fn,mat,s,t=0,sm=True):
     return grid(n,p,[fn(y) for y in ys],mat,s,t,sm)
 def bodywork(s):
     side='R' if s==1 else 'L'
-    door=empty('Door_'+side,root,(s*.878,-.875,.659))
+    door=empty('Door_'+side,root,(s*.891,-.875,.673))
     # door cuts have a forward rake at the hinge and a swept trailing edge
     def doorrow(f):
         y=-.875+1.205*f
@@ -138,99 +149,80 @@ def bodywork(s):
             grid('Shoulder' if k==0 else 'Flank',p,[row[k:k+2] for row in rows],silver,s,.006)
         grid('Hem',p,[[r[-1],(s*.805,r[-1][1],r[-1][2])] for r in rows],black,s)
     for f in (0,1):
-        line('Shut line',door,doorrow(f),rubber,.0035)
+        line('Shut line',door,doorrow(f),rubber,.0022)
         q=doorrow(f)
         grid('Jamb',door,[q,[(s*.81,y,z) for x,y,z in q]],black,s if f else -s)
     for f in (0,1):
         q=doorrow(f)
         line('Door seal',body,[(s*.806,y,z) for x,y,z in q],rubber,.012)
-    grid('Door card',door,[[(s*.811,y,z) for x,y,z in doorrow(f)] for f in (0,1)],black,-s,.012)
+    grid('Door card',door,[[(s*.79,y,z) for x,y,z in doorrow(f)] for f in (0,1)],black,-s,.012)
     line('Door inlay',door,[(s*.804,-.805,.564),(s*.79,-.45,.643),(s*.79,.269,.704)],graphite,.018)
     def handle(y):
         _,b=section(y,s)[:2]
-        return [(x+s*.002,y,z) for x,_,z in [mix(edge(y,s),b,t) for t in (.09,.36)]]
-    strip('Flush handle',door,seq(.247,.312,6),handle,graphite,s)
+        return [(x+s*.002,y,z) for x,_,z in [mix(edge(y,s),b,t) for t in (.09,.30)]]
+    strip('Flush handle',door,seq(.255,.309,6),handle,silver,-s)
     # wheel openings
     for cy in (-1.41,1.41):
         arc=[]
-        for a in seq(-pi/2,pi/2,72):
-            y=cy+.39*sin(a)
+        for a in seq(-pi/2,pi/2,112):
+            y=cy+(.377 if cy<0 else .39)*sin(a)
             x=curve(profile,y)[0]
-            arc.append((s*(x-.005),y,.36+.39*cos(a)))
+            rz=.357 if cy<0 else .388
+            inset=.011 if cy<0 else .005
+            arc.append((s*(x-inset),y,(.342 if cy<0 else .36)+rz*cos(a)))
+        if cy<0:
+            arc.insert(0, (s*(curve(profile,-1.80)[0]-.011),-1.80,.304))
+            arc.append((s*(curve(profile,-1.02)[0]-.011),-1.02,.304))
         for i in (0,-1):
             v=sill(arc[i][1],s)
             if v[2]>.36:
                 while arc[i][2]<v[2]:arc.pop(i)
             if i==0:arc.insert(0,v)
             else:arc.append(v)
-        grid('Wheelhouse',body,[[v,(s*.621,v[1],v[2]-.029)] for v in arc],rubber,s)
-        line('Rolled lip',body,arc,graphite,.006)
+        if cy<0:
+            for y,r in [(-1.8,-1),(-1.02,1)]:
+                x,_,h=sill(y,s)
+                grid('Arch return',body,[[(x,y,h),(x,y,.123)],[(x-s*.09,y-r*.030,h),(x-s*.09,y-r*.030,.122)]],black,s*r)
+        grid('Wheelhouse',body,[[v,(s*.621,v[1],v[2]-.010)] for v in arc],rubber,s)
+        line('Rolled lip',body,arc,graphite,.0037)
         rows=[]
         for v in arc:
             y=v[1]
             rows.append([section(y,s)[1],edge(y,s),v])
-        for i in (0,1):grid('Haunch',body,[r[i:i+2] for r in rows],silver,s,.004)
-        grid('Inner tub',body,[[(s*.622,y,.142),(s*.622,y,z-.029)] for x,y,z in arc],rubber,s)
+        # A rounded shoulder rolls into the front arch at its crown,
+        # tapering back to a sharp crease at the adjoining side panels.
+        shoulder=[]
+        for a,b,c in rows:
+            q=max(0.,1-((b[1]+1.41)/.39)**2)
+            shoulder.append([(x+s*.018*q*4*t*(1-t),y,z+.012*q*4*t*(1-t))
+                 for t in seq(0,1,10) for x,y,z in [mix(a,b,t)]])
+        grid('Haunch',body,shoulder,silver,s,.004)
+        grid('Arch flange',body,[r[1:] for r in rows],silver,s,.004)
+        grid('Inner tub',body,[[(s*.622,y,.142),(s*.622,y,z-.010)] for x,y,z in arc],rubber,s)
     for lo,hi in [(-2.23,-1.8),(1.8,2.14)]:
         ys=seq(lo,hi,24)
         for i in (0,1):
             strip('Valance',body,ys,lambda y:[section(y,s)[1],edge(y,s),sill(y,s)][i:i+2],silver,s,.005)
     for lo,hi in [(-2.23,-1.8),(-1.02,1.02)]:
         def rocker(y):
-            x,_,z=sill(y,s)
+            x,u,z=sill(y,s)
             w=abs(x)
-            return [(x,y,z),(s*(w-.017),y,z-.02),(s*(w-.04),y,.145),(s*(w+.006),y,.126),(s*(w+.001),y,.096),(s*.59,y,.105)]
+            lift=.025 if y<-1.8+1e-6 else 0.
+            return [(x,u,z),(s*(w-.017),u,z-.02),(s*(w-.04),u,.145+lift),(s*(w+.006),u,.126+lift),(s*(w+.001),u,.096+lift),(s*.59,u,.105)]
         strip('Rocker',body,seq(lo,hi,36),rocker,black,s,0,False)
-        line('Sill blade',body,[rocker(y)[3] for y in seq(lo,hi,26)],graphite,.009)
+        line('Sill blade',body,[rocker(y)[3] for y in seq(lo,hi,26)],graphite,.006)
     # front hood, blade ridges, lamps
-    ys=seq(-2.23,-1.34,40)
+    ys=seq(-2.23,-1.50,40)
     if s==1:strip('Bonnet',body,ys,lambda y:[roof(y,1,f) for f in seq(-1,1,36)],silver,1,.004)
     strip('Blade',body,ys,lambda y:section(y,s)[2:0:-1],silver,s,.004)
     line('Hood shut',body,[section(y,s)[2] for y in ys],graphite,.0027)
-    line('Service cover',body,[roof(-1.59,s,f) for f in seq(0,1,10)],graphite,.002)
+    line('Service cover',body,[roof(-1.66,s,f) for f in seq(0,1,10)],graphite,.002)
     lens=material("Optics "+side,(.58,.57,.55),.44,.29)
-    strip('Matrix',body,seq(-2.213,-2.025,8),lambda y:[(x,y,z+.004) for x,y,z in section(y,s)[2:0:-1]],lens,s)
-    line('Lens',body,[(x,y,z+.005) for x,y,z in section(-2.025,s)[2:0:-1]],black,.003)
-    # wrap-around windshield corners
-    ys=seq(-1.34,-.875,20)
-    def corner(y):
-        a,b,u,c=section(y,s)
-        m=mix(u,b,((y+1.34)/.465)**1.2)
-        return u,m,b
-    strip('Cowl',body,ys,lambda y:list(corner(y)[1:]),silver,s)
-    strip('Windshield corner',body,ys,lambda y:list(corner(y)[:2]),glass,s)
-    line('Frit',body,[corner(y)[1] for y in ys],black,.005)
-    # dark glazed roof, doors wrap over the spine
-    for lo,hi,p in [(-1.34,-.875,body),(-.875,-.26,body),(-.26,.528,door),(.528,1.04,body),(1.04,1.654,body),(1.654,2.14,body)]:
-        ys=seq(lo,hi,24)
-        for a,b,q in [(0,.39,body),(.39,1,p)]:
-            strip('Canopy' if hi<1.8 else 'Deck',q,ys,lambda y:[roof(y,s,f) for f in seq(a,b,12)],glass if hi<1.8 else silver,s)
-        if p==door:line('Spine',body,[roof(y,s,.39) for y in ys],black,.017)
-        if lo>=1.04:
-            strip('Buttress',body,ys,lambda y:section(y,s)[2:0:-1],silver,s,.006)
-            line('Sail edge',body,[section(y,s)[2] for y in ys],silver,.004)
-    for y in (-1.34,-.26,.528,1.654):
-        line('Header',body,[roof(y,s,f) for f in seq(0,1,25)],black,.008)
-    for p,lo,hi,a,b in [(door,-.875,.33,-.26,.528),(body,.33,1.04,.528,1.04)]:
-        rows=[]
-        for f in seq(0,1,36):
-            y=lo+(hi-lo)*f
-            t=a+(b-a)*f
-            top=section(t,s)[2]
-            bot=section(y,s)[1]
-            rows.append([top,bot])
-        grid('Quarter glass',p,rows,glass,s)
-        line('Window seal',p,[r[1] for r in rows],rubber,.006)
-        line('Pillar',p,rows[0],black,.012)
-        line('Roof rail',p,[r[0] for r in rows],silver,.018)
-    ys=seq(-.875,-.26,28)
-    grid('A pillar',body,[[section(y,s)[2],mix(section(-.875,s)[1],section(-.26,s)[2],i/28)] for i,y in enumerate(ys)],glass,s)
-    line('A rail',body,[section(y,s)[2] for y in ys],silver,.014)
+    strip('Matrix',body,seq(-2.213,-1.93,8),lambda y:[(x,y,z+.004) for x,y,z in section(y,s)[2:0:-1]],lens,s)
+    line('Lens',body,[(x,y,z+.005) for x,y,z in section(-1.93,s)[2:0:-1]],black,.003)
+    import glazing
+    glazing.build(s,door,body,seq,section,roof,mix,strip,grid,line,glass,black,silver,rubber)
     grid('Lower fairing',body,[[(s*x,y,z),(s*(x-.15),y,h),(s*.48,y,h)] for y,x,z,h in [(1.78,.945,.359,.128),(1.89,.936,.388,.149),(2.091,.934,.422,.237)]],black,s,0,False)
-    grid('Door roof trim',door,[[roof(y,s,f) for f in (.39,.425)] for y in seq(-.26,.528,22)],black,s,.016)
-    for y in [-.26,.528]:
-        line('Roof frame',door,[roof(y,s,f) for f in seq(.39,1,12)],black,.011)
-    line('Quarter trim',body,section(1.04,s)[2:0:-1],silver,.009)
     line('Wing cut',body,section(1.835,s)[2::-1]+[sill(1.835,s)],graphite,.003)
     def marker(y,f):
         x,y,z=edge(y,s)
@@ -238,21 +230,8 @@ def bodywork(s):
     grid('Camera pod',body,[[marker(-1.138,.004),marker(-1.086,.038)],[marker(-.891,.004),marker(-.885,.045)]],black,s,.004)
     line('Repeater',body,[marker(y,.018) for y in seq(-1.078,-.995,8)],amber,.006)
 for s in [-1,1]:bodywork(s)
-# Nose, recessed cooling slot and lower splitter.
-def nose(f):
-    y=-2.23
-    return [(x*f,y+dy,z+.011*(1-f*f)) for x,dy,z in [
-        (.67,0,.469),(.677,-.002,.454),(.699,.023,.322),(.698,.046,.308),(.705,.106,.295),(.712,.103,.173),(.716,.043,.154),(.722,-.016,.127),(.72,.012,.096)]]
-rows=[nose(f) for f in seq(-1,1,48)]
-for k,mat in enumerate([light,graphite,black,black,rubber,black,graphite,black]):
-    grid('Air dam',body,[r[k:k+2] for r in rows],mat,-1)
-for s in [-1,1]:
-    a=nose(s)
-    grid('Nose bevel',body,[[a[0],a[1],a[2],a[3]],[(s*.676,-2.235,.465),(s*.68,-2.235,.446),(s*.709,-2.235,.322),(s*.72,-2.235,.26)]],silver,s)
-    grid('Bumper cap',body,[a,[(s*.676,-2.23,.466),(s*.675,-2.23,.445),(s*.707,-2.23,.326),(s*.71,-2.23,.309),(s*.717,-2.23,.26),(s*.641,-2.23,.177),(s*.621,-2.23,.145),(s*.667,-2.23,.126),(s*.662,-2.23,.096)]],black,s)
-    grid('Corner duct',body,[[ (s*x,y,z) for x,y,z in [( .661,-2.23,.26),(.667,-2.23,.126),(.662,-2.23,.096)]],[(s*.72,-2.213,.258),a[7],a[8]]],black,s)
-    for f in [.18,.59,.94]:
-        line('Fin',body,[(s*f*.7,-2.155,.163),(s*f*.68,-2.18,.323)],graphite,.009)
+import intake
+intake.build(body,grid,line,seq,material,black,graphite,rubber,light,silver)
 grid('Flat floor',body,[[(x,y,.105) for x in (-.65,.65)] for y in (-2.16,1.95)],rubber,1,.014)
 for s in [-1,1]:
     grid('Sill liner',body,[[(s*.621,y,.106),(s*.818,y,.153),(s*.818,y,sill(y,s)[2])] for y in seq(-1.02,1.02,20)],black,s)

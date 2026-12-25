@@ -37,6 +37,8 @@ static func setup(rig: Node3D, camera: Camera3D, stage: Node3D) -> ShaderMateria
                     "Tail | smoked glass": tint = Color("13121a")
                     "Carbon": tint = Color("30333f")
                 coatings[key] = finish(kind,tint)
+                if key.begins_with("Optics"):
+                    coatings[key].set_shader_parameter("headlamp",true)
             item.set_surface_override_material(i,coatings[key])
     var floor_mesh := MeshInstance3D.new()
     var plane := PlaneMesh.new()
@@ -45,4 +47,21 @@ static func setup(rig: Node3D, camera: Camera3D, stage: Node3D) -> ShaderMateria
     var ground := finish(5)
     floor_mesh.material_override = ground
     stage.add_child(floor_mesh)
+    # A finite cyclorama continues the floor radiance above the horizon.
+    var backdrop := MeshInstance3D.new()
+    var shell := SphereMesh.new()
+    shell.radius = 64
+    shell.height = 128
+    backdrop.mesh = shell
+    backdrop.material_override = finish(6)
+    backdrop.visible = false
+    stage.add_child(backdrop)
+    stage.set_meta("studio_backdrop", backdrop)
+    stage.set_meta("studio_coatings", coatings.values() + [ground,backdrop.material_override])
     return ground
+
+static func set_view(stage: Node3D, view_id: int) -> void:
+    var backdrop: MeshInstance3D = stage.get_meta("studio_backdrop")
+    backdrop.visible = view_id != 0
+    for coating in stage.get_meta("studio_coatings"):
+        coating.set_shader_parameter("reference_view",view_id)

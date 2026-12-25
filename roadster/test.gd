@@ -44,7 +44,7 @@ func run() -> void:
         var origin := spin.global_position
         var nose := 1.41 if c.begins_with("F") else -1.41
         var lateral := 0.865 if c.ends_with("L") else -0.865
-        check(origin.is_equal_approx(Vector3(lateral, 0.36, nose)), c + " hub position")
+        check(origin.is_equal_approx(Vector3(lateral, 0.342 if c.begins_with("F") else 0.36, nose)), c + " hub position")
         rig.set_wheel(c, PI * 0.5, 12.0, 0.01)
         check(spin.global_position.is_equal_approx(origin + Vector3.UP * 0.01), c + " hub centering")
         check(spin.basis.y.is_equal_approx(Vector3.BACK), c + " roll")
@@ -53,6 +53,8 @@ func run() -> void:
         var jet: String = "LiftJet_" + c
         check(j[jet].global_position.x * lateral > 0, jet + " side")
         check(is_equal_approx(j[jet].position.y, rig.rest[jet].origin.y - 0.09), jet + " travel")
+    rig.drive(0.342 * PI, 12.0)
+    check(j.Spin_FL.basis.y.is_equal_approx(Vector3.DOWN), "front rolling radius")
     rig.drive(0.36 * PI, 12.0)
     check(j.Spin_RR.basis.y.is_equal_approx(Vector3.DOWN), "distance")
     check(j.Steer_RR.basis.is_equal_approx(Basis.IDENTITY), "rear steering")

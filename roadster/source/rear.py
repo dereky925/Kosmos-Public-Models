@@ -120,7 +120,7 @@ def build(root):
     def strip(name,m,width,y,zc,h,depth,curve=.018,b=.002):
         rows=[]
         for i in range(-10,11):
-            t=i/10; x=width*t; yy=y-curve*t*t; z=zc-.009*t*t
+            t=i/10; x=width*t; yy=y-curve*t*t; z=zc-.009+.010*t*t
             rows.append([(x,yy,z-h/2),(x,yy,z+h/2),(x,yy-depth,z+h/2),(x,yy-depth,z-h/2)])
         loft(name,p,m,rows,b)
     strip("Rear optical panel",glass,.965,2.164,.834,.129,.072)
@@ -132,15 +132,15 @@ def build(root):
     slab("Valance",p,dark,[(-.954,.748),(.954,.748),(.936,.496),(.71,.478),(.625,.415),(-.625,.415),(-.71,.478),(-.936,.496)],1.98,2.143,.011)
     loft("Boot relief",p,silver,[[(x,y,.746),(x,y-.013,h),(x,2.08,h),(x,2.08,.746)] for x,h,y in [(-.947,.713,2.141),(-.71,.712,2.155),(-.633,.703,2.16),(-.565,.634,2.164),(-.421,.588,2.169),(-.2,.58,2.176),(.2,.58,2.176),(.421,.588,2.169),(.565,.634,2.164),(.633,.703,2.16),(.71,.712,2.155),(.947,.713,2.141)]],.007)
     bar("Reverse camera",p,glass,0,2.179,.724,.061,.02,.022,.005)
-    bar("Plate surround",p,gray,0,2.184,.628,.341,.028,.168,.009)
-    bar("Plate",p,silver,0,2.198,.628,.329,.013,.157,.005)
+    bar("Plate surround",p,gray,0,2.184,.615,.35,.028,.18,.009)
+    bar("Plate",p,silver,0,2.198,.615,.335,.013,.17,.005)
     txt=bpy.data.curves.new("Stamp",'FONT')
     txt.body="RDSTR"; txt.align_x='CENTER'; txt.align_y='CENTER'
     txt.size=.106; txt.space_character=1.06; txt.extrude=.001; txt.bevel_depth=.0005
     txt.materials.append(gray)
     obj=bpy.data.objects.new("Embossed RDSTR",txt)
     bpy.context.collection.objects.link(obj)
-    obj.parent=p; obj.location=Vector((0,2.206,.629))-origin(p)
+    obj.parent=p; obj.location=Vector((0,2.206,.615))-origin(p)
     obj.rotation_euler=(pi/2,0,pi); obj.scale.x=.61
     bpy.context.view_layer.update()
     dg=bpy.context.evaluated_depsgraph_get()
@@ -150,17 +150,17 @@ def build(root):
     t.parent=p; t.matrix_basis=obj.matrix_basis.copy()
     bpy.data.objects.remove(obj,do_unlink=True)
     # Diffuser and stepped upper arch
-    bar("Plenum",p,void,0,1.965,.33,1.282,.224,.414,.025)
+    bar("Plenum",p,void,0,1.965,.354,1.282,.224,.366,.025)
     bar("Shelf",p,dark,0,2.103,.378,1.294,.195,.013,.005)
     arch=[(-.66,.37),(-.651,.452),(-.627,.472),(-.517,.532),(-.473,.54),(.473,.54),(.517,.532),(.627,.472),(.651,.452),(.66,.37)]
     loft("Augmentor cowl",p,dark,[[(x,2.204,z),(x,2.204,z-.017),(x,2.062,z-.017),(x,2.062,z)] for x,z in arch],.005)
-    loft("Venturi tray",p,dark,[[(x,2.158,.111),(x,2.173,z),(x,1.965,z-.029),(x,1.84,.102)] for x,z in [(-.655,.153),(-.533,.147),(-.388,.16),(.388,.16),(.533,.147),(.655,.153)]],.008)
+    loft("Venturi tray",p,dark,[[(x,2.128,.212),(x,2.143,z+.018),(x,1.965,z-.029),(x,1.84,.144)] for x,z in [(-.655,.196),(-.533,.20),(-.388,.21),(.388,.21),(.533,.20),(.655,.196)]],.008)
     for i in range(-2,3):
         x=i*.317; r=.009 if abs(i)<2 else .029
-        loft("Separator",p,dark,[[(v,y,z) for y,z in [(1.863,.104),(1.97,.405),(2.19,.409),(2.21,.389),(2.165,.114),(2.121,.09)]] for v in [x-r,x+r]],.005)
+        loft("Separator",p,dark,[[(v,y,z) for y,z in [(1.863,.155),(1.97,.405),(2.19,.409),(2.21,.389),(2.165,.169 if abs(i)==2 else .226),(2.121,.14 if abs(i)==2 else .212)]] for v in [x-r,x+r]],.005)
     for i in range(4):
         # Top row, vectorable bell with folded lip and dark throat.
-        c=(.257*(i-1.5),2.111,.451)
+        c=(.264*(i-1.5),2.111,.423)
         x,y,z=c
         lathe("Jet cradle",p,gray,c,[(-.047,.044),(.019,.053),(.027,.036),(.03,.025)])
         q=joint("Nozzle_"+str(i+1),p,c)
@@ -170,7 +170,7 @@ def build(root):
         lathe("Reinforcing rib",q,lip,c,[(.088,.043),(.088,.045),(.094,.045),(.094,.0435),(.0939,.042),(.0882,.042)])
         lathe("Polished tip",q,lip,c,[(.101,.044),(.102,.045),(.107,.045),(.107,.041),(.103,.0405),(.101,.041)],n=48)
         # Lower row, counter-rotating fans. Swept blades are a single mesh per fan.
-        c=(.311*(i-1.5),2.104,.259)
+        c=(.311*(i-1.5),2.082,.288)
         x,y,z=c
         q=joint("Fan_"+str(i+1),p,c)
         q['direction']=1 if i%2 else -1
@@ -180,7 +180,7 @@ def build(root):
         blades=[]
         for k in range(12):
             sections=[]
-            for r,f,t,h in [(.056,0,.011,.193),(.084,.043,.014,.18),(.117,.138,.019,.152),(.141,.257,.023,.137)]:
+            for r,f,t,h in [(.056,0,.011,.193),(.084,.043,.014,.18),(.095,.138,.019,.152),(.111,.257,.023,.137)]:
                 row=[]
                 for da,dy in [(-h,-t),(-h,.006-t),(h,t),(h,-.005+t)]:
                     a=2*pi*k/12+(f+da)*q['direction']
@@ -190,7 +190,7 @@ def build(root):
         skins("Fan blades",q,gray,blades,.0009,True)
     # Vertical jets, two behind each axle.
     for s,lr in [(-1,'L'),(1,'R')]:
-        for end,x,y,z in [('F',.845,-.80,.15),('R',.82,1.921,.39)]:
+        for end,x,y,z in [('F',.845,-.80,.195),('R',.82,1.921,.39)]:
             c=(s*x,y,z)
             q=joint("LiftJet_"+end+lr,root,c)
             q['travel_m']=.09
@@ -214,8 +214,8 @@ def build(root):
     sections=[]
     for k in [-1,-.67,-.38,0,.38,.67,1]:
         x=.963*k
-        d=.018*(1-k*k)
-        sections.append([(x,y,z+d) for y,z in [(1.829,.949),(1.836,.958),(1.873,.957),(2.088,.915),(2.155,.906),(2.161,.895),(2.1,.89),(1.88,.925)]])
+        d=.005*(1-k*k)-.019*k**6
+        sections.append([(x,y,z+d) for y,z in [(1.829,.937),(1.836,.944),(1.873,.942),(2.088,.915),(2.155,.906),(2.161,.895),(2.1,.89),(1.88,.925)]])
     loft("Active rear foil",wing,silver,sections,.002)
     for s in [-1,1]:
-        loft("Wing endplate",wing,silver,[[(s*x,y,z) for x,y,z in [( .959,1.83,.954),(.966,2.158,.904),(.987,2.146,.755),(1.004,1.942,.630)]] ,[(s*x,y,z) for x,y,z in [( .946,1.83,.954),(.953,2.158,.904),(.974,2.146,.755),(.991,1.942,.630)]]],.004)
+        loft("Wing endplate",wing,silver,[[(s*x,y,z) for x,y,z in [( .959,1.83,.924),(.966,2.158,.885),(.987,2.146,.755),(1.004,1.942,.630)]] ,[(s*x,y,z) for x,y,z in [( .946,1.83,.924),(.953,2.158,.885),(.974,2.146,.755),(.991,1.942,.630)]]],.004)

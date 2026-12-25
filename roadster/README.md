@@ -8,6 +8,7 @@ Open this folder's [project.godot](project.godot) in Godot 4 and press F5 to ins
 
 | Input | Action |
 | --- | --- |
+| 1 / 2 / 3 / 4 | Side, front three-quarter, front and rear camera and lighting presets |
 | A / D | Steer the front wheels and yoke |
 | Space | Toggle wheel rotation |
 | O | Open or close both doors |
@@ -20,6 +21,8 @@ Open this folder's [project.godot](project.godot) in Godot 4 and press F5 to ins
 ## Color and motion
 
 The [front three-quarter reference](https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Roadster-08-End-Desktop.jpg) shows warm silver panels, dark bronze glass and charcoal reflections. The Blender scene and GLB use metallic and roughness materials. The showroom overrides those materials with a custom studio shader that approximates the photo lighting, opaque tinted glass and contact shadows. Importing the GLB by itself will give different reflections under your own lights.
+
+The four presets use camera angles fitted to the reference photos with extra framing for the controls. Drag or scroll to return to the orbit lighting. The full orbit uses one consistent lighting setup.
 
 Run [Orbit.tscn](Orbit.tscn) for the automatic 14-second demonstration. In an environment with a display, record one pass with the following command.
 
@@ -41,7 +44,20 @@ Frames from [Tesla's event recording](https://digitalassets.tesla.com/tesla-cont
 | 13:57 | Door opening, seats, display and steering yoke |
 | 15:12 | Deployed wing and diffuser |
 
-In a 920-pixel-wide frame at 09:22 the hub centers are about 241 pixels apart and the car spans about 367 pixels. The model uses a 2.82 m wheelbase and approximately 4.45 m overall length including projections. The GLB contains 240,680 triangles in 356 meshes. The 0.36 m tire radius and 1.73 m track are estimates. The underside, cockpit details and mechanisms are interpretations. Panel clearances and extreme poses may show intersections. The front lift jets need at least 4 cm of chassis lift at full extension. The showroom provides visual motion only.
+In a 920-pixel-wide frame at 09:22 the hub centers are about 241 pixels apart and the car spans about 367 pixels. The model uses a 2.82 m wheelbase and approximately 4.45 m overall length including projections. The GLB contains 297,790 triangles in 379 meshes. The 0.342 m front tire radius, 0.36 m rear tire radius and 1.73 m track are estimates. The underside, cockpit details and mechanisms are interpretations. Panel clearances and extreme poses may show intersections. Raise the chassis before deploying the lift jets for clearance. The showroom provides visual motion only.
+
+## Photo comparison
+
+The side photo shows 550 pixels between visible hubs across a body length of 852 pixels. The projected model measures 550.7 pixels across 853 pixels. The roof-to-ground span is 231 pixels in the model and 227 in the photo.
+
+| Fitted view | Silhouette intersection over union | Mean feature offset | Traced width |
+| --- | ---: | ---: | ---: |
+| Side | 97.0% | 1.3 px | 852 px |
+| Front three-quarter | 94.5% | 3.9 px | 872 px |
+| Front | 95.8% | 2.7 px | 863 px |
+| Rear | 93.0% | 3.6 px | 537 px |
+
+These estimates compare Godot masks with hand-traced contours on the fitting photos. Feature offsets average the nearest distances in both directions between traced and projected curves, with equal weight per curve. The largest visible differences include the rear roof outline, diffuser, hood edges and three-quarter door seams. The camera fit and dark boundaries limit precision.
 
 ![Active wing, fans and nozzle bank](aft.jpg)
 
