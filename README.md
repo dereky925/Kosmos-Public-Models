@@ -8,6 +8,7 @@
 | Articulated aviation | [Missile models, Blender files and Godot joint inspector](missiles/) |
 | Aviation | [AGM-84L Harpoon display model](harpoon/) · [GLB](harpoon/harpoon.glb) · [Blender generator](harpoon/build.py) |
 | Vehicles | [Tesla Roadster with SpaceX hardware](roadster/) · [GLB](roadster/roadster.glb) · [Blender scene](roadster/source/roadster.blend) · [Godot controls](roadster/CONTROLS.md) |
+| Ground vehicles | [Unofficial Overland ULTRA and IBEX](overland/) · articulated GLBs and Godot 4.8 demo |
 
 ## Kosmos Trees
 
