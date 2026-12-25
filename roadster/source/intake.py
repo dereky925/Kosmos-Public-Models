@@ -16,7 +16,7 @@ def build(body,grid,line,seq,material,black,graphite,rubber,light,silver):
         rise=.034*(1-a)
         reach=.047*(1-a)
         return [(f*x,y+min(.045,max(0.,.045*(.465-z)/.205))-(.012 if z<.2 else 0.),
-                 z+(.048 if z<.20 else .013 if z>.4 else .009 if z>.30 else 0)) for x,y,z in [
+                 z+(.037 if z<.20 else .013 if z>.4 else .009 if z>.30 else 0)) for x,y,z in [
             (.670,-2.230,.469+.007*crown),
             (.671,-2.232,.460+.007*crown),
             (.673,-2.231,.448+.007*crown),
@@ -81,6 +81,10 @@ def build(body,grid,line,seq,material,black,graphite,rubber,light,silver):
         grid('Splitter brace',body,[[point(x,z,y) for x,y in
             [(v-.0017,-2.114),(v+.0017,-2.114),(v+.0017,-2.055),(v-.0017,-2.055),(v-.0017,-2.114)]]
             for z,v in [(.168,.404),(.311,.382)]],black,s,0,False)
+    # Two banks of slim, folded radiator vanes under the splitter braces.
+    for h in (.208,.225,.242,.259,.276):
+        grid('Inlet louvre',body,[[(x,-2.089,h-.004),(x,-2.098,h),(x,-2.097,h+.0017),(x,-2.081,h+.005)]
+             for x in (-.65,.65)],graphite,-1,0,False)
     # Recessed centre camera mounted immediately below the apron.
     grid('Front camera mount',body,
          [[(x,y+.049,z) for y,z in [(-2.175,.316),(-2.202,.316),(-2.194,h),(-2.143,h)]]

@@ -4,7 +4,8 @@ render_mode unshaded, cull_disabled;
 // Display-referred studio lighting for the showroom's Compatibility renderer.
 uniform int finish;
 uniform int reference_view = 0;
-uniform bool headlamp = false;
+uniform sampler2D surface_map : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform bool has_map = false;
 uniform vec3 pigment;
 uniform float lift;
 varying vec3 pos;
@@ -27,7 +28,7 @@ void fragment() {
     float roll = bell((pos.z-1.45)*1.9);
     vec3 color;
     if (finish==1) {
-        // Silvery satin surface under a broad overhead softbox and two edge lights.
+        // Coated pearl white paint under a broad overhead softbox and two edge lights.
         float y = 0.084 + 0.108*wash + 0.22*key + 0.064*fill + 0.09*edge;
         y += panel * (0.18 + 0.15*wash + 0.09*fill + 0.07*roll);
         y += strip * (0.016 + 0.068*panel) + 0.075*roll;
@@ -154,7 +155,6 @@ void fragment() {
                 y += 0.17*edge+0.034*strip;
                 if (pos.y>.79 && pos.z>0.2) {y = .83+.17*left;}
                 y *= 0.16+0.84*smoothstep(-.84,.0,pos.z);
-                if (headlamp) {y = .42+.71*bell((pos.z-1.973)*22.0);}
             } else {
                 float spot = beam*(0.565+0.18*bell((pos.x-0.47)*2.3));
                 y = 0.024+0.047*panel+spot;
@@ -192,10 +192,19 @@ void fragment() {
     if (reference_view >= 5) {
         if (finish==1) {
             color = vec3(0.91,0.935,0.94)*(0.43+0.28*abs(n.y)+0.19*key+0.10*strip+0.07*edge);
-            if (headlamp) {color=vec3(.88,.92,1.0);}
         }
         if (finish==2) {color=vec3(.035,.048,.063)+vec3(.07)*strip;}
         if (finish==0) {color*=1.4;}
+    }
+    // Pearl white retains a diffuse floor in shadow and cool clear-coat reflections.
+    vec3 grain = has_map ? texture(surface_map, UV).rgb : vec3(1.0);
+    if (finish == 1) {
+        float lit = clamp(dot(color, vec3(.2126,.7152,.0722)), 0.0, 1.0);
+        float white = .245 + .724*sqrt(lit) + .042*strip + .027*edge;
+        vec3 paint = mix(vec3(.925,.946,1.0),vec3(1.0,.999,.993),smoothstep(.40,.91,white));
+        color = paint*white*grain/.95;
+    } else if (finish == 0 && has_map) {
+        color *= grain;
     }
     ALBEDO = OUTPUT_IS_SRGB ? color : pow(color,vec3(2.2));
 }

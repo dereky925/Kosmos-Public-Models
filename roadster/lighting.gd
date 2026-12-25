@@ -23,10 +23,10 @@ static func setup(rig: Node3D, camera: Camera3D, stage: Node3D) -> ShaderMateria
                 var kind := 0
                 var tint := mat.albedo_color
                 match key:
-                    "Alloy","Optics L","Optics R": kind = 1
+                    "Alloy": kind = 1
                     "Solar glass": kind = 2
                     "Tail | running light": kind = 3
-                    "DRL": kind = 4
+                    "DRL","Lamp phosphor": kind = 4
                     "Wheels | Satin": tint = Color("565459")
                     "Wheels | Tire": tint = Color("19191d")
                     "Wheels | Diamond cut": tint = Color("a6a5ab")
@@ -37,8 +37,11 @@ static func setup(rig: Node3D, camera: Camera3D, stage: Node3D) -> ShaderMateria
                     "Tail | smoked glass": tint = Color("13121a")
                     "Carbon": tint = Color("30333f")
                 coatings[key] = finish(kind,tint)
-                if key.begins_with("Optics"):
-                    coatings[key].set_shader_parameter("headlamp",true)
+                if mat.albedo_texture:
+                    coatings[key].set_shader_parameter("surface_map",mat.albedo_texture)
+                    coatings[key].set_shader_parameter("has_map",true)
+                    if kind == 0:
+                        coatings[key].set_shader_parameter("pigment",Vector3.ONE)
             item.set_surface_override_material(i,coatings[key])
     var floor_mesh := MeshInstance3D.new()
     var plane := PlaneMesh.new()

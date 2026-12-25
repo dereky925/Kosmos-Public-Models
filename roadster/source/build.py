@@ -21,13 +21,17 @@ def material(name,c,m=0,r=.35,e=0,a=1):
     if a<1: mat.surface_render_method='BLENDED'
     return mat
 
-silver=material('Alloy',(.61,.596,.58),.62,.385)
+silver=material('Alloy',(.887,.892,.90),.105,.284)
+paint=silver.node_tree.nodes.get('Principled BSDF')
+paint.inputs['Coat Weight'].default_value=.34
+paint.inputs['Coat Roughness'].default_value=.174
 black=material('Basalt',(.012,.014,.021),.45,.31)
 rubber=material('Gasket',(.003,.004,.006),0,.53)
 graphite=material('Carbon',(.041,.048,.062),.72,.28)
-glass=material('Solar glass',(.029,.018,.013),.26,.215,0,.954)
-light=material('DRL',(1,.986,.90),.1,.18,1.55)
-amber=material('Turn repeater',(1,.235,.026),.15,.24,1)
+glass=material('Solar glass',(.027,.016,.014),.86,.20,0,.987)
+light=material('DRL',(1,.986,.90),.1,.18,4.2)
+amber=material('Turn repeater',(1,.235,.026),.26,.25,.22)
+glass.node_tree.nodes.get('Principled BSDF').inputs['IOR'].default_value=1.26
 def empty(n,p=None,loc=(0,0,0)):
     o=bpy.data.objects.new(n,None)
     scene.collection.objects.link(o)
@@ -87,29 +91,48 @@ def curve(tab,y):
 profile=[
 (-2.23,.676,.478,.674,.48,.67,.482,.489),
 (-2.10,.811,.49,.739,.551,.641,.537,.546),
-(-1.84,.965,.548,.812,.675,.586,.645,.657),
-(-1.66,1.006,.576,.861,.742,.538,.709,.713),
-(-1.50,1.016,.591,.889,.801,.509,.752,.742),
-(-1.31,1.019,.605,.862,.804,.674,.804,.817),
-(-1.09,.997,.632,.853,.802,.731,.86,.892),
-(-.875,.994,.693,.852,.805,.741,.936,.973),
-(-.48,.984,.716,.847,.805,.635,1.072,1.109),
-(-.13,.983,.757,.842,.845,.573,1.167,1.185),
-(.14,.991,.787,.837,.872,.559,1.171,1.191),
-(.39,1.004,.81,.829,.90,.547,1.168,1.188),
-(.66,1.01,.83,.806,.931,.547,1.147,1.168),
-(.9,1.015,.835,.753,.968,.52,1.107,1.136),
-(1.04,1.022,.838,.704,1.009,.434,1.08,1.108),
-(1.29,1.028,.842,.764,.972,.395,1.043,1.068),
+(-1.84,.985,.548,.812,.688,.586,.654,.661),
+(-1.66,1.041,.576,.861,.752,.538,.712,.715),
+(-1.50,1.055,.591,.889,.816,.511,.776,.776),
+(-1.31,1.058,.605,.868,.819,.674,.804,.817),
+(-1.09,1.039,.632,.886,.817,.731,.86,.892),
+(-.875,1.029,.687,.895,.814,.741,.936,.973),
+(-.48,1.009,.718,.871,.812,.635,1.072,1.109),
+(-.13,.996,.757,.842,.845,.573,1.167,1.185),
+(.14,1.004,.787,.837,.872,.559,1.171,1.191),
+(.39,1.015,.81,.829,.90,.547,1.168,1.188),
+(.66,1.019,.842,.806,.931,.547,1.147,1.168),
+(.9,1.021,.852,.753,.968,.52,1.107,1.136),
+(1.04,1.025,.860,.704,1.009,.434,1.08,1.108),
+(1.29,1.028,.861,.764,.972,.395,1.043,1.068),
 (1.57,1.019,.855,.832,.937,.336,.997,1.02),
 (1.739,1.01,.866,.87,.924,.279,.948,.952),
 (1.835,1.002,.891,.923,.906,.304,.938,.944),
 (2.14,.96,.884,.919,.89,.43,.89,.89)]
+# Glazing stations (y, height, slope). The screen, rails, removable panels
+# and backlight share tangents instead of meeting at independent lofts.
+crown=[(-1.50,.776,.348),(-.50,1.114,.303),(-.26,1.173,.158),
+       (-.045,1.195,.051),(.19,1.201,0),(.55,1.188,-.071),
+       (1.04,1.133,-.159),(1.53,1.023,-.29),(1.739,.952,-.17)]
+span=[(-1.325,.864,-.232),(-.26,.590,-.169),(.055,.559,-.036),
+      (.53,.553,-.022),(.85,.551,-.025),(1.095,.535,-.153),
+      (1.37,.417,-.454),(1.739,.279,-.20)]
+def spline(table,y):
+    for (a,h,u),(b,k,v) in zip(table,table[1:]):
+        if y<=b:
+            t=max(0,(y-a)/(b-a))
+            return h+(k-h)*t*t*(3-2*t)+(b-a)*t*(1-t)*((1-t)*u-t*v)
+    return table[-1][1]
 def section(y,s):
     w,h,b,z,u,v,c=curve(profile,y)
+    if -1.50<y<=1.739:
+        c=spline(crown,y)
+        if y>=-.26:
+            u=spline(span,y)
+            v=c-.016+ .012*max(0,(y-.87)/.869)**2
     if y <= -1.5:
         # Straight bonnet shut lines without a kink at the windshield.
-        u=.509+(-1.5-y)*(.67-.509)/.73
+        u=.511+(-1.5-y)*(.67-.511)/.73
     return [(s*w,y,h),(s*b,y,z),(s*u,y,v),(0,y,c)]
 def edge(y,s):
     w,h,*_=curve(profile,y)
@@ -123,10 +146,10 @@ def edge(y,s):
     return (s*w,y,h)
 def sill(y,s):
     w=curve(profile,y)[0]
-    z=curve([(-2.23,.273),(-1.8,.253),(-1,.260),(.18,.314),(1.02,.431),(1.78,.51),(2.14,.76)],y)[0]
+    z=curve([(-2.23,.273),(-1.8,.253),(-1,.265),(.18,.303),(1.02,.416),(1.78,.51),(2.14,.76)],y)[0]
     if y>1.77:z=.51+(y-1.78)*.25/.36
     rake=.045*max(0.,1-(y+2.23)/.43)**2
-    return (s*(w-.015+.056*max(0,1-abs(y+2.23)/.24)**2 if y<1.78 else 1.015-(y-1.78)*.097),y+rake,z)
+    return (s*(w-.009+.050*max(0,1-abs(y+2.23)/.24)**2 if y<1.78 else 1.015-(y-1.78)*.097),y+rake,z)
 def roof(y,s,f):
     _,_,(x,_,z),(_,_,c)=section(y,s)
     return (x*f,y,c+(z-c)*f*f)
@@ -136,20 +159,24 @@ def bodywork(s):
     side='R' if s==1 else 'L'
     door=empty('Door_'+side,root,(s*.891,-.875,.693))
     # door cuts have a forward rake at the hinge and a swept trailing edge
+    # The upper ends of the two door seams rake aft from the belt crease.
+    def upper(y):
+        return y+.096*max(0,1-abs(y+.875)/.145)+.035*max(0,1-abs(y-.33)/.69)
     def doorrow(f):
         y=-.875+1.205*f
-        b=-.78+.96*f
-        return [section(y,s)[1],edge(y,s),sill(b,s)]
-    for p,lo,hi,start,end in [(body,-1.02,-.875,-1.02,-.78),(door,-.875,.33,-.78,.18),(body,.33,1.02,.18,1.02)]:
+        b=-.80+.98*f
+        return [section(upper(y),s)[1],edge(y,s),sill(b,s)]
+    for p,lo,hi,start,end in [(body,-1.02,-.875,-1.02,-.80),(door,-.875,.33,-.80,.18),(body,.33,1.02,.18,1.02)]:
         rows=[]
         for f in seq(0,1,32):
             y=lo+(hi-lo)*f
-            rows.append([section(y,s)[1],edge(y,s),sill(start+(end-start)*f,s)])
+            rows.append([section(upper(y),s)[1],edge(y,s),sill(start+(end-start)*f,s)])
         for k in (0,1):
+            if k==0 and lo==-1.02:continue
             grid('Shoulder' if k==0 else 'Flank',p,[row[k:k+2] for row in rows],silver,s,.006)
         grid('Hem',p,[[r[-1],(s*.805,r[-1][1],r[-1][2])] for r in rows],black,s)
     for f in (0,1):
-        line('Shut line',door,doorrow(f),rubber,.0022)
+        line('Shut line',door,doorrow(f),rubber,.00165)
         q=doorrow(f)
         grid('Jamb',door,[q,[(s*.81,y,z) for x,y,z in q]],black,s if f else -s)
     for f in (0,1):
@@ -158,21 +185,23 @@ def bodywork(s):
     grid('Door card',door,[[(s*.79,y,z) for x,y,z in doorrow(f)] for f in (0,1)],black,-s,.012)
     line('Door inlay',door,[(s*.804,-.805,.564),(s*.79,-.45,.643),(s*.79,.269,.704)],graphite,.018)
     def handle(y):
-        _,b=section(y,s)[:2]
-        return [(x+s*.002,y,z) for x,_,z in [mix(edge(y,s),b,t) for t in (.09,.30)]]
-    strip('Flush handle',door,seq(.255,.309,6),handle,silver,-s)
+        _,b=section(upper(y),s)[:2]
+        return [(x+s*.002,t,z) for x,t,z in [mix(edge(y,s),b,t) for t in (.09,.30)]]
+    inset=[handle(y) for y in seq(.348,.394,7)]
+    grid('Flush handle',body,inset,silver,-s)
+    line('Handle recess',body,[inset[0][0]]+[r[1] for r in inset]+[inset[-1][0]],graphite,.00125)
     # wheel openings
     for cy in (-1.41,1.41):
         arc=[]
         for a in seq(-pi/2,pi/2,112):
             y=cy+(.377 if cy<0 else .39)*sin(a)
             x=curve(profile,y)[0]
-            rz=.369 if cy<0 else .403
-            inset=.011 if cy<0 else .005
+            rz=.364 if cy<0 else .393
+            inset=.003 if cy<0 else .005
             arc.append((s*(x-inset),y,(.342 if cy<0 else .36)+rz*cos(a)))
         if cy<0:
-            arc.insert(0, (s*(curve(profile,-1.80)[0]-.011),-1.80,.304))
-            arc.append((s*(curve(profile,-1.02)[0]-.011),-1.02,.304))
+            arc.insert(0, (s*(curve(profile,-1.80)[0]-.003),-1.80,.304))
+            arc.append((s*(curve(profile,-1.02)[0]-.003),-1.02,.304))
         for i in (0,-1):
             v=sill(arc[i][1],s)
             if v[2]>.36:
@@ -192,9 +221,14 @@ def bodywork(s):
         # A rounded shoulder rolls into the front arch at its crown,
         # tapering back to a sharp crease at the adjoining side panels.
         shoulder=[]
-        for a,b,c in rows:
+        # Continuous crown through the tangent points of the front opening.
+        shoulder_y=sorted(set(v[1] for v in arc))
+        if cy<0:
+            shoulder_y=seq(-2.23,-1.8,24)[:-1]+shoulder_y+seq(-1.02,-.875,32)[1:]
+        for station in shoulder_y:
+            a,b=section(upper(station),s)[1],edge(station,s)
             q=max(0.,1-((b[1]+1.41)/.39)**2)
-            shoulder.append([(x+s*.018*q*4*t*(1-t),y,z+.012*q*4*t*(1-t))
+            shoulder.append([(x+s*.012*q*q*4*t*(1-t),y,z+.007*q*q*4*t*(1-t))
                  for t in seq(0,1,10) for x,y,z in [mix(a,b,t)]])
         grid('Haunch',body,shoulder,silver,s,.004)
         grid('Arch flange',body,[r[1:] for r in rows],silver,s,.004)
@@ -202,6 +236,7 @@ def bodywork(s):
     for lo,hi in [(-2.23,-1.8),(1.8,2.14)]:
         ys=seq(lo,hi,24)
         for i in (0,1):
+            if lo<0 and i==0:continue
             strip('Valance',body,ys,lambda y:[section(y,s)[1],edge(y,s),sill(y,s)][i:i+2],silver,s,.005)
     for lo,hi in [(-2.23,-1.8),(-1.02,1.02)]:
         def rocker(y):
@@ -215,8 +250,8 @@ def bodywork(s):
     ys=seq(-2.23,-1.50,40)
     if s==1:strip('Bonnet',body,ys,lambda y:[roof(y,1,f) for f in seq(-1,1,36)],silver,1,.004)
     strip('Blade',body,ys,lambda y:section(y,s)[2:0:-1],silver,s,.004)
-    line('Hood shut',body,[section(y,s)[2] for y in ys],graphite,.0027)
-    line('Service cover',body,[roof(-1.66,s,f) for f in seq(0,1,10)],graphite,.002)
+    line('Hood shut',body,[section(y,s)[2] for y in ys],graphite,.00165)
+    line('Service cover',body,[roof(-1.66,s,f) for f in seq(0,1,10)],graphite,.00125)
     # Triangular recesses either side of the scuttle panel.
     def recess(y):
         x,_,z=section(y,s)[2]
@@ -224,9 +259,22 @@ def bodywork(s):
         return [(x-s*.004,y,z+.003),(x-s*(.005+.041*depth),y,z+.003)]
     strip('Cowl inlet',body,seq(-1.66,-1.50,12),recess,rubber,s)
     line('Cowl lip',body,[recess(y)[0] for y in seq(-1.66,-1.50,12)],silver,.004)
-    lens=material("Optics "+side,(.58,.57,.55),.44,.29)
-    strip('Matrix',body,seq(-2.213,-1.93,8),lambda y:[(x,y,z+.004) for x,y,z in section(y,s)[2:0:-1]],lens,s)
-    line('Lens',body,[(x,y,z+.005) for x,y,z in section(-1.93,s)[2:0:-1]],black,.003)
+    # Clear aperture, eight individual reflector wells and an illuminated brow.
+    def cell(y,t,h=0):
+        v=mix(*section(y,s)[2:0:-1],t)
+        return v[0],v[1],v[2]+h
+    def lamina(n,lo,hi,a,b,h,mat):
+        strip(n,body,seq(lo,hi,10),lambda y:[cell(y,t,h) for t in (a,b)],mat,s)
+    lamina('Headlight gasket',-2.218,-1.926,0,1,.0012,black)
+    lamina('Matrix',-2.207,-1.932,.012,.984,.0023,optic)
+    lamina('Brow',-1.962,-1.941,.034,.965,.0045,phosphor)
+    for i in range(8):
+        a=.034+i*.117
+        b=a+.109
+        grid('Prismatic reflector',body,[[cell(y,t,.003+d) for t,d in
+            [(a,0),((a+b)/2,.0017),(b,0)]] for y in seq(-2.147,-1.965,8)],prism,s)
+        lamina('Projector',-1.991,-1.966,a+.007,b-.007,.005,light)
+    line('Lens',body,[cell(-1.929,t,.003) for t in (0,1)],graphite,.0016)
     import glazing
     glazing.build(s,door,body,seq,section,roof,mix,strip,grid,line,glass,black,silver,rubber)
     grid('Lower fairing',body,[[(s*x,y,z),(s*(x-.15),y,h),(s*.48,y,h)] for y,x,z,h in [(1.78,.945,.359,.128),(1.89,.936,.388,.149),(2.091,.934,.422,.237)]],black,s,0,False)
@@ -235,7 +283,16 @@ def bodywork(s):
         x,y,z=edge(y,s)
         return (x+s*.004,y,z-f)
     grid('Camera pod',body,[[marker(-1.138,.004),marker(-1.086,.038)],[marker(-.891,.004),marker(-.885,.045)]],black,s,.004)
-    line('Repeater',body,[marker(y,.018) for y in seq(-1.078,-.995,8)],amber,.006)
+    line('Repeater',body,[marker(y,.018) for y in seq(-1.06,-1.002,8)],amber,.003)
+    # Side camera, concentric bezel and tinted pupil.
+    def ring(r,step):
+        return [(s*(abs(edge(-.935,s)[0])+.009+step),-.935+r*cos(a),edge(-.935,s)[2]-.026+r*sin(a))
+                for a in seq(0,2*pi,24)]
+    grid('Camera trim',body,[ring(.013,0),ring(.011,.002),ring(.008,.002)],graphite,s)
+    grid('Side camera',body,[ring(.008,.002),ring(.0001,.0024)],optic,s)
+optic=material('Optical bed',(.13,.14,.16),.75,.23)
+prism=material('Cut crystal',(.39,.422,.45),.7,.225)
+phosphor=material('Lamp phosphor',(.79,.875,1),.2,.17,2.4)
 for s in [-1,1]:bodywork(s)
 import intake
 intake.build(body,grid,line,seq,material,black,graphite,rubber,light,silver)
@@ -262,7 +319,10 @@ for ob in body.children:
         v.co.y+=math.copysign(.018*weight,y)
     ob.data.update()
 bpy.context.view_layer.update()
+import finishes
+finishes.apply(scene)
 bpy.ops.export_scene.gltf(filepath=os.path.join(os.path.dirname(base),'roadster.glb'),export_apply=True,export_extras=True)
+finishes.film()
 for a in bpy.context.screen.areas:
     if a.type=='VIEW_3D':
         a.spaces.active.region_3d.view_distance=6

@@ -83,7 +83,7 @@ def lathe(name,p,m,c,profile,down=False,n=36):
     rows=[]
     for t,r in profile:
         rows.append([(x+r*cos(a),y+r*sin(a),z-t) if down else (x+r*cos(a),y+t,z+r*sin(a)) for a in [2*pi*j/n for j in range(n)]])
-    if name in ('Polished tip','Reinforcing rib'):
+    if name in ('Bell jacket','Polished tip','Reinforcing rib'):
         faces=[]
         for j in range(len(rows)):
             for i in range(n):
@@ -123,21 +123,24 @@ def build(root):
             t=i/10; x=width*t; yy=y-curve*t*t; z=zc-.009+.010*t*t
             rows.append([(x,yy,z-h/2),(x,yy,z+h/2),(x,yy-depth,z+h/2),(x,yy-depth,z-h/2)])
         loft(name,p,m,rows,b)
-    strip("Rear optical panel",glass,.965,2.164,.834,.129,.072)
-    strip("Glass lens",ruby,.923,2.168,.832,.027,.009)
-    strip("Full width tail",led,.908,2.173,.832,.018,.007)
+    strip("Rear optical panel",glass,.960,2.164,.830,.122,.072)
+    strip("Glass lens",ruby,.940,2.168,.832,.056,.009)
+    strip("Full width tail",led,.927,2.173,.832,.023,.007)
     strip("Upper lens reveal",gray,.94,2.167,.869,.003,.005,b=0)
     strip("Lower lens reveal",gray,.94,2.167,.80,.004,.005,b=0)
     strip("Tail undercut",silver,.958,2.162,.759,.043,.071)
     slab("Valance",p,dark,[(-.954,.748),(.954,.748),(.936,.496),(.71,.478),(.625,.415),(-.625,.415),(-.71,.478),(-.936,.496)],1.98,2.143,.011)
     loft("Boot relief",p,silver,[[(x,y,.746),(x,y-.013,h),(x,2.08,h),(x,2.08,.746)] for x,h,y in [(-.947,.713,2.141),(-.71,.712,2.155),(-.633,.703,2.16),(-.565,.634,2.164),(-.421,.588,2.169),(-.2,.58,2.176),(.2,.58,2.176),(.421,.588,2.169),(.565,.634,2.164),(.633,.703,2.16),(.71,.712,2.155),(.947,.713,2.141)]],.007)
     bar("Reverse camera",p,glass,0,2.179,.724,.061,.02,.022,.005)
-    bar("Plate surround",p,gray,0,2.184,.615,.35,.028,.18,.009)
-    bar("Plate",p,silver,0,2.198,.615,.335,.013,.17,.005)
+    bar("Plate surround",p,lip,0,2.184,.615,.35,.028,.18,.009)
+    bar("Plate",p,trim,0,2.198,.615,.335,.013,.17,.005)
+    for side in (-1,1):
+        for height in (.551,.679):
+            lathe("Plate rivet",p,lip,(side*.150,2.205,height),[(0,.004),(.0018,.0038)],n=12)
     txt=bpy.data.curves.new("Stamp",'FONT')
     txt.body="RDSTR"; txt.align_x='CENTER'; txt.align_y='CENTER'
-    txt.size=.106; txt.space_character=1.06; txt.extrude=.001; txt.bevel_depth=.0005
-    txt.materials.append(gray)
+    txt.size=.113; txt.space_character=1.06; txt.extrude=.0025; txt.bevel_depth=.0005
+    txt.materials.append(silver)
     obj=bpy.data.objects.new("Embossed RDSTR",txt)
     bpy.context.collection.objects.link(obj)
     obj.parent=p; obj.location=Vector((0,2.206,.615))-origin(p)
@@ -169,14 +172,26 @@ def build(root):
         lathe("Throat",q,void,c,[(.028,.016),(.036,.016)])
         lathe("Reinforcing rib",q,lip,c,[(.088,.043),(.088,.045),(.094,.045),(.094,.0435),(.0939,.042),(.0882,.042)])
         lathe("Polished tip",q,lip,c,[(.101,.044),(.102,.045),(.107,.045),(.107,.041),(.103,.0405),(.101,.041)],n=48)
+        # Fluted heat shield, rolled lip, and a dark inner throat.
+        lathe("Bell jacket",q,trim,c,[(.047,.035),(.051,.038),(.078,.043),(.082,.043),(.082,.041),(.047,.033)],n=48)
+        for t,r in [(.055,.0395),(.065,.0415),(.075,.043)]:
+            lathe("Reinforcing rib",q,heat,c,[(t,r-.002),(t,r),(t+.002,r),(t+.002,r-.002)],n=48)
+        # Shadowed liner ring inside the bell. Attached to the gimbal.
+        lathe("Reinforcing rib",q,void,c,[(.047,.029),(.053,.030),(.053,.028),(.047,.027)],n=48)
         # Lower row, counter-rotating fans. Swept blades are a single mesh per fan.
         c=(.311*(i-1.5),2.082,.288)
         x,y,z=c
         q=joint("Fan_"+str(i+1),p,c)
         q['direction']=1 if i%2 else -1
+        # One fixed bellmouth around each rotor, with a rolled leading edge.
+        lathe("Reinforcing rib",p,dark,c,[(.006,.118),(.038,.118),(.045,.116),(.046,.112),(.039,.111),(.006,.112)],n=56)
+        lathe("Reinforcing rib",p,gray,c,[(.044,.116),(.046,.1155),(.046,.114),(.045,.114)],n=56)
         lathe("Drive",q,gray,c,[(-.044,.074),(.004,.073),(.03,.063),(.046,.05),(.058,.032),(.062,.02)])
         lathe("Hub",q,trim,c,[(.059,.023),(.064,.018)])
         lathe("Hub bezel",q,gray,c,[(.065,.015),(.069,.013)])
+        for k in range(6):
+            a=k*pi/3
+            lathe("Hub bolt",q,lip,(x+.041*cos(a),y+.052,z+.041*sin(a)),[(-.003,.0035),(.002,.003)],n=6)
         blades=[]
         for k in range(12):
             sections=[]
@@ -208,14 +223,14 @@ def build(root):
     wing['limit_degrees']=15.
     for s in [-1,1]:
         x=s*.46
-        bar("Link recess",p,trim,x,2.014,.908,.055,.143,.029,.008)
-        loft("Wing link",lift,dark,[[(u,y,z) for y,z in [(1.806,.674),(1.81,.752),(1.913,.836),(2.009,.928),(2.049,.92),(2.011,.849),(1.929,.742),(1.888,.674)]] for u in (x-.012,x+.012)],.006)
-        bar("Wing pivot",lift,gray,x,2.03,.907,.069,.032,.032,.01)
+        bar("Link recess",p,trim,x,2.014,.890,.055,.143,.029,.008)
+        loft("Wing link",lift,dark,[[(u,y,z) for y,z in [(1.806,.674),(1.81,.752),(1.913,.836),(2.009,.910),(2.049,.91),(2.011,.849),(1.929,.742),(1.888,.674)]] for u in (x-.012,x+.012)],.006)
+        bar("Wing pivot",lift,gray,x,2.03,.898,.069,.032,.032,.01)
     sections=[]
     for k in [-1,-.67,-.38,0,.38,.67,1]:
         x=.963*k
-        d=.005*(1-k*k)-.019*k**6
-        sections.append([(x,y,z+d) for y,z in [(1.829,.937),(1.836,.944),(1.873,.942),(2.088,.915),(2.155,.906),(2.161,.895),(2.1,.89),(1.88,.925)]])
+        d=.005*(1-k*k)-.003*k**6
+        sections.append([(x,y,z+d-.020*k**6*max(0,(2.15-y)/.32)) for y,z in [(1.829,.937),(1.836,.944),(1.873,.942),(2.088,.915),(2.155,.906),(2.161,.895),(2.1,.89),(1.88,.925)]])
     loft("Active rear foil",wing,silver,sections,.002)
     for s in [-1,1]:
         loft("Wing endplate",wing,silver,[[(s*x,y,z) for x,y,z in [( .959,1.83,.924),(.966,2.158,.885),(.987,2.146,.755),(1.004,1.942,.630)]] ,[(s*x,y,z) for x,y,z in [( .946,1.83,.924),(.953,2.158,.885),(.974,2.146,.755),(.991,1.942,.630)]]],.004)

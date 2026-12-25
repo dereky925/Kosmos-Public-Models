@@ -18,7 +18,8 @@ def paints():
     result = {}
     for key, color, metallic, rough in [
         ('Tire', (.012,.013,.017), 0, .52),
-        ('Relief', (.019,.021,.025), .07, .32),
+        ('Relief', (.062,.064,.067), .10, .39),
+        ('Letter', (.148,.148,.15), .12, .34),
         ('Slot', (.008,.009,.012), .45, .20),
         ('Edge', (.26,.27,.29), .74, .28),
         ('Liner', (.004,.005,.007), .1, .62),
@@ -90,23 +91,42 @@ class Part:
 
 
 def tire(t,w):
-    # Two circumferential channels and a sparse outboard shoulder cut, per the suspension closeup.
-    half=[(w-15,284),(w-5,292),(w-3,297),(w-2,299),(w-2,303),(w,309),
-          (w,320),(w-1,328),(w-3,335),(w-7,342),(w-12,348),(w-19,353),(w-30,357),
-          (w-42,359),(w*.33+5,360),(w*.33+3,353),(w*.33-3,353),(w*.33-5,360)]
-    t.lathe([(-x,r) for x,r in half]+half[::-1], 'Tire', 96)
+    # Two continuous channels either side of the centre rib. Each shoulder
+    # is made of separate tread blocks with a recessed bed and cut returns.
+    wall=[(w-15,284),(w-5,292),(w-3,297),(w-2,299),(w-2,303),(w,309),
+          (w,320),(w-1,328),(w-3,335),(w-7,342)]
+    half=wall+[(w-12,344),(w-22,349),(w-40,352),(w*.33+5,353),
+               (w*.33-4,353),(w*.33-6,359),(w*.33-8,360),(10,360),(8,357)]
+    t.lathe([(-x,r) for x,r in half]+half[::-1], 'Tire', 144)
     for rad,x in [(299,w-2),(303,w-2),(324,w-.35),(327,w-.65),(330,w-1.5)]:
         t.lathe([(x-.6,rad+.8),(x+.6,rad),(x-.6,rad-.8)], 'Tire')
     for sign in (1,-1):
-        for i in range(48):
-            prev = None
-            for x,r in [(w-12,348),(w-19,353),(w-30,357),(w-42,359),(w*.33+15,359.9)]:
-                a = (i+(sign<0)*.5)*tau/48+.00036*(w-x)
-                row = t.row(polar(sign*x,r+.32,a+sign*d) for d in (.004,-.004))
-                if prev: t.seam(prev,row,'Liner',False)
-                prev = row
-
-
+        for i in range(54):
+            last=None
+            for x,r,skew,d in [(w-7,342,0,.001),(w-12,348,.006,.005),
+                                (w-19,353,.014,.007),(w-30,357,.022,.007),
+                                (w-42,359,.031,.006),(w*.33+13,360,.063,.005),
+                                (w*.33+6,359,.078,.003)]:
+                a=(i+.5*(sign<0))*tau/54+skew*sign
+                step=tau/54
+                row=t.row(polar(sign*x,r-h,a+sign*u) for u,h in [
+                    (d,6),(d,1.4),(d+.002,.25),(step*.50,0),
+                    (step-d-.002,.25),(step-d,1.4),(step-d,6)])
+                if last is not None:
+                    t.seam(last,row,['Liner','Tire','Tire','Tire','Tire','Liner','Tire'],smooth=False)
+                else: t.face(row[::-1],'Tire')
+                last=row
+            t.face(last,'Tire')
+    # Raised micro-ribs moulded into two arcs on the tyre shoulders.
+    for i in range(180):
+        a=i*tau/180
+        if abs(cos(a-2.81))>.96: continue
+        t.face(t.row(polar(w+.29,r,a+d) for r,d in [(309,.001),(322,.013),(322,.018),(309,.006)]),'Relief')
+    # Inspection dots and triangular wear-index marks between the legends.
+    for j in range(6):
+        a=j*tau/6+.25
+        t.face(t.row(polar(w+.64,r,a+d) for r,d in [(310,-.014),(310,.014),(320,0)]),'Relief')
+        t.lathe([(w,1.85),(w+.78,1.64)],'Relief',10,polar(0,314,a+.027)[1:],True,True)
     # Moulded sidewall markings, laid on a cylindrical strip in the direction of reading.
     strokes = {
         'T': [(0,1,1,1),(.5,1,.5,0)],
@@ -127,10 +147,10 @@ def tire(t,w):
                     y=v+(along*(g-v)+across*(f-u))/length
                     x=u+(along*(f-u)-across*(g-v))/length+.21*y
                     a=phase-t.side*(k*17+x*12-50)/315
-                    points.append(polar(w+.54+n*.04,307+y*13,a))
+                    points.append(polar(w+1.02+n*.04,307+y*13,a))
                 points=points[::t.side]
                 ids=t.row(points)
-                t.face(ids,'Relief')
+                t.face(ids,'Letter')
                 base=t.row((w-2,y,z) for x,y,z in points)
                 t.seam(base,ids,'Tire',smooth=False)
         for i in range(4):
@@ -246,10 +266,20 @@ def face(m,w):
         m.face(row,'Slot')
     m.lathe([(w-24,37),(w-15,37),(w-12,34),(w-12,30)],'Slot',48,caps=True)
     m.lathe([(w-13,31),(w-10,30),(w-9,27)],'Dark alloy',48,caps=True)
+    m.lathe([(w-12,29),(w-9,29),(w-9,28)],'Edge',64)
+    for j in range(6):
+        c=polar(0,44,j*pi/3+pi/6)[1:]
+        m.lathe([(w-19,6),(w-14,6),(w-13,5)],'Edge',12,c,True,True)
+        m.lathe([(w-14,3.6),(w-12.9,3.6)],'Slot',6,c,False,True)
+    # Flush service valve, offset into the relieved part of a spoke.
+    c=polar(0,267,pi/6+.052)[1:]
+    m.lathe([(w-26,6),(w-12,5),(w-8,4)],'Slot',16,c,True,True)
+    m.lathe([(w-10,4.6),(w-8,4.5)],'Edge',12,c,True,True)
+    m.lathe([(w-8,4.1),(w-5,3.9)],'Tire',10,c,False,True)
     # Emblem in the axle cap.
     for profile in [[(0,-21),(3,9),(13,7),(17,11),(5,13),(0,9),(-5,13),(-17,11),(-13,7),(-3,9)],
                     [(-19,12),(-10,14),(0,15),(10,14),(19,12),(20,15),(10,17),(0,18),(-10,17),(-20,15)]]:
-        m.face(m.row((w-8,y,z) for y,z in profile),'Black chrome')
+        m.face(m.row((w-8,y,z) for y,z in profile),'Diamond cut')
 
 
 def build(root):
