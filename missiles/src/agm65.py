@@ -18,6 +18,28 @@ def build():
     glass=mat('Maverick | Smoked optic','18212E',.35,.104)
     gold=mat('Maverick | Amber reflection','AC814C',.8,.14)
     lens=mat('Maverick | Coating','4B504F',.64,.12)
+    # Two beveled rings step down into each small dark socket. The coordinates
+    # are absolute at rest so details parented to moving plates stay on them.
+    def socket(center, axis, r, parent):
+        n=10
+        w=Vector(axis).normalized()
+        u=w.orthogonal().normalized()
+        v=w.cross(u)
+        rings=[(1,-.33),(1,.12),(.81,.26),(.51,.26),(.41,.07)]
+        pts=[Vector(center)+r*(k*(cos(tau*i/n)*u+sin(tau*i/n)*v)+h*w)
+             for k,h in rings for i in range(n)]
+        f=[]
+        for j in range(len(rings)-1):
+            for i in range(n):
+                x=j*n+i
+                y=j*n+(i+1)%n
+                f.append((x,y,y+n,x+n))
+        f.extend([list(range(n)),list(range(4*n,5*n))])
+        cap=mesh('Recessed fastener',pts,f,edge,parent)
+        cap.data.materials.append(ink)
+        for p in cap.data.polygons:
+            if p.index>=3*n: p.material_index=1
+
     # A glossy face with concentric materials. No optical mechanism behind it.
     profile=[(-1.238,0),(-1.237,.009),(-1.234,.018),(-1.229,.026),
              (-1.222,.034),(-1.213,.042),(-1.207,.046),(-1.201,.050),
@@ -32,6 +54,12 @@ def build():
     lathe('Glass gasket',[(-1.195,.052),(-1.195,.060),(-1.191,.064),(-1.176,.066)],seal,root)
     lathe('Silver frame',[(-1.193,.063),(-1.192,.069),(-1.185,.076),(-1.173,.08)],satin,root)
     lathe('Red bezel',[(-1.185,.0765),(-1.181,.080),(-1.172,.085)],red,root)
+    # Recessed trim, a thin warm edge on the glass and bolt heads around the bezel.
+    lathe('Front retaining lip',[(-1.1956,.056),(-1.1956,.061),(-1.1931,.062)],edge,root)
+    lathe('Reflected rim',[(-1.1967,.0518),(-1.1961,.0531),(-1.1954,.0535)],gold,root)
+    for i in range(8):
+        a=tau*(i+.5)/8
+        socket(rad(a,-1.1924,.067),Vector((0,-1,0)),.0021,root)
     cap=lathe('Rounded shroud',[(-1.173,.084),(-1.156,.092),(-1.129,.102),
               (-1.093,.113),(-1.046,.123),(-.997,.130),(-.941,.136),(-.885,.14),
               (-.836,.141),(-.822,.1415)],skin,root)
@@ -79,6 +107,27 @@ def build():
         patch=box('Service panel',(0,0,0),(.049,.083,.006),panel,root,.002)
         patch.location=rad(ang,-1.03,.123)
         patch.rotation_euler=(Matrix.Rotation(ang,3,'Y')@Matrix.Rotation(.16,3,'X')).to_euler()
+        orientation=patch.rotation_euler.to_matrix()
+        normal=orientation@Vector((0,0,1))
+        for dx in [-.017,.017]:
+            for dy in [-.033,.033]:
+                socket(patch.location+orientation@Vector((dx,dy,.003)),normal,.0036,root)
+        tab=box('Recessed tab',(0,0,0),(.013,.035,.002),seal,root,.00085)
+        tab.location=patch.location+orientation@Vector((0,0,.003))
+        tab.rotation_euler=patch.rotation_euler
+        tab=box('Tab face',(0,0,0),(.009,.025,.002),edge,root,.0008)
+        tab.location=patch.location+orientation@Vector((0,.003,.0034))
+        tab.rotation_euler=patch.rotation_euler
+        c=a+side*.35
+        normal=rad(c,0,1)
+        tangent=rad(c+pi/2,0,1)
+        box('Cover gasket',rad(c,.54,.1409),(.046,.094,.004),seal,root,.0017,(0,c,0))
+        box('Access panel',rad(c,.54,.1424),(.043,.091,.0025),panel,root,.001,(0,c,0))
+        for x in [-.015,.015]:
+            for y in [.503,.577]:
+                socket(rad(c,y,.14365)+tangent*x,normal,.0031,root)
+        for y in [.531,.549]:
+            box('Cover latch',rad(c,y,.1438),(.017,.005,.0013),edge,root,.0005,(0,c,0))
         for i in range(8):
             box('Radial lettering',rad(a+side*(i-4)*.057,-1.125,.104),
                 (.0029,.013 if i%3 else .008,.0015),ink,root,0,(0,a+side*(i-4)*.057,0))
@@ -88,6 +137,9 @@ def build():
                 (.002,.057-.01*(k==2),.00075),seal,root,0,(0,a+side*(.1+k*.041),0))
     for y in [-.307,.352]:
         box('Dorsal pad',(0,y,.141),(.057,.118,.009),panel,root,.003)
+        for x in [-.019,.019]:
+            for d in [-.047,.047]:
+                socket((x,y+d,.1455),(0,0,1),.004,root)
         box('Carry bridge',(0,y,.169),(.015,.054,.012),edge,root,.004)
         for o in [-.021,.021]:
             box('Carry foot',(0,y+o,.155),(.015,.012,.025),edge,root,.003)
@@ -104,6 +156,15 @@ def build():
         fin('Tip strip',[(.590,.352),(.606,.356),(.946,.356),(.944,.352)],
             a,.013,panel,root,.0009)
         for sign in [-1,1]:
+            normal=rad(a+pi/2,0,sign)
+            # Faceted late-chord panel with a slim visible shadow line.
+            for title,dy,h,material in [('Wing access gasket',0,.0062,edge),
+                                        ('Wing access face',.002,.00666,case)]:
+                pts=[rad(a,y,r)+normal*h for y,r in
+                     [(.688+dy,.173+dy),(.703+dy,.196-dy),(.856-dy,.196-dy),(.851-dy,.173+dy)]]
+                prism(title,pts,normal*.0007,material,root,0)
+            for y in [.716,.772,.833]:
+                socket(rad(a,y,.1845)+normal*.007,normal,.0037,root)
             for y in [.872,.892]:
                 cyl('Wing rivet',rad(a,y,.325)+rad(a+pi/2,0,.006*sign),
                     .0034,.0012,rad(a+pi/2,0,sign),edge,root,8)
@@ -117,6 +178,10 @@ def build():
         fin('Tail ridge',[(1.041,.151),(1.06,.245),(1.090,.265),(1.121,.246),(1.135,.151)],
             a,.019,panel,control,.0025)
         for sign in [-1,1]:
+            normal=rad(a+pi/2,0,sign)
+            socket(rad(a,1.092,.238)+normal*.0101,normal,.0059,control)
+            for y in [1.073,1.145]:
+                socket(rad(a,y,.315)+normal*.00675,normal,.0029,control)
             cyl('Tail pivot detail',rad(a,1.092,.238)+rad(a+pi/2,0,.0095*sign),
                 .008,.0012,rad(a+pi/2,0,sign),edge,control,12)
     lathe('Tail rim',[(1.211,.121),(1.221,.121),(1.231,.114),(1.231,.088),

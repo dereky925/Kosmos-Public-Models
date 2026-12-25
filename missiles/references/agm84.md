@@ -16,3 +16,9 @@ The Blender model combines the paint scheme of a photographed S-3 example with c
 - [Video at 16.5 seconds](https://www.youtube.com/watch?v=6KHrWV8rV-Q&t=16s) guided the curved profile, glossy highlight and small silver spot at the nose tip.
 
 This is a visual composite for animation. The smaller stencils, scoop contours, panel details, pivot placements and angles are artistic approximations. No source imagery is mapped onto the model.
+
+## Scale and finish
+
+The air-launched length follows [Boeing’s 151.5 in figure](https://www.boeing.com/content/dam/boeing/v2/company/history/pdf/Boeing_Products.pdf#page=66). [NAVAIR](https://www.navair.navy.mil/product/Harpoon) gives 151 in and a 13.5 in diameter. The 36 in nominal span agrees with the [Harpoon family table](https://www.designation-systems.net/dusrm/m-84.html). The model has no ship-launch booster.
+
+![Paint and fastener detail in Godot](../previews/agm84-detail.jpg)

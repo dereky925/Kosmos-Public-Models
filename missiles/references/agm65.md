@@ -11,3 +11,9 @@ The model uses the pale gray finish, black lettering and colored trim seen in tw
 - [Dayton museum photograph](https://majo44.sakura.ne.jp/trip/2017dayton/0707/320.jpg) provided a separate check on the shroud curve and swept central fins. The displayed example differs in paint and lacks the modeled tail plates.
 
 The smaller markings, inset covers, fastener rows and animation hinges are approximations for game art. The model includes no photo textures.
+
+## Scale and finish
+
+The [Navy Maverick fact file](https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2168374/agm-65-maverick-guided-missile/) gives the family dimensions used here. The body diameter is 12 in, the span is 28 in and the overall length is 98 in. The optical face is an artistic interpretation of the photographed variant.
+
+![Paint and fastener detail in Godot](../previews/agm65-detail.jpg)
