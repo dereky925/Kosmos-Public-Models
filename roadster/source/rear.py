@@ -13,7 +13,7 @@ def material(name, rgb, metal, rough, glow=None):
     sh['Roughness'].default_value=rough
     if glow:
         sh['Emission Color'].default_value=(*glow,1)
-        sh['Emission Strength'].default_value=4
+        sh['Emission Strength'].default_value=1.2
     return m
 
 def joint(name,parent,center):

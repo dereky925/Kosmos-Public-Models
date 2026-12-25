@@ -21,12 +21,12 @@ def material(name,c,m=0,r=.35,e=0,a=1):
     if a<1: mat.surface_render_method='BLENDED'
     return mat
 
-silver=material('Alloy',(.54,.565,.62),.71,.32)
+silver=material('Alloy',(.61,.596,.58),.62,.385)
 black=material('Basalt',(.012,.014,.021),.45,.31)
 rubber=material('Gasket',(.003,.004,.006),0,.53)
 graphite=material('Carbon',(.041,.048,.062),.72,.28)
-glass=material('Solar glass',(.017,.014,.019),.27,.155,0,.888)
-light=material('DRL',(.79,.9,1),.1,.18,4)
+glass=material('Solar glass',(.029,.018,.013),.26,.215,0,.954)
+light=material('DRL',(1,.986,.90),.1,.18,1.55)
 amber=material('Turn repeater',(1,.235,.026),.15,.24,1)
 def empty(n,p=None,loc=(0,0,0)):
     o=bpy.data.objects.new(n,None)
@@ -47,8 +47,10 @@ def mesh(n,p,verts,faces,mat,smooth=False,thick=0):
     me.materials.append(mat)
     for f in me.polygons:f.use_smooth=smooth
     if thick:
+        # Keep the rim from changing the smooth normals of the coachwork.
         mod=ob.modifiers.new('Panel return','SOLIDIFY')
         mod.thickness=thick
+        mod.use_rim=False
     return ob
 def grid(n,p,rows,mat,s=1,t=0,sm=True):
     w=len(rows[0])
@@ -108,12 +110,12 @@ def edge(y,s):
     w,h,*_=curve(profile,y)
     d=abs(abs(y)-1.41)
     arch=.36+math.sqrt(max(0,.39**2-d*d)) if d<=.390001 else 0
-    return (s*w,y,max(h,arch+.012))
+    return (s*w,y,0.5*(h+arch+.01+math.sqrt((h-arch-.01)**2+.0016)) if -1.8<y<-1.02 else h)
 def sill(y,s):
     w=curve(profile,y)[0]
     z=curve([(-2.23,.26),(-1.8,.235),(-1,.232),(.18,.29),(1.02,.414),(1.78,.51),(2.14,.76)],y)[0]
     if y>1.77:z=.51+(y-1.78)*.25/.36
-    return (s*(w-.015 if y<1.78 else 1.015-(y-1.78)*.097),y,z)
+    return (s*(w-.015+.056*max(0,1-abs(y+2.23)/.24)**2 if y<1.78 else 1.015-(y-1.78)*.097),y,z)
 def roof(y,s,f):
     _,_,(x,_,z),(_,_,c)=section(y,s)
     return (x*f,y,c+(z-c)*f*f)
@@ -161,14 +163,14 @@ def bodywork(s):
                 while arc[i][2]<v[2]:arc.pop(i)
             if i==0:arc.insert(0,v)
             else:arc.append(v)
-        grid('Wheelhouse',body,[[v,(s*.621,v[1],v[2])] for v in arc],rubber,s)
+        grid('Wheelhouse',body,[[v,(s*.621,v[1],v[2]-.029)] for v in arc],rubber,s)
         line('Rolled lip',body,arc,graphite,.006)
         rows=[]
         for v in arc:
             y=v[1]
             rows.append([section(y,s)[1],edge(y,s),v])
         for i in (0,1):grid('Haunch',body,[r[i:i+2] for r in rows],silver,s,.004)
-        grid('Inner tub',body,[[(s*.622,y,.142),(s*.622,y,z)] for x,y,z in arc],rubber,s)
+        grid('Inner tub',body,[[(s*.622,y,.142),(s*.622,y,z-.029)] for x,y,z in arc],rubber,s)
     for lo,hi in [(-2.23,-1.8),(1.8,2.14)]:
         ys=seq(lo,hi,24)
         for i in (0,1):
@@ -186,7 +188,8 @@ def bodywork(s):
     strip('Blade',body,ys,lambda y:section(y,s)[2:0:-1],silver,s,.004)
     line('Hood shut',body,[section(y,s)[2] for y in ys],graphite,.0027)
     line('Service cover',body,[roof(-1.59,s,f) for f in seq(0,1,10)],graphite,.002)
-    strip('Matrix',body,seq(-2.213,-2.025,8),lambda y:[(x,y,z+.004) for x,y,z in section(y,s)[2:0:-1]],light,s)
+    lens=material("Optics "+side,(.58,.57,.55),.44,.29)
+    strip('Matrix',body,seq(-2.213,-2.025,8),lambda y:[(x,y,z+.004) for x,y,z in section(y,s)[2:0:-1]],lens,s)
     line('Lens',body,[(x,y,z+.005) for x,y,z in section(-2.025,s)[2:0:-1]],black,.003)
     # wrap-around windshield corners
     ys=seq(-1.34,-.875,20)
@@ -239,13 +242,14 @@ for s in [-1,1]:bodywork(s)
 def nose(f):
     y=-2.23
     return [(x*f,y+dy,z+.011*(1-f*f)) for x,dy,z in [
-        (.67,0,.469),(.677,-.002,.447),(.699,.023,.322),(.698,.046,.308),(.705,.106,.295),(.712,.103,.173),(.716,.043,.154),(.722,-.016,.127),(.72,.012,.096)]]
+        (.67,0,.469),(.677,-.002,.454),(.699,.023,.322),(.698,.046,.308),(.705,.106,.295),(.712,.103,.173),(.716,.043,.154),(.722,-.016,.127),(.72,.012,.096)]]
 rows=[nose(f) for f in seq(-1,1,48)]
 for k,mat in enumerate([light,graphite,black,black,rubber,black,graphite,black]):
     grid('Air dam',body,[r[k:k+2] for r in rows],mat,-1)
 for s in [-1,1]:
     a=nose(s)
-    grid('Bumper cap',body,[a,[(s*.676,-2.23,.466),(s*.675,-2.23,.445),(s*.668,-2.23,.326),(s*.667,-2.23,.309),(s*.661,-2.23,.26),(s*.641,-2.23,.177),(s*.621,-2.23,.145),(s*.667,-2.23,.126),(s*.662,-2.23,.096)]],black,s)
+    grid('Nose bevel',body,[[a[0],a[1],a[2],a[3]],[(s*.676,-2.235,.465),(s*.68,-2.235,.446),(s*.709,-2.235,.322),(s*.72,-2.235,.26)]],silver,s)
+    grid('Bumper cap',body,[a,[(s*.676,-2.23,.466),(s*.675,-2.23,.445),(s*.707,-2.23,.326),(s*.71,-2.23,.309),(s*.717,-2.23,.26),(s*.641,-2.23,.177),(s*.621,-2.23,.145),(s*.667,-2.23,.126),(s*.662,-2.23,.096)]],black,s)
     grid('Corner duct',body,[[ (s*x,y,z) for x,y,z in [( .661,-2.23,.26),(.667,-2.23,.126),(.662,-2.23,.096)]],[(s*.72,-2.213,.258),a[7],a[8]]],black,s)
     for f in [.18,.59,.94]:
         line('Fin',body,[(s*f*.7,-2.155,.163),(s*f*.68,-2.18,.323)],graphite,.009)
