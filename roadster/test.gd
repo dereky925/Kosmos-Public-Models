@@ -33,6 +33,17 @@ func run() -> void:
     if not rig.missing.is_empty():
         quit(1)
         return
+    var painted := 0
+    for item in model.find_children("*", "MeshInstance3D", true, false):
+        for i in item.mesh.get_surface_count():
+            var mat := item.mesh.surface_get_material(i) as StandardMaterial3D
+            if not mat or mat.resource_name != "Pearl White": continue
+            painted += 1
+            check(mat.albedo_color.b > 0.92 and mat.metallic < 0.15, "white base paint")
+            var coat := item.get_surface_override_material(i) as ShaderMaterial
+            check(coat != null and coat.shader == preload("res://pearl.gdshader"), "pearl coat")
+    check(painted > 0, "painted surfaces")
+    print("Pearl White surfaces: ", painted)
     var j := rig.joints
     for c in rig.CORNERS:
         var suspension: Node3D = j["Suspension_" + c]

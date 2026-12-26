@@ -21,7 +21,24 @@ def material(name,c,m=0,r=.35,e=0,a=1):
     if a<1: mat.surface_render_method='BLENDED'
     return mat
 
-silver=material('Alloy',(.61,.596,.58),.62,.385)
+# Warm white base, fine mica sheen and a smooth dielectric clearcoat.
+paint=material('Pearl White',(.925,.908,.868),.105,.32)
+bs=paint.node_tree.nodes.get('Principled BSDF')
+bs.inputs['Coat Weight'].default_value=.84
+bs.inputs['Coat Roughness'].default_value=.145
+bs.inputs['Coat IOR'].default_value=1.5
+# Keep the base color exportable. Blender adds an angular tint to the
+# reflected specular lobe above the white pigment.
+nodes=paint.node_tree.nodes
+facing=nodes.new('ShaderNodeLayerWeight')
+facing.location=(-820,120)
+pearl=nodes.new('ShaderNodeValToRGB')
+pearl.location=(-590,120)
+pearl.label='Pearl | warm face to cool grazing sheen'
+pearl.color_ramp.elements[0].color=(1,.958,.86,1)
+pearl.color_ramp.elements[1].color=(.76,.88,1,1)
+paint.node_tree.links.new(facing.outputs['Facing'],pearl.inputs['Fac'])
+paint.node_tree.links.new(pearl.outputs['Color'],bs.inputs['Specular Tint'])
 black=material('Basalt',(.012,.014,.021),.45,.31)
 rubber=material('Gasket',(.003,.004,.006),0,.53)
 graphite=material('Carbon',(.041,.048,.062),.72,.28)
@@ -146,7 +163,7 @@ def bodywork(s):
             y=lo+(hi-lo)*f
             rows.append([section(y,s)[1],edge(y,s),sill(start+(end-start)*f,s)])
         for k in (0,1):
-            grid('Shoulder' if k==0 else 'Flank',p,[row[k:k+2] for row in rows],silver,s,.006)
+            grid('Shoulder' if k==0 else 'Flank',p,[row[k:k+2] for row in rows],paint,s,.006)
         grid('Hem',p,[[r[-1],(s*.805,r[-1][1],r[-1][2])] for r in rows],black,s)
     for f in (0,1):
         line('Shut line',door,doorrow(f),rubber,.0022)
@@ -160,7 +177,7 @@ def bodywork(s):
     def handle(y):
         _,b=section(y,s)[:2]
         return [(x+s*.002,y,z) for x,_,z in [mix(edge(y,s),b,t) for t in (.09,.30)]]
-    strip('Flush handle',door,seq(.255,.309,6),handle,silver,-s)
+    strip('Flush handle',door,seq(.255,.309,6),handle,paint,-s)
     # wheel openings
     for cy in (-1.41,1.41):
         arc=[]
@@ -196,13 +213,13 @@ def bodywork(s):
             q=max(0.,1-((b[1]+1.41)/.39)**2)
             shoulder.append([(x+s*.018*q*4*t*(1-t),y,z+.012*q*4*t*(1-t))
                  for t in seq(0,1,10) for x,y,z in [mix(a,b,t)]])
-        grid('Haunch',body,shoulder,silver,s,.004)
-        grid('Arch flange',body,[r[1:] for r in rows],silver,s,.004)
+        grid('Haunch',body,shoulder,paint,s,.004)
+        grid('Arch flange',body,[r[1:] for r in rows],paint,s,.004)
         grid('Inner tub',body,[[(s*.622,y,.142),(s*.622,y,z-.010)] for x,y,z in arc],rubber,s)
     for lo,hi in [(-2.23,-1.8),(1.8,2.14)]:
         ys=seq(lo,hi,24)
         for i in (0,1):
-            strip('Valance',body,ys,lambda y:[section(y,s)[1],edge(y,s),sill(y,s)][i:i+2],silver,s,.005)
+            strip('Valance',body,ys,lambda y:[section(y,s)[1],edge(y,s),sill(y,s)][i:i+2],paint,s,.005)
     for lo,hi in [(-2.23,-1.8),(-1.02,1.02)]:
         def rocker(y):
             x,u,z=sill(y,s)
@@ -213,8 +230,8 @@ def bodywork(s):
         line('Sill blade',body,[rocker(y)[3] for y in seq(lo,hi,26)],graphite,.006)
     # front hood, blade ridges, lamps
     ys=seq(-2.23,-1.50,40)
-    if s==1:strip('Bonnet',body,ys,lambda y:[roof(y,1,f) for f in seq(-1,1,36)],silver,1,.004)
-    strip('Blade',body,ys,lambda y:section(y,s)[2:0:-1],silver,s,.004)
+    if s==1:strip('Bonnet',body,ys,lambda y:[roof(y,1,f) for f in seq(-1,1,36)],paint,1,.004)
+    strip('Blade',body,ys,lambda y:section(y,s)[2:0:-1],paint,s,.004)
     line('Hood shut',body,[section(y,s)[2] for y in ys],graphite,.0027)
     line('Service cover',body,[roof(-1.66,s,f) for f in seq(0,1,10)],graphite,.002)
     # Triangular recesses either side of the scuttle panel.
@@ -223,12 +240,12 @@ def bodywork(s):
         depth=(y+1.66)/.16
         return [(x-s*.004,y,z+.003),(x-s*(.005+.041*depth),y,z+.003)]
     strip('Cowl inlet',body,seq(-1.66,-1.50,12),recess,rubber,s)
-    line('Cowl lip',body,[recess(y)[0] for y in seq(-1.66,-1.50,12)],silver,.004)
+    line('Cowl lip',body,[recess(y)[0] for y in seq(-1.66,-1.50,12)],paint,.004)
     lens=material("Optics "+side,(.58,.57,.55),.44,.29)
     strip('Matrix',body,seq(-2.213,-1.93,8),lambda y:[(x,y,z+.004) for x,y,z in section(y,s)[2:0:-1]],lens,s)
     line('Lens',body,[(x,y,z+.005) for x,y,z in section(-1.93,s)[2:0:-1]],black,.003)
     import glazing
-    glazing.build(s,door,body,seq,section,roof,mix,strip,grid,line,glass,black,silver,rubber)
+    glazing.build(s,door,body,seq,section,roof,mix,strip,grid,line,glass,black,paint,rubber)
     grid('Lower fairing',body,[[(s*x,y,z),(s*(x-.15),y,h),(s*.48,y,h)] for y,x,z,h in [(1.78,.945,.359,.128),(1.89,.936,.388,.149),(2.091,.934,.422,.237)]],black,s,0,False)
     line('Wing cut',body,section(1.835,s)[2::-1]+[sill(1.835,s)],graphite,.003)
     def marker(y,f):
@@ -238,7 +255,7 @@ def bodywork(s):
     line('Repeater',body,[marker(y,.018) for y in seq(-1.078,-.995,8)],amber,.006)
 for s in [-1,1]:bodywork(s)
 import intake
-intake.build(body,grid,line,seq,material,black,graphite,rubber,light,silver)
+intake.build(body,grid,line,seq,material,black,graphite,rubber,light,paint)
 grid('Flat floor',body,[[(x,y,.105) for x in (-.65,.65)] for y in (-2.16,1.95)],rubber,1,.014)
 for s in [-1,1]:
     grid('Sill liner',body,[[(s*.621,y,.106),(s*.818,y,.153),(s*.818,y,sill(y,s)[2])] for y in seq(-1.02,1.02,20)],black,s)

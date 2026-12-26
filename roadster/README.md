@@ -1,6 +1,6 @@
 # Tesla Roadster with SpaceX hardware
 
-![Silver Roadster from the front](front.jpg)
+![Pearl White Roadster from the front](front.jpg)
 
 [Blender scene](source/roadster.blend) · [GLB](roadster.glb) · [Godot controls and axes](CONTROLS.md) · [Generator](source/build.py)
 
@@ -21,7 +21,9 @@ Open this folder's [project.godot](project.godot) in Godot 4 and press F5 to ins
 
 ## Color and motion
 
-The [front three-quarter reference](https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Roadster-08-End-Desktop.jpg) shows warm silver panels, dark bronze glass and charcoal reflections. The Blender scene and GLB use metallic and roughness materials. The showroom overrides those materials with a custom studio shader that approximates the photo lighting, opaque tinted glass and contact shadows. Importing the GLB by itself will give different reflections under your own lights.
+The body uses **Pearl White** paint. The Blender Principled BSDF combines a warm white base, a cooler grazing reflection and a smooth clearcoat. The GLB stores the white pigment, metallic factor of 0.105, roughness of 0.32 and a [clearcoat extension](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_clearcoat) with weight 0.84 and roughness 0.145.
+
+For ordinary Godot scenes, keep [pearl.gdshader](pearl.gdshader) beside [roadster.gd](roadster.gd). The controller applies the lit paint to the exported Pearl White surfaces, including the doors and spoiler. The shader restores the clearcoat on importers that omit it and adds a subtle angle-dependent tint. A standalone GLB retains the white base, but the angular tint requires the shader. The showroom and orbit use the same pigment with simulated studio reflections and contact shadows. The finish is a visual approximation of the [Roadster](https://www.tesla.com/roadster).
 
 The first four presets use camera angles fitted to the studio references with extra framing for the controls. Drag or scroll to return to the orbit lighting. The full orbit uses one consistent lighting setup.
 

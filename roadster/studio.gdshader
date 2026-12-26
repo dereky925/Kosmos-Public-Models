@@ -27,7 +27,7 @@ void fragment() {
     float roll = bell((pos.z-1.45)*1.9);
     vec3 color;
     if (finish==1) {
-        // Silvery satin surface under a broad overhead softbox and two edge lights.
+        // Studio reflection pattern under a broad overhead softbox and two edge lights.
         float y = 0.084 + 0.108*wash + 0.22*key + 0.064*fill + 0.09*edge;
         y += panel * (0.18 + 0.15*wash + 0.09*fill + 0.07*roll);
         y += strip * (0.016 + 0.068*panel) + 0.075*roll;
@@ -191,11 +191,21 @@ void fragment() {
     // Neutral inspection lighting for event camera views.
     if (reference_view >= 5) {
         if (finish==1) {
-            color = vec3(0.91,0.935,0.94)*(0.43+0.28*abs(n.y)+0.19*key+0.10*strip+0.07*edge);
+            color = vec3(1.0)*(0.43+0.28*abs(n.y)+0.19*key+0.10*strip+0.07*edge);
             if (headlamp) {color=vec3(.88,.92,1.0);}
         }
         if (finish==2) {color=vec3(.035,.048,.063)+vec3(.07)*strip;}
         if (finish==0) {color*=1.4;}
+    }
+    if (finish == 1 && !headlamp) {
+        // Use the GLB pigment in every view. The broad diffuse return from
+        // white paint sits beneath an angle-dependent mica and clearcoat lobe.
+        float grazing = 1.0 - clamp(dot(n, eye), 0.0, 1.0);
+        vec3 pearl = pigment * mix(vec3(1.0), vec3(0.93,0.97,1.065), grazing*grazing);
+        float diffuse = 0.49 + 0.21*key + 0.14*fill + 0.09*panel;
+        float coat = bell((r.y - 0.46 + 0.24*r.z)*13.0);
+        color = pearl * (0.57 * color + vec3(0.53 * diffuse));
+        color += (0.04 + 0.18*edge)*coat + 0.043*edge;
     }
     ALBEDO = OUTPUT_IS_SRGB ? color : pow(color,vec3(2.2));
 }

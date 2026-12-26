@@ -10,7 +10,28 @@ var rest := {}
 var missing := PackedStringArray()
 
 
+# Godot GLTFDocument can omit KHR_materials_clearcoat. Restore it on
+# painted surfaces only, leaving user material overrides untouched.
+func _apply_paint() -> void:
+    var paint: ShaderMaterial
+    for item in find_children("*", "MeshInstance3D", true, false):
+        if not item.mesh: continue
+        for i in item.mesh.get_surface_count():
+            var mat := item.mesh.surface_get_material(i) as StandardMaterial3D
+            if not mat or mat.resource_name != "Pearl White" or item.get_surface_override_material(i):
+                continue
+            if not paint:
+                paint = ShaderMaterial.new()
+                paint.shader = preload("pearl.gdshader")
+                var base := mat.albedo_color.srgb_to_linear()
+                paint.set_shader_parameter("base_color", Vector3(base.r, base.g, base.b))
+                paint.set_shader_parameter("metalness", mat.metallic)
+                paint.set_shader_parameter("base_roughness", mat.roughness)
+            item.set_surface_override_material(i, paint)
+
+
 func _ready() -> void:
+    _apply_paint()
     var names := ["Door_L", "Door_R", "Seat_L", "Seat_R", "Yoke", "WingLift", "WingTilt"]
     for c in CORNERS:
         for prefix in ["Suspension_", "Steer_", "Spin_", "LiftJet_"]:

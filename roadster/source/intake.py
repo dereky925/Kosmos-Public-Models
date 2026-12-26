@@ -2,7 +2,7 @@
 import bmesh
 from math import cos, sin, pi
 
-def build(body,grid,line,seq,material,black,graphite,rubber,light,silver):
+def build(body,grid,line,seq,material,black,graphite,rubber,light,paint):
     # Match the 45 mm rake and lower valance height of the side panels.
     # Profiles run down the nose, then aft under the car.
     lens=material('Front optical glass',(.008,.016,.021),.36,.15)
@@ -66,7 +66,7 @@ def build(body,grid,line,seq,material,black,graphite,rubber,light,silver):
             t=(.478-h)/.218
             return point(.676+t*.041,.478-t*.205,-2.23+.045*t)
         outer=[point(.676,.478)]+[hem(r[i][2]) for i in range(1,9)]
-        grid('Front blade return',body,[r[:9],outer],silver,s)
+        grid('Front blade return',body,[r[:9],outer],paint,s)
         corner=[outer[-1],hem(.26),point(.70,.253,-2.185),point(.677,.170,-2.185),r[13]]
         inner=[r[8],point(.664,.267,-2.134),point(.659,.24,-2.113),r[11],r[12]]
         grid('Inlet cheeks',body,[inner,corner],black,s,0,False)
@@ -75,8 +75,8 @@ def build(body,grid,line,seq,material,black,graphite,rubber,light,silver):
         close('Splitter end',[[r[13],r[14],r[15],r[16]],
               [r[13],point(.7215,.142,-2.185),point(.719333,.129,-2.185),r[16]]],blade,s)
         close('Undertray corner',[[r[16],r[17]],[r[16],point(.59,.105,-2.185)]],black,s)
-        close('Blade top return',[[r[0],point(.674,.480)],[r[0],outer[0]]],silver,s)
-        line('Front seam',body,[outer[0],outer[-1],corner[1]],silver,.0023)
+        close('Blade top return',[[r[0],point(.674,.480)],[r[0],outer[0]]],paint,s)
+        line('Front seam',body,[outer[0],outer[-1],corner[1]],paint,.0023)
         # Two slim, set-back vertical supports as seen in the End view.
         grid('Splitter brace',body,[[point(x,z,y) for x,y in
             [(v-.0017,-2.114),(v+.0017,-2.114),(v+.0017,-2.055),(v-.0017,-2.055),(v-.0017,-2.114)]]

@@ -93,7 +93,7 @@ def lathe(name,p,m,c,profile,down=False,n=36):
     return loft(name,p,m,rows,0,True)
 
 def build(root):
-    silver=bpy.data.materials['Alloy']
+    paint=bpy.data.materials['Pearl White']
     dark=material('Diffuser | graphite',(.033,.04,.051),.48,.3)
     trim=material('Aero | forged carbon',(.014,.018,.025),.28,.29)
     glass=material('Tail | smoked glass',(.009,.007,.012),.23,.13)
@@ -128,12 +128,12 @@ def build(root):
     strip("Full width tail",led,.908,2.173,.832,.018,.007)
     strip("Upper lens reveal",gray,.94,2.167,.869,.003,.005,b=0)
     strip("Lower lens reveal",gray,.94,2.167,.80,.004,.005,b=0)
-    strip("Tail undercut",silver,.958,2.162,.759,.043,.071)
+    strip("Tail undercut",paint,.958,2.162,.759,.043,.071)
     slab("Valance",p,dark,[(-.954,.748),(.954,.748),(.936,.496),(.71,.478),(.625,.415),(-.625,.415),(-.71,.478),(-.936,.496)],1.98,2.143,.011)
-    loft("Boot relief",p,silver,[[(x,y,.746),(x,y-.013,h),(x,2.08,h),(x,2.08,.746)] for x,h,y in [(-.947,.713,2.141),(-.71,.712,2.155),(-.633,.703,2.16),(-.565,.634,2.164),(-.421,.588,2.169),(-.2,.58,2.176),(.2,.58,2.176),(.421,.588,2.169),(.565,.634,2.164),(.633,.703,2.16),(.71,.712,2.155),(.947,.713,2.141)]],.007)
+    loft("Boot relief",p,paint,[[(x,y,.746),(x,y-.013,h),(x,2.08,h),(x,2.08,.746)] for x,h,y in [(-.947,.713,2.141),(-.71,.712,2.155),(-.633,.703,2.16),(-.565,.634,2.164),(-.421,.588,2.169),(-.2,.58,2.176),(.2,.58,2.176),(.421,.588,2.169),(.565,.634,2.164),(.633,.703,2.16),(.71,.712,2.155),(.947,.713,2.141)]],.007)
     bar("Reverse camera",p,glass,0,2.179,.724,.061,.02,.022,.005)
     bar("Plate surround",p,gray,0,2.184,.615,.35,.028,.18,.009)
-    bar("Plate",p,silver,0,2.198,.615,.335,.013,.17,.005)
+    bar("Plate",p,paint,0,2.198,.615,.335,.013,.17,.005)
     txt=bpy.data.curves.new("Stamp",'FONT')
     txt.body="RDSTR"; txt.align_x='CENTER'; txt.align_y='CENTER'
     txt.size=.106; txt.space_character=1.06; txt.extrude=.001; txt.bevel_depth=.0005
@@ -216,6 +216,6 @@ def build(root):
         x=.963*k
         d=.005*(1-k*k)-.019*k**6
         sections.append([(x,y,z+d) for y,z in [(1.829,.937),(1.836,.944),(1.873,.942),(2.088,.915),(2.155,.906),(2.161,.895),(2.1,.89),(1.88,.925)]])
-    loft("Active rear foil",wing,silver,sections,.002)
+    loft("Active rear foil",wing,paint,sections,.002)
     for s in [-1,1]:
-        loft("Wing endplate",wing,silver,[[(s*x,y,z) for x,y,z in [( .959,1.83,.924),(.966,2.158,.885),(.987,2.146,.755),(1.004,1.942,.630)]] ,[(s*x,y,z) for x,y,z in [( .946,1.83,.924),(.953,2.158,.885),(.974,2.146,.755),(.991,1.942,.630)]]],.004)
+        loft("Wing endplate",wing,paint,[[(s*x,y,z) for x,y,z in [( .959,1.83,.924),(.966,2.158,.885),(.987,2.146,.755),(1.004,1.942,.630)]] ,[(s*x,y,z) for x,y,z in [( .946,1.83,.924),(.953,2.158,.885),(.974,2.146,.755),(.991,1.942,.630)]]],.004)

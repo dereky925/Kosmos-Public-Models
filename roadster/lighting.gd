@@ -23,7 +23,7 @@ static func setup(rig: Node3D, camera: Camera3D, stage: Node3D) -> ShaderMateria
                 var kind := 0
                 var tint := mat.albedo_color
                 match key:
-                    "Alloy","Optics L","Optics R": kind = 1
+                    "Pearl White","Optics L","Optics R": kind = 1
                     "Solar glass": kind = 2
                     "Tail | running light": kind = 3
                     "DRL": kind = 4

@@ -1,6 +1,6 @@
 """Glazed canopy, fixed front quarterlights and butterfly door frames."""
 from math import sin, pi
-def build(s,door,body,seq,section,roof,mix,strip,grid,line,glass,black,silver,rubber):
+def build(s,door,body,seq,section,roof,mix,strip,grid,line,glass,black,paint,rubber):
     toe=-1.325
     hinge=-.875
     header=-.26
@@ -8,7 +8,7 @@ def build(s,door,body,seq,section,roof,mix,strip,grid,line,glass,black,silver,ru
     tip=1.04
 
     # The front quarterlight extends a long way forward of the door cut.
-    # Its leading silver rail is also the outside edge of the windshield.
+    # Its leading painted rail is also the outside edge of the windshield.
     def rail(y):
         if y>=header:
             return section(y,s)[2]
@@ -25,7 +25,7 @@ def build(s,door,body,seq,section,roof,mix,strip,grid,line,glass,black,silver,ru
         a=section(-1.50,s)[2]
         b=section(toe,s)[1]
         return (a[0]+(b[0]-a[0])*f,-1.50+(toe+1.50)*(f*.76+.24*f*f),a[2]+(b[2]-a[2])*f)
-    grid('Cowl return',body,[[cowl(f),section(cowl(f)[1],s)[1]] for f in seq(0,1,18)],silver,s)
+    grid('Cowl return',body,[[cowl(f),section(cowl(f)[1],s)[1]] for f in seq(0,1,18)],paint,s)
     line('Frit',body,[cowl(f) for f in seq(0,1,18)],rubber,.0023)
     if s==1:
         header_crown=section(header,1)[3][2]-rail(header)[2]
@@ -53,7 +53,7 @@ def build(s,door,body,seq,section,roof,mix,strip,grid,line,glass,black,silver,ru
     # delineate the two moving roof sections without a raised central ridge.
     for lo,hi,p in [(header,tail,door),(tail,tip,body),(tip,1.739,body),(1.739,2.14,body)]:
         ys=seq(lo,hi,38)
-        mat=glass if hi<1.8 else silver
+        mat=glass if hi<1.8 else paint
         if p==door:
             strip('Door glazing',p,ys,lambda y:[roof(y,s,f) for f in seq(.414,1,20)],mat,s)
             strip('Door return',p,ys,lambda y:[roof(y,s,f) for f in (.39,.414)],black,s,.014)
@@ -64,8 +64,8 @@ def build(s,door,body,seq,section,roof,mix,strip,grid,line,glass,black,silver,ru
         elif s==1:
             strip('Canopy' if mat==glass else 'Deck',body,ys,lambda y:[roof(y,1,f) for f in seq(-1,1,72)],mat,1)
         if lo>=tip:
-            strip('Buttress',body,ys,lambda y:section(y,s)[2:0:-1],silver,s,.005)
-            line('Sail edge',body,[section(y,s)[2] for y in ys],silver,.0027)
+            strip('Buttress',body,ys,lambda y:section(y,s)[2:0:-1],paint,s,.005)
+            line('Sail edge',body,[section(y,s)[2] for y in ys],paint,.0027)
     for y,d in [(header,-1),(tail,1),(1.739,1)]:
         line('Header seal',body,[roof(y,s,f) for f in seq(0,1,28)],rubber,.0025)
         if y!=1.739:
@@ -88,11 +88,11 @@ def build(s,door,body,seq,section,roof,mix,strip,grid,line,glass,black,silver,ru
             bead=mix(low,base,.022)
             return [top,low,bead,base]
         rows=[pane(f) for f in seq(0,1,48)]
-        for k,name,mat in [(0,'Pillar cap',silver),(1,'Glass channel',rubber),(2,'Side glazing',glass)]:
+        for k,name,mat in [(0,'Pillar cap',paint),(1,'Glass channel',rubber),(2,'Side glazing',glass)]:
             grid(name,p,[r[k:k+2] for r in rows],mat,s)
         if lo==.33:
-            grid('Quarter infill',body,[[pane(f)[-1],section(lo+(hi-lo)*f,s)[1]] for f in seq(.81,1,16)],silver,s)
-        line('Polished edge',p,[r[0] for r in rows],silver,.0028)
+            grid('Quarter infill',body,[[pane(f)[-1],section(lo+(hi-lo)*f,s)[1]] for f in seq(.81,1,16)],paint,s)
+        line('Polished edge',p,[r[0] for r in rows],paint,.0028)
         line('Window seal',p,[r[-1] for r in rows],rubber,.0036)
         if lo!=toe:
             line('Door cut',p,rows[0],rubber,.0031)

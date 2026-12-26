@@ -4,7 +4,7 @@ The GLB uses metres. In Godot, +Y points up, +Z points toward the nose, and +X p
 
 ## Set up
 
-1. Copy `roadster.glb` and `roadster.gd` into your Godot project.
+1. Copy `roadster.glb`, `roadster.gd` and `pearl.gdshader` into the same directory in your Godot project.
 2. Add a Node3D named `Roadster` and attach `roadster.gd` to it. Instantiate the GLB as its child. Keep the imported nodes and their initial transforms intact.
 3. After the controller enters the scene tree, use its methods from a parent script. Rotate or move the wrapper to align the car with your game.
 
@@ -46,7 +46,7 @@ Every value is absolute relative to the imported pose. Use corners `FL`, `FR`, `
 
 ## Verify the export
 
-From the folder containing `project.godot`, `roadster.glb`, `roadster.gd`, and `test.gd`, run
+From the folder containing `project.godot`, `roadster.glb`, `roadster.gd`, `pearl.gdshader`, and `test.gd`, run
 
 ```sh
 godot --headless --path . --script test.gd
