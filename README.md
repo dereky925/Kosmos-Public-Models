@@ -11,6 +11,14 @@
 | Ground vehicles | [Unofficial Overland ULTRA and IBEX](overland/) · articulated GLBs and Godot 4.8 demo |
 | Tunnelling | [Unofficial Prufrock-4 style tunnel boring machine](boring-machine/) · articulated GLBs, Blender generator and Godot demo |
 
+## License and credit
+
+You can use the original Kosmos models, textures, artwork and previews in commercial projects under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). When sharing them or publishing an adaptation, credit the creator, link to the source and license, and note any changes. You can put the credit in your game's credits, documentation or asset page.
+
+> [Kosmos Public Models](https://github.com/dereky925/Kosmos-Public-Models) by Derek Yu (@dereky925) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Original code, scripts and shaders use the MIT License. Keep the copyright and permission notices with copies or substantial portions of the software. See [LICENSE](LICENSE) for the full terms and [city credits](city/CREDITS.md) for third-party materials.
+
 ## Kosmos Trees
 
 A standalone Godot 4.8 stable Forward+ viewer and 363 tree and plant GLBs in `trees/`. Explore 37 plants across 12 illustrative landscapes, or inspect 121 growth forms. The scenes include cultivated species and are intended for visual comparison.

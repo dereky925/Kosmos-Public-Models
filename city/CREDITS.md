@@ -1,6 +1,6 @@
 # City model credits
 
-Publication does not grant a new reuse license for original Kosmos work. Third-party contributions retain their respective terms.
+Original Kosmos assets are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [repository license](../LICENSE) for attribution instructions. Third-party contributions retain their respective terms.
 
 * **Street furniture, vehicles and pedestrians/street** — original Kosmos procedural meshes.
 * **Pedestrians/mint** — [Mint Everyday People](https://mint.gg/free-3d-models/collection/everyday-people), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The pedestrians/instances set uses adapted exports of these people.
