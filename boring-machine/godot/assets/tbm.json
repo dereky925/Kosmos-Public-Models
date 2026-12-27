@@ -1,0 +1,5361 @@
+{
+ "asset": "tbm",
+ "parts": [
+  "cutterhead",
+  "shields",
+  "erector",
+  "muck",
+  "gantries"
+ ],
+ "triangles": 595152,
+ "tris_by_part": {
+  "cutterhead": 65826,
+  "shields": 108684,
+  "erector": 55296,
+  "muck": 107260,
+  "gantries": 258086
+ },
+ "size_xyz": [
+  4.225,
+  93.861,
+  4.315
+ ],
+ "min": [
+  -2.113,
+  -0.075,
+  -2.113
+ ],
+ "max": [
+  2.113,
+  93.786,
+  2.202
+ ],
+ "n_joints": 448,
+ "markers": [
+  "Foam_01",
+  "Foam_02",
+  "Foam_03",
+  "Foam_04",
+  "Foam_05",
+  "Foam_06",
+  "CutFace",
+  "Erector_grip_point",
+  "Shuffler_seat",
+  "Screw_beacon",
+  "Muck_spout",
+  "Muck_belt_end",
+  "G01_light_01",
+  "G01_light_02",
+  "G01_light_03",
+  "G01_light_04",
+  "Hoist_G01_grip_point",
+  "Transfer_seat",
+  "Handover_seat",
+  "G02_light_01",
+  "G02_light_02",
+  "G02_light_03",
+  "G02_light_04",
+  "Hoist_grip_point",
+  "G03_light_01",
+  "G03_light_02",
+  "G03_light_03",
+  "G03_light_04",
+  "G04_light_01",
+  "G04_light_02",
+  "G04_light_03",
+  "G04_light_04",
+  "G05_light_01",
+  "G05_light_02",
+  "G05_light_03",
+  "G05_light_04",
+  "G06_light_01",
+  "G06_light_02",
+  "G06_light_03",
+  "G06_light_04",
+  "G07_light_01",
+  "G07_light_02",
+  "G07_light_03",
+  "G07_light_04",
+  "G08_light_01",
+  "G08_light_02",
+  "G08_light_03",
+  "G08_light_04",
+  "G08_beacon_01_lamp",
+  "G08_beacon_02_lamp"
+ ],
+ "warnings": [],
+ "joints": {
+  "Cutterhead_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "cutterhead",
+   "speed": 30.0
+  },
+  "Artic_extend": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "articulation",
+   "min": 0.0,
+   "max": 0.15,
+   "speed": 0.02
+  },
+  "Artic_yaw": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "steer",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 1.0
+  },
+  "Artic_pitch": {
+   "joint": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "steer",
+   "min": -2.0,
+   "max": 3.0,
+   "speed": 1.0
+  },
+  "Gantry_01_yaw": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "train",
+   "min": -6.0,
+   "max": 6.0,
+   "speed": 5.0
+  },
+  "Gantry_01_pitch": {
+   "joint": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "train",
+   "min": -3.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "Gantry_02_yaw": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "train",
+   "min": -8.0,
+   "max": 8.0,
+   "speed": 5.0
+  },
+  "Gantry_02_pitch": {
+   "joint": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "train",
+   "min": -8.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "Gantry_03_yaw": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "train",
+   "min": -8.0,
+   "max": 8.0,
+   "speed": 5.0
+  },
+  "Gantry_03_pitch": {
+   "joint": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "train",
+   "min": -8.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "Gantry_04_yaw": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "train",
+   "min": -8.0,
+   "max": 8.0,
+   "speed": 5.0
+  },
+  "Gantry_04_pitch": {
+   "joint": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "train",
+   "min": -8.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "Gantry_05_yaw": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "train",
+   "min": -8.0,
+   "max": 8.0,
+   "speed": 5.0
+  },
+  "Gantry_05_pitch": {
+   "joint": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "train",
+   "min": -8.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "Gantry_06_yaw": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "train",
+   "min": -8.0,
+   "max": 8.0,
+   "speed": 5.0
+  },
+  "Gantry_06_pitch": {
+   "joint": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "train",
+   "min": -8.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "Gantry_07_yaw": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "train",
+   "min": -8.0,
+   "max": 8.0,
+   "speed": 5.0
+  },
+  "Gantry_07_pitch": {
+   "joint": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "train",
+   "min": -8.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "Gantry_08_yaw": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "train",
+   "min": -8.0,
+   "max": 8.0,
+   "speed": 5.0
+  },
+  "Gantry_08_pitch": {
+   "joint": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "train",
+   "min": -8.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "Cutter_01_spin": {
+   "joint": "continuous",
+   "axis": [
+    -0.24868988990783691,
+    0.9685831665992737,
+    -0.0
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 1.4000000000000001,
+   "offset": 0.0,
+   "track_radius": 0.28,
+   "disc_radius": 0.2
+  },
+  "Cutter_02_spin": {
+   "joint": "continuous",
+   "axis": [
+    -0.24868988990783691,
+    0.9685831665992737,
+    -0.0
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 0.3,
+   "offset": 0.0,
+   "track_radius": 0.06,
+   "disc_radius": 0.2
+  },
+  "Cutter_03_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.24868988990783691,
+    -0.9685831665992737,
+    0.0
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 0.85,
+   "offset": 0.0,
+   "track_radius": 0.17,
+   "disc_radius": 0.2
+  },
+  "Cutter_04_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.24868988990783691,
+    -0.9685831665992737,
+    0.0
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 1.95,
+   "offset": 0.0,
+   "track_radius": 0.39,
+   "disc_radius": 0.2
+  },
+  "Cutter_05_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.9685831665992737,
+    0.24868988990783691,
+    -0.0
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 2.6,
+   "offset": 0.0,
+   "track_radius": 0.52,
+   "disc_radius": 0.2
+  },
+  "Cutter_06_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.9685831665992737,
+    0.24868988990783691,
+    -0.0
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 3.5999999999999996,
+   "offset": 0.0,
+   "track_radius": 0.72,
+   "disc_radius": 0.2
+  },
+  "Cutter_07_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.9685831665992737,
+    0.24868988990783691,
+    -0.0
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 5.1499999999999995,
+   "offset": 0.0,
+   "track_radius": 1.03,
+   "disc_radius": 0.2
+  },
+  "Cutter_08_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.9685831665992737,
+    0.24868988990783691,
+    -0.0
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 6.824999999999999,
+   "offset": 0.0,
+   "track_radius": 1.365,
+   "disc_radius": 0.2
+  },
+  "Cutter_09_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.9685831665992737,
+    0.24868988990783691,
+    -0.0
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 8.549999999999999,
+   "offset": 0.0,
+   "track_radius": 1.71,
+   "disc_radius": 0.2
+  },
+  "Cutter_10_spin": {
+   "joint": "continuous",
+   "axis": [
+    -0.24868988990783691,
+    0.9685831665992737,
+    -0.0
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 3.95,
+   "offset": 0.0,
+   "track_radius": 0.79,
+   "disc_radius": 0.2
+  },
+  "Cutter_11_spin": {
+   "joint": "continuous",
+   "axis": [
+    -0.24868988990783691,
+    0.9685831665992737,
+    -0.0
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 5.665,
+   "offset": 0.0,
+   "track_radius": 1.133,
+   "disc_radius": 0.2
+  },
+  "Cutter_12_spin": {
+   "joint": "continuous",
+   "axis": [
+    -0.24868988990783691,
+    0.9685831665992737,
+    -0.0
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 7.355,
+   "offset": 0.0,
+   "track_radius": 1.471,
+   "disc_radius": 0.2
+  },
+  "Cutter_13_spin": {
+   "joint": "continuous",
+   "axis": [
+    -0.24868988990783691,
+    0.9685831665992737,
+    -0.0
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 9.045,
+   "offset": 0.0,
+   "track_radius": 1.809,
+   "disc_radius": 0.2
+  },
+  "Cutter_14_spin": {
+   "joint": "continuous",
+   "axis": [
+    -0.9685831665992737,
+    -0.24868988990783691,
+    -0.0
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 2.0,
+   "offset": 0.0,
+   "track_radius": 0.4,
+   "disc_radius": 0.2
+  },
+  "Cutter_15_spin": {
+   "joint": "continuous",
+   "axis": [
+    -0.9685831665992737,
+    -0.24868988990783691,
+    -0.0
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 2.9999999999999996,
+   "offset": 0.0,
+   "track_radius": 0.6,
+   "disc_radius": 0.2
+  },
+  "Cutter_16_spin": {
+   "joint": "continuous",
+   "axis": [
+    -0.9685831665992737,
+    -0.24868988990783691,
+    -0.0
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 4.58,
+   "offset": 0.0,
+   "track_radius": 0.916,
+   "disc_radius": 0.2
+  },
+  "Cutter_17_spin": {
+   "joint": "continuous",
+   "axis": [
+    -0.9685831665992737,
+    -0.24868988990783691,
+    -0.0
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 6.199999999999999,
+   "offset": 0.0,
+   "track_radius": 1.24,
+   "disc_radius": 0.2
+  },
+  "Cutter_18_spin": {
+   "joint": "continuous",
+   "axis": [
+    -0.9685831665992737,
+    -0.24868988990783691,
+    -0.0
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 7.79,
+   "offset": 0.0,
+   "track_radius": 1.558,
+   "disc_radius": 0.2
+  },
+  "Cutter_19_spin": {
+   "joint": "continuous",
+   "axis": [
+    -0.9685831665992737,
+    -0.24868988990783691,
+    -0.0
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 9.379999999999999,
+   "offset": 0.0,
+   "track_radius": 1.876,
+   "disc_radius": 0.2
+  },
+  "Cutter_20_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.24868988990783691,
+    -0.9685831665992737,
+    -0.0
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 4.2299999999999995,
+   "offset": 0.0,
+   "track_radius": 0.846,
+   "disc_radius": 0.2
+  },
+  "Cutter_21_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.24868988990783691,
+    -0.9685831665992737,
+    -0.0
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 5.97,
+   "offset": 0.0,
+   "track_radius": 1.194,
+   "disc_radius": 0.2
+  },
+  "Cutter_22_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.24868988990783691,
+    -0.9685831665992737,
+    -0.0
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 7.66,
+   "offset": 0.0,
+   "track_radius": 1.532,
+   "disc_radius": 0.2
+  },
+  "Cutter_23_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.24868988990783691,
+    -0.9685831665992737,
+    -0.0
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 9.35,
+   "offset": 0.0,
+   "track_radius": 1.87,
+   "disc_radius": 0.2
+  },
+  "Cutter_24_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.4753532409667969,
+    0.5997465252876282,
+    -0.6436951756477356
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 10.175175974369047,
+   "offset": 0.0,
+   "track_radius": 2.0350351948738097,
+   "disc_radius": 0.2
+  },
+  "Cutter_25_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.17475281655788422,
+    0.7450624704360962,
+    -0.6436951756477356
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 10.175175974369047,
+   "offset": 0.0,
+   "track_radius": 2.0350351948738097,
+   "disc_radius": 0.2
+  },
+  "CopyCutter_01_extend": {
+   "joint": "prismatic",
+   "axis": [
+    0.44463518261909485,
+    0.8957117795944214,
+    -0.0
+   ],
+   "role": "copy_cutter",
+   "min": 0.0,
+   "max": 0.06,
+   "speed": 0.02
+  },
+  "Cutter_26_spin": {
+   "joint": "continuous",
+   "axis": [
+    -0.593894362449646,
+    0.4826448857784271,
+    -0.6436951756477356
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 10.175175974369047,
+   "offset": 0.0,
+   "track_radius": 2.0350351948738097,
+   "disc_radius": 0.2
+  },
+  "Cutter_27_spin": {
+   "joint": "continuous",
+   "axis": [
+    -0.7388588786125183,
+    0.19935943186283112,
+    -0.6436951756477356
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 10.175175974369047,
+   "offset": 0.0,
+   "track_radius": 2.0350351948738097,
+   "disc_radius": 0.2
+  },
+  "Cutter_28_spin": {
+   "joint": "continuous",
+   "axis": [
+    -0.4826448857784271,
+    -0.593894362449646,
+    -0.6436951756477356
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 10.175175974369047,
+   "offset": 0.0,
+   "track_radius": 2.0350351948738097,
+   "disc_radius": 0.2
+  },
+  "Cutter_29_spin": {
+   "joint": "continuous",
+   "axis": [
+    -0.19935943186283112,
+    -0.7388588786125183,
+    -0.6436951756477356
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 10.175175974369047,
+   "offset": 0.0,
+   "track_radius": 2.0350351948738097,
+   "disc_radius": 0.2
+  },
+  "CopyCutter_02_extend": {
+   "joint": "prismatic",
+   "axis": [
+    -0.45554491877555847,
+    -0.8902128338813782,
+    -0.0
+   ],
+   "role": "copy_cutter",
+   "min": 0.0,
+   "max": 0.06,
+   "speed": 0.02
+  },
+  "Cutter_30_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5335279703140259,
+    -0.5486388206481934,
+    -0.6436951756477356
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 10.175175974369047,
+   "offset": 0.0,
+   "track_radius": 2.0350351948738097,
+   "disc_radius": 0.2
+  },
+  "Cutter_31_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.715405285358429,
+    -0.27175697684288025,
+    -0.6436951756477356
+   ],
+   "role": "cutter",
+   "mimic": "Cutterhead_spin",
+   "ratio": 10.175175974369047,
+   "offset": 0.0,
+   "track_radius": 2.0350351948738097,
+   "disc_radius": 0.2
+  },
+  "MainDrive_Ring_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "main_drive",
+   "mimic": "Cutterhead_spin",
+   "ratio": 1.0,
+   "offset": 0.0
+  },
+  "MainDrive_01_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "main_drive",
+   "mimic": "Cutterhead_spin",
+   "ratio": 9.0,
+   "offset": 0.0
+  },
+  "MainDrive_02_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "main_drive",
+   "mimic": "Cutterhead_spin",
+   "ratio": 9.0,
+   "offset": 0.0
+  },
+  "MainDrive_03_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "main_drive",
+   "mimic": "Cutterhead_spin",
+   "ratio": 9.0,
+   "offset": 0.0
+  },
+  "MainDrive_04_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "main_drive",
+   "mimic": "Cutterhead_spin",
+   "ratio": 9.0,
+   "offset": 0.0
+  },
+  "MainDrive_05_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "main_drive",
+   "mimic": "Cutterhead_spin",
+   "ratio": 9.0,
+   "offset": 0.0
+  },
+  "MainDrive_06_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "main_drive",
+   "mimic": "Cutterhead_spin",
+   "ratio": 9.0,
+   "offset": 0.0
+  },
+  "MainDrive_07_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "main_drive",
+   "mimic": "Cutterhead_spin",
+   "ratio": 9.0,
+   "offset": 0.0
+  },
+  "MainDrive_08_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "main_drive",
+   "mimic": "Cutterhead_spin",
+   "ratio": 9.0,
+   "offset": 0.0
+  },
+  "ArticRam_01_barrel": {
+   "joint": "aim",
+   "target": "ArticRam_01_rod",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "ram"
+  },
+  "ArticRam_01_rod": {
+   "joint": "aim",
+   "target": "ArticRam_01_barrel",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "ram"
+  },
+  "ArticRam_02_barrel": {
+   "joint": "aim",
+   "target": "ArticRam_02_rod",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "ram"
+  },
+  "ArticRam_02_rod": {
+   "joint": "aim",
+   "target": "ArticRam_02_barrel",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "ram"
+  },
+  "ArticRam_03_barrel": {
+   "joint": "aim",
+   "target": "ArticRam_03_rod",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "ram"
+  },
+  "ArticRam_03_rod": {
+   "joint": "aim",
+   "target": "ArticRam_03_barrel",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "ram"
+  },
+  "ArticRam_04_barrel": {
+   "joint": "aim",
+   "target": "ArticRam_04_rod",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "ram"
+  },
+  "ArticRam_04_rod": {
+   "joint": "aim",
+   "target": "ArticRam_04_barrel",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "ram"
+  },
+  "ArticRam_05_barrel": {
+   "joint": "aim",
+   "target": "ArticRam_05_rod",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "ram"
+  },
+  "ArticRam_05_rod": {
+   "joint": "aim",
+   "target": "ArticRam_05_barrel",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "ram"
+  },
+  "ArticRam_06_barrel": {
+   "joint": "aim",
+   "target": "ArticRam_06_rod",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "ram"
+  },
+  "ArticRam_06_rod": {
+   "joint": "aim",
+   "target": "ArticRam_06_barrel",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "ram"
+  },
+  "ArticRam_07_barrel": {
+   "joint": "aim",
+   "target": "ArticRam_07_rod",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "ram"
+  },
+  "ArticRam_07_rod": {
+   "joint": "aim",
+   "target": "ArticRam_07_barrel",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "ram"
+  },
+  "ArticRam_08_barrel": {
+   "joint": "aim",
+   "target": "ArticRam_08_rod",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "ram"
+  },
+  "ArticRam_08_rod": {
+   "joint": "aim",
+   "target": "ArticRam_08_barrel",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "ram"
+  },
+  "ArticRam_09_barrel": {
+   "joint": "aim",
+   "target": "ArticRam_09_rod",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "ram"
+  },
+  "ArticRam_09_rod": {
+   "joint": "aim",
+   "target": "ArticRam_09_barrel",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "ram"
+  },
+  "ArticRam_10_barrel": {
+   "joint": "aim",
+   "target": "ArticRam_10_rod",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "ram"
+  },
+  "ArticRam_10_rod": {
+   "joint": "aim",
+   "target": "ArticRam_10_barrel",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "ram"
+  },
+  "ArticRam_11_barrel": {
+   "joint": "aim",
+   "target": "ArticRam_11_rod",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "ram"
+  },
+  "ArticRam_11_rod": {
+   "joint": "aim",
+   "target": "ArticRam_11_barrel",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "ram"
+  },
+  "ArticRam_12_barrel": {
+   "joint": "aim",
+   "target": "ArticRam_12_rod",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "ram"
+  },
+  "ArticRam_12_rod": {
+   "joint": "aim",
+   "target": "ArticRam_12_barrel",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "ram"
+  },
+  "ThrustJack_01_extend": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "thrust",
+   "min": 0.0,
+   "max": 1.7,
+   "speed": 0.1
+  },
+  "ThrustJack_01_shoe": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    6.123234262925839e-17,
+    0.0
+   ],
+   "role": "thrust",
+   "min": -4.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "ThrustJack_02_extend": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "thrust",
+   "min": 0.0,
+   "max": 1.7,
+   "speed": 0.1
+  },
+  "ThrustJack_02_shoe": {
+   "joint": "revolute",
+   "axis": [
+    -0.9238795042037964,
+    -0.3826834261417389,
+    0.0
+   ],
+   "role": "thrust",
+   "min": -4.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "ThrustJack_03_extend": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "thrust",
+   "min": 0.0,
+   "max": 1.7,
+   "speed": 0.1
+  },
+  "ThrustJack_03_shoe": {
+   "joint": "revolute",
+   "axis": [
+    -0.7071067690849304,
+    -0.7071067690849304,
+    0.0
+   ],
+   "role": "thrust",
+   "min": -4.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "ThrustJack_04_extend": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "thrust",
+   "min": 0.0,
+   "max": 1.7,
+   "speed": 0.1
+  },
+  "ThrustJack_04_shoe": {
+   "joint": "revolute",
+   "axis": [
+    -0.3826834261417389,
+    -0.9238795042037964,
+    0.0
+   ],
+   "role": "thrust",
+   "min": -4.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "ThrustJack_05_extend": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "thrust",
+   "min": 0.0,
+   "max": 1.7,
+   "speed": 0.1
+  },
+  "ThrustJack_05_shoe": {
+   "joint": "revolute",
+   "axis": [
+    -1.2246468525851679e-16,
+    -1.0,
+    0.0
+   ],
+   "role": "thrust",
+   "min": -4.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "ThrustJack_06_extend": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "thrust",
+   "min": 0.0,
+   "max": 1.7,
+   "speed": 0.1
+  },
+  "ThrustJack_06_shoe": {
+   "joint": "revolute",
+   "axis": [
+    0.3826834261417389,
+    -0.9238795042037964,
+    0.0
+   ],
+   "role": "thrust",
+   "min": -4.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "ThrustJack_07_extend": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "thrust",
+   "min": 0.0,
+   "max": 1.7,
+   "speed": 0.1
+  },
+  "ThrustJack_07_shoe": {
+   "joint": "revolute",
+   "axis": [
+    0.7071067690849304,
+    -0.7071067690849304,
+    0.0
+   ],
+   "role": "thrust",
+   "min": -4.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "ThrustJack_08_extend": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "thrust",
+   "min": 0.0,
+   "max": 1.7,
+   "speed": 0.1
+  },
+  "ThrustJack_08_shoe": {
+   "joint": "revolute",
+   "axis": [
+    0.9238795042037964,
+    -0.3826834261417389,
+    0.0
+   ],
+   "role": "thrust",
+   "min": -4.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "ThrustJack_09_extend": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "thrust",
+   "min": 0.0,
+   "max": 1.7,
+   "speed": 0.1
+  },
+  "ThrustJack_09_shoe": {
+   "joint": "revolute",
+   "axis": [
+    1.0,
+    -1.8369701465288538e-16,
+    0.0
+   ],
+   "role": "thrust",
+   "min": -4.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "ThrustJack_10_extend": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "thrust",
+   "min": 0.0,
+   "max": 1.7,
+   "speed": 0.1
+  },
+  "ThrustJack_10_shoe": {
+   "joint": "revolute",
+   "axis": [
+    0.9238795042037964,
+    0.3826834261417389,
+    0.0
+   ],
+   "role": "thrust",
+   "min": -4.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "ThrustJack_11_extend": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "thrust",
+   "min": 0.0,
+   "max": 1.7,
+   "speed": 0.1
+  },
+  "ThrustJack_11_shoe": {
+   "joint": "revolute",
+   "axis": [
+    0.7071067690849304,
+    0.7071067690849304,
+    0.0
+   ],
+   "role": "thrust",
+   "min": -4.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "ThrustJack_12_extend": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "thrust",
+   "min": 0.0,
+   "max": 1.7,
+   "speed": 0.1
+  },
+  "ThrustJack_12_shoe": {
+   "joint": "revolute",
+   "axis": [
+    0.3826834261417389,
+    0.9238795042037964,
+    0.0
+   ],
+   "role": "thrust",
+   "min": -4.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "ThrustJack_13_extend": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "thrust",
+   "min": 0.0,
+   "max": 1.7,
+   "speed": 0.1
+  },
+  "ThrustJack_13_shoe": {
+   "joint": "revolute",
+   "axis": [
+    2.4492937051703357e-16,
+    1.0,
+    0.0
+   ],
+   "role": "thrust",
+   "min": -4.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "ThrustJack_14_extend": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "thrust",
+   "min": 0.0,
+   "max": 1.7,
+   "speed": 0.1
+  },
+  "ThrustJack_14_shoe": {
+   "joint": "revolute",
+   "axis": [
+    -0.3826834261417389,
+    0.9238795042037964,
+    0.0
+   ],
+   "role": "thrust",
+   "min": -4.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "ThrustJack_15_extend": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "thrust",
+   "min": 0.0,
+   "max": 1.7,
+   "speed": 0.1
+  },
+  "ThrustJack_15_shoe": {
+   "joint": "revolute",
+   "axis": [
+    -0.7071067690849304,
+    0.7071067690849304,
+    0.0
+   ],
+   "role": "thrust",
+   "min": -4.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "ThrustJack_16_extend": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "thrust",
+   "min": 0.0,
+   "max": 1.7,
+   "speed": 0.1
+  },
+  "ThrustJack_16_shoe": {
+   "joint": "revolute",
+   "axis": [
+    -0.9238795042037964,
+    0.3826834261417389,
+    0.0
+   ],
+   "role": "thrust",
+   "min": -4.0,
+   "max": 4.0,
+   "speed": 5.0
+  },
+  "Erector_rotate": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "erector",
+   "min": -200.0,
+   "max": 200.0,
+   "speed": 12.0
+  },
+  "Erector_pinion_01_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "gear",
+   "mimic": "Erector_rotate",
+   "ratio": -13.125,
+   "offset": 0.0
+  },
+  "Erector_pinion_02_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "gear",
+   "mimic": "Erector_rotate",
+   "ratio": -13.125,
+   "offset": 0.0
+  },
+  "Erector_arm_L_extend": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "role": "erector",
+   "min": 0.0,
+   "max": 0.45,
+   "speed": 0.12
+  },
+  "Erector_column_L_stage": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "erector",
+   "min": -0.2,
+   "max": 0.8,
+   "mimic": "Erector_travel",
+   "ratio": 0.5,
+   "offset": 0.0
+  },
+  "Erector_lift_ram_L_barrel": {
+   "joint": "aim",
+   "target": "Erector_lift_ram_L_rod",
+   "rest_dir": [
+    -0.40665528178215027,
+    -0.9135816097259521,
+    -0.0
+   ],
+   "role": "ram"
+  },
+  "Erector_lift_ram_L_rod": {
+   "joint": "aim",
+   "target": "Erector_lift_ram_L_barrel",
+   "rest_dir": [
+    0.40665528178215027,
+    0.9135816097259521,
+    0.0
+   ],
+   "role": "ram"
+  },
+  "Erector_arm_R_extend": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "role": "erector",
+   "min": 0.0,
+   "max": 0.45,
+   "mimic": "Erector_arm_L_extend",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 0.12
+  },
+  "Erector_column_R_stage": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "erector",
+   "min": -0.2,
+   "max": 0.8,
+   "mimic": "Erector_travel",
+   "ratio": 0.5,
+   "offset": 0.0
+  },
+  "Erector_lift_ram_R_barrel": {
+   "joint": "aim",
+   "target": "Erector_lift_ram_R_rod",
+   "rest_dir": [
+    0.40665528178215027,
+    -0.9135816097259521,
+    -0.0
+   ],
+   "role": "ram"
+  },
+  "Erector_lift_ram_R_rod": {
+   "joint": "aim",
+   "target": "Erector_lift_ram_R_barrel",
+   "rest_dir": [
+    -0.40665528178215027,
+    0.9135816097259521,
+    0.0
+   ],
+   "role": "ram"
+  },
+  "Erector_travel": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "erector",
+   "min": -0.4,
+   "max": 1.6,
+   "speed": 0.25
+  },
+  "Erector_head_roll": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "erector",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 2.0
+  },
+  "Erector_head_pitch": {
+   "joint": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "erector",
+   "min": -2.5,
+   "max": 2.5,
+   "speed": 2.0
+  },
+  "Erector_head_yaw": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "erector",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 2.0
+  },
+  "Erector_grip": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "grip",
+   "min": 0.0,
+   "max": 0.1,
+   "speed": 0.05
+  },
+  "Erector_pick_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "grip",
+   "mimic": "Erector_grip",
+   "ratio": 14400.0,
+   "offset": 0.0
+  },
+  "Erector_head_ram_01_barrel": {
+   "joint": "aim",
+   "target": "Erector_head_ram_01_rod",
+   "rest_dir": [
+    -0.3795563280582428,
+    -0.9251686930656433,
+    -0.0
+   ],
+   "role": "ram"
+  },
+  "Erector_head_ram_01_rod": {
+   "joint": "aim",
+   "target": "Erector_head_ram_01_barrel",
+   "rest_dir": [
+    0.3795563280582428,
+    0.9251686930656433,
+    0.0
+   ],
+   "role": "ram"
+  },
+  "Erector_head_ram_02_barrel": {
+   "joint": "aim",
+   "target": "Erector_head_ram_02_rod",
+   "rest_dir": [
+    0.3795563280582428,
+    -0.9251686930656433,
+    -0.0
+   ],
+   "role": "ram"
+  },
+  "Erector_head_ram_02_rod": {
+   "joint": "aim",
+   "target": "Erector_head_ram_02_barrel",
+   "rest_dir": [
+    -0.3795563280582428,
+    0.9251686930656433,
+    0.0
+   ],
+   "role": "ram"
+  },
+  "Erector_head_ram_03_barrel": {
+   "joint": "aim",
+   "target": "Erector_head_ram_03_rod",
+   "rest_dir": [
+    -0.3795563280582428,
+    -0.9251686930656433,
+    -0.0
+   ],
+   "role": "ram"
+  },
+  "Erector_head_ram_03_rod": {
+   "joint": "aim",
+   "target": "Erector_head_ram_03_barrel",
+   "rest_dir": [
+    0.3795563280582428,
+    0.9251686930656433,
+    0.0
+   ],
+   "role": "ram"
+  },
+  "Erector_head_ram_04_barrel": {
+   "joint": "aim",
+   "target": "Erector_head_ram_04_rod",
+   "rest_dir": [
+    0.3795563280582428,
+    -0.9251686930656433,
+    -0.0
+   ],
+   "role": "ram"
+  },
+  "Erector_head_ram_04_rod": {
+   "joint": "aim",
+   "target": "Erector_head_ram_04_barrel",
+   "rest_dir": [
+    -0.3795563280582428,
+    0.9251686930656433,
+    0.0
+   ],
+   "role": "ram"
+  },
+  "Erector_head_ram_05_barrel": {
+   "joint": "aim",
+   "target": "Erector_head_ram_05_rod",
+   "rest_dir": [
+    0.015142838470637798,
+    -0.030285632237792015,
+    -0.9994266033172607
+   ],
+   "role": "ram"
+  },
+  "Erector_head_ram_05_rod": {
+   "joint": "aim",
+   "target": "Erector_head_ram_05_barrel",
+   "rest_dir": [
+    -0.015142838470637798,
+    0.030285632237792015,
+    0.9994266033172607
+   ],
+   "role": "ram"
+  },
+  "Shuffler_travel": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "shuffler",
+   "min": -0.5,
+   "max": 3.2,
+   "speed": 0.5
+  },
+  "Shuffler_roller_01_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "roller",
+   "mimic": "Shuffler_travel",
+   "ratio": 1909.8593171027442,
+   "offset": 0.0
+  },
+  "Shuffler_roller_02_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "roller",
+   "mimic": "Shuffler_travel",
+   "ratio": 1909.8593171027442,
+   "offset": 0.0
+  },
+  "Shuffler_roller_03_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "roller",
+   "mimic": "Shuffler_travel",
+   "ratio": 1909.8593171027442,
+   "offset": 0.0
+  },
+  "Shuffler_roller_04_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "roller",
+   "mimic": "Shuffler_travel",
+   "ratio": 1909.8593171027442,
+   "offset": 0.0
+  },
+  "Shuffler_roller_05_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "roller",
+   "mimic": "Shuffler_travel",
+   "ratio": 1909.8593171027442,
+   "offset": 0.0
+  },
+  "Shuffler_roller_06_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "roller",
+   "mimic": "Shuffler_travel",
+   "ratio": 1909.8593171027442,
+   "offset": 0.0
+  },
+  "Shuffler_roller_07_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "roller",
+   "mimic": "Shuffler_travel",
+   "ratio": 1909.8593171027442,
+   "offset": 0.0
+  },
+  "Shuffler_roller_08_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "roller",
+   "mimic": "Shuffler_travel",
+   "ratio": 1909.8593171027442,
+   "offset": 0.0
+  },
+  "Shuffler_lift": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "shuffler",
+   "min": 0.0,
+   "max": 0.12,
+   "speed": 0.06
+  },
+  "Shuffler_lift_arm_01": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "shuffler",
+   "min": 0.0,
+   "max": 24.3,
+   "mimic": "Shuffler_lift",
+   "ratio": 202.16666666666669,
+   "offset": 0.0
+  },
+  "Shuffler_lift_arm_02": {
+   "joint": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "shuffler",
+   "min": 0.0,
+   "max": 24.3,
+   "mimic": "Shuffler_lift",
+   "ratio": 202.16666666666669,
+   "offset": 0.0
+  },
+  "Shuffler_lift_arm_03": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "shuffler",
+   "min": 0.0,
+   "max": 24.3,
+   "mimic": "Shuffler_lift",
+   "ratio": 202.16666666666669,
+   "offset": 0.0
+  },
+  "Shuffler_lift_arm_04": {
+   "joint": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "shuffler",
+   "min": 0.0,
+   "max": 24.3,
+   "mimic": "Shuffler_lift",
+   "ratio": 202.16666666666669,
+   "offset": 0.0
+  },
+  "Shuffler_lift_ram_L_barrel": {
+   "joint": "aim",
+   "target": "Shuffler_lift_ram_L_rod",
+   "rest_dir": [
+    0.0,
+    0.06117551773786545,
+    -0.9981270432472229
+   ],
+   "role": "ram"
+  },
+  "Shuffler_lift_ram_L_rod": {
+   "joint": "aim",
+   "target": "Shuffler_lift_ram_L_barrel",
+   "rest_dir": [
+    -0.0,
+    -0.06117551773786545,
+    0.9981270432472229
+   ],
+   "role": "ram"
+  },
+  "Shuffler_lift_ram_R_barrel": {
+   "joint": "aim",
+   "target": "Shuffler_lift_ram_R_rod",
+   "rest_dir": [
+    0.0,
+    0.06117551773786545,
+    -0.9981270432472229
+   ],
+   "role": "ram"
+  },
+  "Shuffler_lift_ram_R_rod": {
+   "joint": "aim",
+   "target": "Shuffler_lift_ram_R_barrel",
+   "rest_dir": [
+    -0.0,
+    -0.06117551773786545,
+    0.9981270432472229
+   ],
+   "role": "ram"
+  },
+  "Screw_auger_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.0,
+    0.10872659087181091,
+    -0.9940716624259949
+   ],
+   "role": "muck",
+   "speed": 120.0
+  },
+  "Screw_gate_L_open": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    0.10872659087181091,
+    -0.9940716624259949
+   ],
+   "role": "muck_gate",
+   "min": 0.0,
+   "max": 28.0,
+   "speed": 20.0
+  },
+  "Screw_gate_L_ram_barrel": {
+   "joint": "aim",
+   "target": "Screw_gate_L_ram_rod",
+   "rest_dir": [
+    0.7966912984848022,
+    -0.6008034348487854,
+    -0.06571345776319504
+   ],
+   "role": "ram"
+  },
+  "Screw_gate_L_ram_rod": {
+   "joint": "aim",
+   "target": "Screw_gate_L_ram_barrel",
+   "rest_dir": [
+    -0.7966912984848022,
+    0.6008034348487854,
+    0.06571345776319504
+   ],
+   "role": "ram"
+  },
+  "Screw_gate_R_open": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    0.10872659087181091,
+    -0.9940716624259949
+   ],
+   "role": "muck_gate",
+   "min": -28.0,
+   "max": 0.0,
+   "mimic": "Screw_gate_L_open",
+   "ratio": -1.0,
+   "offset": 0.0,
+   "speed": 20.0
+  },
+  "Screw_gate_R_ram_barrel": {
+   "joint": "aim",
+   "target": "Screw_gate_R_ram_rod",
+   "rest_dir": [
+    -0.7966912984848022,
+    -0.6008034348487854,
+    -0.06571345776319504
+   ],
+   "role": "ram"
+  },
+  "Screw_gate_R_ram_rod": {
+   "joint": "aim",
+   "target": "Screw_gate_R_ram_barrel",
+   "rest_dir": [
+    0.7966912984848022,
+    0.6008034348487854,
+    0.06571345776319504
+   ],
+   "role": "ram"
+  },
+  "Belt_G01_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "belt_follow",
+   "min": -4.5,
+   "max": 4.5,
+   "mimic": "Gantry_01_yaw",
+   "ratio": 0.34114583333333354,
+   "offset": 0.0
+  },
+  "Belt_G01_luff": {
+   "joint": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_follow",
+   "min": -4.5,
+   "max": 4.5,
+   "mimic": "Gantry_01_pitch",
+   "ratio": 0.34114583333333354,
+   "offset": 0.0
+  },
+  "Belt_G01_drive": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_drive",
+   "speed": 1400.0,
+   "belt_m_per_deg": 0.001117010721276371
+  },
+  "Belt_G01_tail_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.2,
+   "offset": 0.0
+  },
+  "Belt_G01_idler_01_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G01_idler_02_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G01_idler_03_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G01_idler_04_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G01_idler_05_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G01_return_01_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": -2.142857142857143,
+   "offset": 0.0
+  },
+  "Belt_G01_return_02_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": -2.142857142857143,
+   "offset": 0.0
+  },
+  "Belt_G02_head_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.0,
+   "offset": 0.0
+  },
+  "Belt_G02_tail_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.0,
+   "offset": 0.0
+  },
+  "Belt_G02_idler_01_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G02_idler_02_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G02_idler_03_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G02_idler_04_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G02_idler_05_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G02_idler_06_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G02_return_01_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": -2.142857142857143,
+   "offset": 0.0
+  },
+  "Belt_G02_return_02_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": -2.142857142857143,
+   "offset": 0.0
+  },
+  "Belt_G03_head_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.0,
+   "offset": 0.0
+  },
+  "Belt_G03_tail_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.0,
+   "offset": 0.0
+  },
+  "Belt_G03_idler_01_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G03_idler_02_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G03_idler_03_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G03_idler_04_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G03_idler_05_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G03_idler_06_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G03_return_01_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": -2.142857142857143,
+   "offset": 0.0
+  },
+  "Belt_G03_return_02_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": -2.142857142857143,
+   "offset": 0.0
+  },
+  "Belt_G04_head_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.0,
+   "offset": 0.0
+  },
+  "Belt_G04_tail_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.0,
+   "offset": 0.0
+  },
+  "Belt_G04_idler_01_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G04_idler_02_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G04_idler_03_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G04_idler_04_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G04_idler_05_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G04_idler_06_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G04_return_01_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": -2.142857142857143,
+   "offset": 0.0
+  },
+  "Belt_G04_return_02_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": -2.142857142857143,
+   "offset": 0.0
+  },
+  "Belt_G05_head_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.0,
+   "offset": 0.0
+  },
+  "Belt_G05_tail_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.0,
+   "offset": 0.0
+  },
+  "Belt_G05_idler_01_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G05_idler_02_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G05_idler_03_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G05_idler_04_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G05_idler_05_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G05_idler_06_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G05_return_01_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": -2.142857142857143,
+   "offset": 0.0
+  },
+  "Belt_G05_return_02_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": -2.142857142857143,
+   "offset": 0.0
+  },
+  "Belt_G06_head_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.0,
+   "offset": 0.0
+  },
+  "Belt_G06_tail_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.0,
+   "offset": 0.0
+  },
+  "Belt_G06_idler_01_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G06_idler_02_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G06_idler_03_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G06_idler_04_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G06_idler_05_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G06_idler_06_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G06_return_01_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": -2.142857142857143,
+   "offset": 0.0
+  },
+  "Belt_G06_return_02_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": -2.142857142857143,
+   "offset": 0.0
+  },
+  "Belt_G07_head_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.0,
+   "offset": 0.0
+  },
+  "Belt_G07_tail_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.0,
+   "offset": 0.0
+  },
+  "Belt_G07_idler_01_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G07_idler_02_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G07_idler_03_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G07_idler_04_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G07_idler_05_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G07_idler_06_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G07_return_01_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": -2.142857142857143,
+   "offset": 0.0
+  },
+  "Belt_G07_return_02_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": -2.142857142857143,
+   "offset": 0.0
+  },
+  "Belt_G08_head_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.0,
+   "offset": 0.0
+  },
+  "Belt_G08_tail_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.0,
+   "offset": 0.0
+  },
+  "Belt_G08_idler_01_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G08_idler_02_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G08_idler_03_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G08_idler_04_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G08_idler_05_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G08_idler_06_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": 1.764705882352941,
+   "offset": 0.0
+  },
+  "Belt_G08_return_01_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": -2.142857142857143,
+   "offset": 0.0
+  },
+  "Belt_G08_return_02_spin": {
+   "joint": "continuous",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "belt_roller",
+   "mimic": "Belt_G01_drive",
+   "ratio": -2.142857142857143,
+   "offset": 0.0
+  },
+  "Vent_bellows_01_a": {
+   "joint": "aim",
+   "target": "Vent_bellows_01_b",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "bellows"
+  },
+  "Vent_bellows_01_b": {
+   "joint": "aim",
+   "target": "Vent_bellows_01_a",
+   "rest_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "bellows"
+  },
+  "Vent_bellows_02_a": {
+   "joint": "aim",
+   "target": "Vent_bellows_02_b",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "bellows"
+  },
+  "Vent_bellows_02_b": {
+   "joint": "aim",
+   "target": "Vent_bellows_02_a",
+   "rest_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "bellows"
+  },
+  "Vent_bellows_03_a": {
+   "joint": "aim",
+   "target": "Vent_bellows_03_b",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "bellows"
+  },
+  "Vent_bellows_03_b": {
+   "joint": "aim",
+   "target": "Vent_bellows_03_a",
+   "rest_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "bellows"
+  },
+  "Vent_bellows_04_a": {
+   "joint": "aim",
+   "target": "Vent_bellows_04_b",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "bellows"
+  },
+  "Vent_bellows_04_b": {
+   "joint": "aim",
+   "target": "Vent_bellows_04_a",
+   "rest_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "bellows"
+  },
+  "Vent_bellows_05_a": {
+   "joint": "aim",
+   "target": "Vent_bellows_05_b",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "bellows"
+  },
+  "Vent_bellows_05_b": {
+   "joint": "aim",
+   "target": "Vent_bellows_05_a",
+   "rest_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "bellows"
+  },
+  "Vent_bellows_06_a": {
+   "joint": "aim",
+   "target": "Vent_bellows_06_b",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "bellows"
+  },
+  "Vent_bellows_06_b": {
+   "joint": "aim",
+   "target": "Vent_bellows_06_a",
+   "rest_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "bellows"
+  },
+  "Vent_bellows_07_a": {
+   "joint": "aim",
+   "target": "Vent_bellows_07_b",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "bellows"
+  },
+  "Vent_bellows_07_b": {
+   "joint": "aim",
+   "target": "Vent_bellows_07_a",
+   "rest_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "bellows"
+  },
+  "G01_bogie_FR_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.5877852439880371,
+    -0.80901700258255,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G01_wheel_FR1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    -0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G01_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G01_wheel_FR2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    -0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G01_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G01_bogie_RR_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.5877852439880371,
+    -0.80901700258255,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G01_wheel_RR1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    -0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G01_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G01_wheel_RR2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    -0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G01_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G01_bogie_FL_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.5877852439880371,
+    0.80901700258255,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G01_wheel_FL1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "speed": 120.0,
+   "radius_m": 0.1
+  },
+  "G01_wheel_FL2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G01_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G01_bogie_RL_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.5877852439880371,
+    0.80901700258255,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G01_wheel_RL1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G01_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G01_wheel_RL2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G01_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "Hoist_G01_travel": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "hoist",
+   "min": -1.25,
+   "max": 0.85,
+   "speed": 0.5
+  },
+  "Hoist_G01_wheel_R1_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "hoist_wheel",
+   "mimic": "Hoist_G01_travel",
+   "ratio": 1364.18522650196,
+   "offset": 0.0
+  },
+  "Hoist_G01_wheel_R2_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "hoist_wheel",
+   "mimic": "Hoist_G01_travel",
+   "ratio": 1364.18522650196,
+   "offset": 0.0
+  },
+  "Hoist_G01_wheel_L1_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "hoist_wheel",
+   "mimic": "Hoist_G01_travel",
+   "ratio": 1364.18522650196,
+   "offset": 0.0
+  },
+  "Hoist_G01_wheel_L2_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "hoist_wheel",
+   "mimic": "Hoist_G01_travel",
+   "ratio": 1364.18522650196,
+   "offset": 0.0
+  },
+  "Hoist_G01_reach": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "hoist",
+   "min": 0.0,
+   "max": 0.95,
+   "speed": 0.3
+  },
+  "Hoist_G01_mast_lift": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "role": "hoist_mast",
+   "min": 0.0,
+   "max": 0.5,
+   "mimic": "Hoist_G01_lift",
+   "ratio": 0.5,
+   "offset": 0.0
+  },
+  "Hoist_G01_lift": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "role": "hoist",
+   "min": 0.0,
+   "max": 1.0,
+   "speed": 0.25
+  },
+  "Hoist_G01_rotate": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "hoist",
+   "min": -100.0,
+   "max": 100.0,
+   "speed": 30.0
+  },
+  "Hoist_G01_screw_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "hoist_spindle",
+   "speed": 180.0
+  },
+  "Transfer_travel": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "transfer",
+   "min": 0.0,
+   "max": 5.5,
+   "speed": 0.5
+  },
+  "Transfer_roller_R1_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "roller",
+   "mimic": "Transfer_travel",
+   "ratio": 2122.065907891938,
+   "offset": 0.0
+  },
+  "Transfer_roller_R2_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "roller",
+   "mimic": "Transfer_travel",
+   "ratio": 2122.065907891938,
+   "offset": 0.0
+  },
+  "Transfer_roller_L1_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "roller",
+   "mimic": "Transfer_travel",
+   "ratio": 2122.065907891938,
+   "offset": 0.0
+  },
+  "Transfer_roller_L2_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "roller",
+   "mimic": "Transfer_travel",
+   "ratio": 2122.065907891938,
+   "offset": 0.0
+  },
+  "Transfer_lift": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "transfer",
+   "min": 0.0,
+   "max": 0.12,
+   "speed": 0.06
+  },
+  "Transfer_ram_R_barrel": {
+   "joint": "aim",
+   "target": "Transfer_ram_R_rod",
+   "rest_dir": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "role": "ram"
+  },
+  "Transfer_ram_R_rod": {
+   "joint": "aim",
+   "target": "Transfer_ram_R_barrel",
+   "rest_dir": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "role": "ram"
+  },
+  "Transfer_ram_L_barrel": {
+   "joint": "aim",
+   "target": "Transfer_ram_L_rod",
+   "rest_dir": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "role": "ram"
+  },
+  "Transfer_ram_L_rod": {
+   "joint": "aim",
+   "target": "Transfer_ram_L_barrel",
+   "rest_dir": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "role": "ram"
+  },
+  "G02_bogie_FR_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.5877852439880371,
+    -0.80901700258255,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G02_wheel_FR1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    -0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G02_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G02_wheel_FR2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    -0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G02_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G02_bogie_RR_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.5877852439880371,
+    -0.80901700258255,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G02_wheel_RR1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    -0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G02_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G02_wheel_RR2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    -0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G02_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G02_bogie_FL_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.5877852439880371,
+    0.80901700258255,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G02_wheel_FL1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "speed": 120.0,
+   "radius_m": 0.1
+  },
+  "G02_wheel_FL2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G02_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G02_bogie_RL_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.5877852439880371,
+    0.80901700258255,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G02_wheel_RL1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G02_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G02_wheel_RL2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G02_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "Hoist_travel": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "hoist",
+   "min": -4.85,
+   "max": 3.35,
+   "speed": 0.5
+  },
+  "Hoist_wheel_R1_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "hoist_wheel",
+   "mimic": "Hoist_travel",
+   "ratio": 1364.18522650196,
+   "offset": 0.0
+  },
+  "Hoist_wheel_R2_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "hoist_wheel",
+   "mimic": "Hoist_travel",
+   "ratio": 1364.18522650196,
+   "offset": 0.0
+  },
+  "Hoist_wheel_L1_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "hoist_wheel",
+   "mimic": "Hoist_travel",
+   "ratio": 1364.18522650196,
+   "offset": 0.0
+  },
+  "Hoist_wheel_L2_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "hoist_wheel",
+   "mimic": "Hoist_travel",
+   "ratio": 1364.18522650196,
+   "offset": 0.0
+  },
+  "Hoist_reach": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "hoist",
+   "min": 0.0,
+   "max": 0.75,
+   "speed": 0.3
+  },
+  "Hoist_mast_lift": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "role": "hoist_mast",
+   "min": 0.0,
+   "max": 0.5,
+   "mimic": "Hoist_lift",
+   "ratio": 0.5,
+   "offset": 0.0
+  },
+  "Hoist_lift": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "role": "hoist",
+   "min": 0.0,
+   "max": 1.0,
+   "speed": 0.25
+  },
+  "Hoist_rotate": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "hoist",
+   "min": -100.0,
+   "max": 100.0,
+   "speed": 30.0
+  },
+  "Hoist_screw_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "hoist_spindle",
+   "speed": 180.0
+  },
+  "G03_bogie_FR_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.5877852439880371,
+    -0.80901700258255,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G03_wheel_FR1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    -0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G03_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G03_wheel_FR2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    -0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G03_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G03_bogie_RR_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.5877852439880371,
+    -0.80901700258255,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G03_wheel_RR1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    -0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G03_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G03_wheel_RR2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    -0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G03_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G03_bogie_FL_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.5877852439880371,
+    0.80901700258255,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G03_wheel_FL1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "speed": 120.0,
+   "radius_m": 0.1
+  },
+  "G03_wheel_FL2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G03_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G03_bogie_RL_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.5877852439880371,
+    0.80901700258255,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G03_wheel_RL1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G03_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G03_wheel_RL2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.5877852439880371,
+    0.80901700258255,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G03_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G04_bogie_FR_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G04_wheel_FR1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G04_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G04_wheel_FR2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G04_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G04_bogie_RR_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G04_wheel_RR1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G04_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G04_wheel_RR2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G04_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G04_bogie_FL_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G04_wheel_FL1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "speed": 120.0,
+   "radius_m": 0.1
+  },
+  "G04_wheel_FL2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G04_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G04_bogie_RL_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G04_wheel_RL1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G04_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G04_wheel_RL2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G04_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G05_bogie_FR_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G05_wheel_FR1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G05_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G05_wheel_FR2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G05_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G05_bogie_RR_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G05_wheel_RR1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G05_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G05_wheel_RR2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G05_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G05_bogie_FL_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G05_wheel_FL1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "speed": 120.0,
+   "radius_m": 0.1
+  },
+  "G05_wheel_FL2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G05_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G05_bogie_RL_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G05_wheel_RL1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G05_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G05_wheel_RL2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G05_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G05_door_01_open": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "door",
+   "min": 0.0,
+   "max": 110.0,
+   "speed": 60.0
+  },
+  "G06_bogie_FR_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G06_wheel_FR1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G06_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G06_wheel_FR2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G06_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G06_bogie_RR_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G06_wheel_RR1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G06_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G06_wheel_RR2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G06_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G06_bogie_FL_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G06_wheel_FL1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "speed": 120.0,
+   "radius_m": 0.1
+  },
+  "G06_wheel_FL2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G06_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G06_bogie_RL_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G06_wheel_RL1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G06_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G06_wheel_RL2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G06_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G06_door_01_open": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "door",
+   "min": 0.0,
+   "max": 110.0,
+   "speed": 60.0
+  },
+  "G07_bogie_FR_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G07_wheel_FR1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G07_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G07_wheel_FR2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G07_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G07_bogie_RR_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G07_wheel_RR1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G07_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G07_wheel_RR2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G07_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G07_bogie_FL_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G07_wheel_FL1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "speed": 120.0,
+   "radius_m": 0.1
+  },
+  "G07_wheel_FL2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G07_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G07_bogie_RL_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G07_wheel_RL1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G07_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G07_wheel_RL2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G07_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G07_door_01_open": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "door",
+   "min": 0.0,
+   "max": 110.0,
+   "speed": 60.0
+  },
+  "G08_bogie_FR_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G08_wheel_FR1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G08_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G08_wheel_FR2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G08_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G08_bogie_RR_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G08_wheel_RR1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G08_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G08_wheel_RR2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    -0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G08_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G08_bogie_FL_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G08_wheel_FL1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "speed": 120.0,
+   "radius_m": 0.1
+  },
+  "G08_wheel_FL2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G08_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G08_bogie_RL_swing": {
+   "joint": "revolute",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -3.0,
+   "max": 3.0,
+   "speed": 5.0
+  },
+  "G08_wheel_RL1_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G08_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G08_wheel_RL2_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.6427876353263855,
+    0.7660444378852844,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "G08_wheel_FL1_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 120.0
+  },
+  "G08_cable_reel_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "cable_reel",
+   "speed": 60.0
+  },
+  "G08_fan_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "fan",
+   "speed": 2400.0
+  },
+  "G08_hose_reel_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "hose_reel",
+   "speed": 90.0
+  },
+  "G08_gate_open": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "gate",
+   "min": 0.0,
+   "max": 100.0,
+   "speed": 40.0
+  },
+  "G08_beacon_01_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "beacon",
+   "speed": 360.0
+  },
+  "G08_beacon_02_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "beacon",
+   "mimic": "G08_beacon_01_spin",
+   "ratio": 1.0,
+   "offset": 0.0,
+   "speed": 360.0
+  },
+  "Drawbar_02_L_barrel": {
+   "joint": "aim",
+   "target": "Drawbar_02_L_rod",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -0.9999999403953552
+   ],
+   "role": "ram"
+  },
+  "Drawbar_02_L_rod": {
+   "joint": "aim",
+   "target": "Drawbar_02_L_barrel",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    0.9999999403953552
+   ],
+   "role": "ram"
+  },
+  "Drawbar_02_R_barrel": {
+   "joint": "aim",
+   "target": "Drawbar_02_R_rod",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -0.9999999403953552
+   ],
+   "role": "ram"
+  },
+  "Drawbar_02_R_rod": {
+   "joint": "aim",
+   "target": "Drawbar_02_R_barrel",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    0.9999999403953552
+   ],
+   "role": "ram"
+  },
+  "Cables_02_a": {
+   "joint": "aim",
+   "target": "Cables_02_b",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "hose"
+  },
+  "Cables_02_b": {
+   "joint": "aim",
+   "target": "Cables_02_a",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "hose"
+  },
+  "Pipes_02_a": {
+   "joint": "aim",
+   "target": "Pipes_02_b",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -0.9999999403953552
+   ],
+   "role": "hose"
+  },
+  "Pipes_02_b": {
+   "joint": "aim",
+   "target": "Pipes_02_a",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    0.9999999403953552
+   ],
+   "role": "hose"
+  },
+  "Drawbar_03_L_barrel": {
+   "joint": "aim",
+   "target": "Drawbar_03_L_rod",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "ram"
+  },
+  "Drawbar_03_L_rod": {
+   "joint": "aim",
+   "target": "Drawbar_03_L_barrel",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "ram"
+  },
+  "Drawbar_03_R_barrel": {
+   "joint": "aim",
+   "target": "Drawbar_03_R_rod",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "ram"
+  },
+  "Drawbar_03_R_rod": {
+   "joint": "aim",
+   "target": "Drawbar_03_R_barrel",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "ram"
+  },
+  "Cables_03_a": {
+   "joint": "aim",
+   "target": "Cables_03_b",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "hose"
+  },
+  "Cables_03_b": {
+   "joint": "aim",
+   "target": "Cables_03_a",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "hose"
+  },
+  "Pipes_03_a": {
+   "joint": "aim",
+   "target": "Pipes_03_b",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "hose"
+  },
+  "Pipes_03_b": {
+   "joint": "aim",
+   "target": "Pipes_03_a",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "hose"
+  },
+  "Drawbar_04_L_barrel": {
+   "joint": "aim",
+   "target": "Drawbar_04_L_rod",
+   "rest_dir": [
+    -0.078702412545681,
+    0.0,
+    -0.9968981742858887
+   ],
+   "role": "ram"
+  },
+  "Drawbar_04_L_rod": {
+   "joint": "aim",
+   "target": "Drawbar_04_L_barrel",
+   "rest_dir": [
+    0.078702412545681,
+    -0.0,
+    0.9968981742858887
+   ],
+   "role": "ram"
+  },
+  "Drawbar_04_R_barrel": {
+   "joint": "aim",
+   "target": "Drawbar_04_R_rod",
+   "rest_dir": [
+    0.078702412545681,
+    0.0,
+    -0.9968981742858887
+   ],
+   "role": "ram"
+  },
+  "Drawbar_04_R_rod": {
+   "joint": "aim",
+   "target": "Drawbar_04_R_barrel",
+   "rest_dir": [
+    -0.078702412545681,
+    -0.0,
+    0.9968981742858887
+   ],
+   "role": "ram"
+  },
+  "Cables_04_a": {
+   "joint": "aim",
+   "target": "Cables_04_b",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "hose"
+  },
+  "Cables_04_b": {
+   "joint": "aim",
+   "target": "Cables_04_a",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "hose"
+  },
+  "Pipes_04_a": {
+   "joint": "aim",
+   "target": "Pipes_04_b",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "hose"
+  },
+  "Pipes_04_b": {
+   "joint": "aim",
+   "target": "Pipes_04_a",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "hose"
+  },
+  "Drawbar_05_barrel": {
+   "joint": "aim",
+   "target": "Drawbar_05_rod",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "ram"
+  },
+  "Drawbar_05_rod": {
+   "joint": "aim",
+   "target": "Drawbar_05_barrel",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "ram"
+  },
+  "Cables_05_a": {
+   "joint": "aim",
+   "target": "Cables_05_b",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "hose"
+  },
+  "Cables_05_b": {
+   "joint": "aim",
+   "target": "Cables_05_a",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "hose"
+  },
+  "Pipes_05_a": {
+   "joint": "aim",
+   "target": "Pipes_05_b",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "hose"
+  },
+  "Pipes_05_b": {
+   "joint": "aim",
+   "target": "Pipes_05_a",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "hose"
+  },
+  "Drawbar_06_barrel": {
+   "joint": "aim",
+   "target": "Drawbar_06_rod",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "ram"
+  },
+  "Drawbar_06_rod": {
+   "joint": "aim",
+   "target": "Drawbar_06_barrel",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "ram"
+  },
+  "Cables_06_a": {
+   "joint": "aim",
+   "target": "Cables_06_b",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "hose"
+  },
+  "Cables_06_b": {
+   "joint": "aim",
+   "target": "Cables_06_a",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "hose"
+  },
+  "Pipes_06_a": {
+   "joint": "aim",
+   "target": "Pipes_06_b",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -0.9999999403953552
+   ],
+   "role": "hose"
+  },
+  "Pipes_06_b": {
+   "joint": "aim",
+   "target": "Pipes_06_a",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    0.9999999403953552
+   ],
+   "role": "hose"
+  },
+  "Drawbar_07_barrel": {
+   "joint": "aim",
+   "target": "Drawbar_07_rod",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "ram"
+  },
+  "Drawbar_07_rod": {
+   "joint": "aim",
+   "target": "Drawbar_07_barrel",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "ram"
+  },
+  "Cables_07_a": {
+   "joint": "aim",
+   "target": "Cables_07_b",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "hose"
+  },
+  "Cables_07_b": {
+   "joint": "aim",
+   "target": "Cables_07_a",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "hose"
+  },
+  "Pipes_07_a": {
+   "joint": "aim",
+   "target": "Pipes_07_b",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "hose"
+  },
+  "Pipes_07_b": {
+   "joint": "aim",
+   "target": "Pipes_07_a",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "hose"
+  },
+  "Drawbar_08_barrel": {
+   "joint": "aim",
+   "target": "Drawbar_08_rod",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "ram"
+  },
+  "Drawbar_08_rod": {
+   "joint": "aim",
+   "target": "Drawbar_08_barrel",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "ram"
+  },
+  "Cables_08_a": {
+   "joint": "aim",
+   "target": "Cables_08_b",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "role": "hose"
+  },
+  "Cables_08_b": {
+   "joint": "aim",
+   "target": "Cables_08_a",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "hose"
+  },
+  "Pipes_08_a": {
+   "joint": "aim",
+   "target": "Pipes_08_b",
+   "rest_dir": [
+    0.0,
+    0.0,
+    -0.9999999403953552
+   ],
+   "role": "hose"
+  },
+  "Pipes_08_b": {
+   "joint": "aim",
+   "target": "Pipes_08_a",
+   "rest_dir": [
+    -0.0,
+    -0.0,
+    0.9999999403953552
+   ],
+   "role": "hose"
+  }
+ }
+}

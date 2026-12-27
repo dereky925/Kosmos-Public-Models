@@ -1,0 +1,1684 @@
+{
+ "asset": "launch",
+ "parts": [
+  "launch"
+ ],
+ "triangles": 129860,
+ "tris_by_part": {
+  "launch": 129860
+ },
+ "size_xyz": [
+  5.776,
+  18.47,
+  2.689
+ ],
+ "min": [
+  -2.888,
+  -11.22,
+  0.0
+ ],
+ "max": [
+  2.888,
+  7.25,
+  2.689
+ ],
+ "n_joints": 140,
+ "markers": [
+  "Shield_seat",
+  "Leg_FL_sole",
+  "Leg_FR_sole",
+  "Leg_RL_sole",
+  "Leg_RR_sole"
+ ],
+ "warnings": [],
+ "joints": {
+  "Cradle_lift": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "cradle",
+   "min": -0.5,
+   "max": 0.4,
+   "speed": 0.03
+  },
+  "Cradle_tilt": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "cradle",
+   "min": -16.0,
+   "max": 0.0,
+   "speed": 1.0
+  },
+  "Cradle_roller_L01_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_roller_L02_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_roller_L03_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_roller_L04_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_roller_L05_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_roller_L06_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_roller_L07_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_roller_L08_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_roller_L09_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_roller_L10_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_roller_L11_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_roller_L12_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_roller_R01_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    -0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_roller_R02_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    -0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_roller_R03_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    -0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_roller_R04_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    -0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_roller_R05_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    -0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_roller_R06_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    -0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_roller_R07_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    -0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_roller_R08_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    -0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_roller_R09_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    -0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_roller_R10_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    -0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_roller_R11_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    -0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_roller_R12_spin": {
+   "joint": "continuous",
+   "axis": [
+    0.8191520571708679,
+    -0.5735764503479004,
+    -0.0
+   ],
+   "role": "roller",
+   "mimic": "Cradle_push",
+   "ratio": 674.0679942715566,
+   "offset": 0.0
+  },
+  "Cradle_push": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "thrust",
+   "min": 0.0,
+   "max": 6.0,
+   "speed": 0.05
+  },
+  "Cradle_pinion_L_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "pinion",
+   "mimic": "Cradle_push",
+   "ratio": 458.3662361046586,
+   "offset": 0.0
+  },
+  "Cradle_pinion_R_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "pinion",
+   "mimic": "Cradle_push",
+   "ratio": 458.3662361046586,
+   "offset": 0.0
+  },
+  "Leg_FL_hip": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "leg",
+   "min": -14.0,
+   "max": 10.0,
+   "speed": 4.0
+  },
+  "Leg_FL_knee": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "leg",
+   "min": -9.0,
+   "max": 13.5,
+   "speed": 6.0
+  },
+  "Leg_FL_foot": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "leg",
+   "min": -20.0,
+   "max": 20.0,
+   "speed": 8.0
+  },
+  "Leg_FL_ram_1_barrel": {
+   "joint": "aim",
+   "target": "Leg_FL_ram_1_rod",
+   "rest_dir": [
+    0.0,
+    -0.9957849979400635,
+    -0.09171777218580246
+   ],
+   "role": "ram"
+  },
+  "Leg_FL_ram_1_rod": {
+   "joint": "aim",
+   "target": "Leg_FL_ram_1_barrel",
+   "rest_dir": [
+    -0.0,
+    0.9957849979400635,
+    0.09171777218580246
+   ],
+   "role": "ram"
+  },
+  "Leg_FL_ram_2_barrel": {
+   "joint": "aim",
+   "target": "Leg_FL_ram_2_rod",
+   "rest_dir": [
+    0.0,
+    -0.9957849979400635,
+    -0.09171777218580246
+   ],
+   "role": "ram"
+  },
+  "Leg_FL_ram_2_rod": {
+   "joint": "aim",
+   "target": "Leg_FL_ram_2_barrel",
+   "rest_dir": [
+    -0.0,
+    0.9957849979400635,
+    0.09171777218580246
+   ],
+   "role": "ram"
+  },
+  "Leg_FR_hip": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "leg",
+   "min": -14.0,
+   "max": 10.0,
+   "speed": 4.0
+  },
+  "Leg_FR_knee": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "leg",
+   "min": -9.0,
+   "max": 13.5,
+   "speed": 6.0
+  },
+  "Leg_FR_foot": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "leg",
+   "min": -20.0,
+   "max": 20.0,
+   "speed": 8.0
+  },
+  "Leg_FR_ram_1_barrel": {
+   "joint": "aim",
+   "target": "Leg_FR_ram_1_rod",
+   "rest_dir": [
+    0.0,
+    -0.9957849979400635,
+    -0.09171777218580246
+   ],
+   "role": "ram"
+  },
+  "Leg_FR_ram_1_rod": {
+   "joint": "aim",
+   "target": "Leg_FR_ram_1_barrel",
+   "rest_dir": [
+    -0.0,
+    0.9957849979400635,
+    0.09171777218580246
+   ],
+   "role": "ram"
+  },
+  "Leg_FR_ram_2_barrel": {
+   "joint": "aim",
+   "target": "Leg_FR_ram_2_rod",
+   "rest_dir": [
+    0.0,
+    -0.9957849979400635,
+    -0.09171777218580246
+   ],
+   "role": "ram"
+  },
+  "Leg_FR_ram_2_rod": {
+   "joint": "aim",
+   "target": "Leg_FR_ram_2_barrel",
+   "rest_dir": [
+    -0.0,
+    0.9957849979400635,
+    0.09171777218580246
+   ],
+   "role": "ram"
+  },
+  "Leg_RL_hip": {
+   "joint": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "leg",
+   "min": -14.0,
+   "max": 24.0,
+   "speed": 4.0
+  },
+  "Leg_RL_knee": {
+   "joint": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "leg",
+   "min": -46.0,
+   "max": 13.5,
+   "speed": 6.0
+  },
+  "Leg_RL_foot": {
+   "joint": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "leg",
+   "min": -20.0,
+   "max": 20.0,
+   "speed": 8.0
+  },
+  "Leg_RL_ram_1_barrel": {
+   "joint": "aim",
+   "target": "Leg_RL_ram_1_rod",
+   "rest_dir": [
+    0.0,
+    -0.6336007118225098,
+    0.7736601829528809
+   ],
+   "role": "ram"
+  },
+  "Leg_RL_ram_1_rod": {
+   "joint": "aim",
+   "target": "Leg_RL_ram_1_barrel",
+   "rest_dir": [
+    -0.0,
+    0.6336007118225098,
+    -0.7736601829528809
+   ],
+   "role": "ram"
+  },
+  "Leg_RL_ram_2_barrel": {
+   "joint": "aim",
+   "target": "Leg_RL_ram_2_rod",
+   "rest_dir": [
+    0.0,
+    -0.6336007118225098,
+    0.7736601829528809
+   ],
+   "role": "ram"
+  },
+  "Leg_RL_ram_2_rod": {
+   "joint": "aim",
+   "target": "Leg_RL_ram_2_barrel",
+   "rest_dir": [
+    -0.0,
+    0.6336007118225098,
+    -0.7736601829528809
+   ],
+   "role": "ram"
+  },
+  "Leg_RR_hip": {
+   "joint": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "leg",
+   "min": -14.0,
+   "max": 24.0,
+   "speed": 4.0
+  },
+  "Leg_RR_knee": {
+   "joint": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "leg",
+   "min": -46.0,
+   "max": 13.5,
+   "speed": 6.0
+  },
+  "Leg_RR_foot": {
+   "joint": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "leg",
+   "min": -20.0,
+   "max": 20.0,
+   "speed": 8.0
+  },
+  "Leg_RR_ram_1_barrel": {
+   "joint": "aim",
+   "target": "Leg_RR_ram_1_rod",
+   "rest_dir": [
+    0.0,
+    -0.6336007118225098,
+    0.7736601829528809
+   ],
+   "role": "ram"
+  },
+  "Leg_RR_ram_1_rod": {
+   "joint": "aim",
+   "target": "Leg_RR_ram_1_barrel",
+   "rest_dir": [
+    -0.0,
+    0.6336007118225098,
+    -0.7736601829528809
+   ],
+   "role": "ram"
+  },
+  "Leg_RR_ram_2_barrel": {
+   "joint": "aim",
+   "target": "Leg_RR_ram_2_rod",
+   "rest_dir": [
+    0.0,
+    -0.6336007118225098,
+    0.7736601829528809
+   ],
+   "role": "ram"
+  },
+  "Leg_RR_ram_2_rod": {
+   "joint": "aim",
+   "target": "Leg_RR_ram_2_barrel",
+   "rest_dir": [
+    -0.0,
+    0.6336007118225098,
+    -0.7736601829528809
+   ],
+   "role": "ram"
+  },
+  "Trailer_drive": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "role": "trailer_drive",
+   "min": -40.0,
+   "max": 40.0,
+   "speed": 0.8
+  },
+  "Trailer_deck_lift": {
+   "joint": "prismatic",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "trailer_lift",
+   "min": -0.1,
+   "max": 0.2,
+   "speed": 0.02
+  },
+  "Trailer_steer": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "trailer_steer_input",
+   "min": -60.0,
+   "max": 60.0,
+   "speed": 15.0
+  },
+  "Axle_01_L_steer": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "trailer_steer",
+   "min": -60.0,
+   "max": 60.0,
+   "mimic": "Trailer_steer",
+   "ratio": 1.0,
+   "offset": 0.0
+  },
+  "Axle_01_L_swing": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -14.0,
+   "max": 27.0,
+   "mimic": "Trailer_deck_lift",
+   "ratio": 127.32395447351628,
+   "offset": 0.0
+  },
+  "Axle_01_L_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "Trailer_drive",
+   "ratio": 168.51699856788915,
+   "offset": 0.0
+  },
+  "Axle_01_L_ram_barrel": {
+   "joint": "aim",
+   "target": "Axle_01_L_ram_rod",
+   "rest_dir": [
+    0.0,
+    -0.9424275755882263,
+    -0.3344101905822754
+   ],
+   "role": "ram"
+  },
+  "Axle_01_L_ram_rod": {
+   "joint": "aim",
+   "target": "Axle_01_L_ram_barrel",
+   "rest_dir": [
+    -0.0,
+    0.9424275755882263,
+    0.3344101905822754
+   ],
+   "role": "ram"
+  },
+  "Axle_01_R_steer": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "trailer_steer",
+   "min": -60.0,
+   "max": 60.0,
+   "mimic": "Trailer_steer",
+   "ratio": 1.0,
+   "offset": 0.0
+  },
+  "Axle_01_R_swing": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -14.0,
+   "max": 27.0,
+   "mimic": "Trailer_deck_lift",
+   "ratio": 127.32395447351628,
+   "offset": 0.0
+  },
+  "Axle_01_R_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "Trailer_drive",
+   "ratio": 168.51699856788915,
+   "offset": 0.0
+  },
+  "Axle_01_R_ram_barrel": {
+   "joint": "aim",
+   "target": "Axle_01_R_ram_rod",
+   "rest_dir": [
+    0.0,
+    -0.9424275755882263,
+    -0.3344101905822754
+   ],
+   "role": "ram"
+  },
+  "Axle_01_R_ram_rod": {
+   "joint": "aim",
+   "target": "Axle_01_R_ram_barrel",
+   "rest_dir": [
+    -0.0,
+    0.9424275755882263,
+    0.3344101905822754
+   ],
+   "role": "ram"
+  },
+  "Axle_02_L_steer": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "trailer_steer",
+   "min": -60.0,
+   "max": 60.0,
+   "mimic": "Trailer_steer",
+   "ratio": 0.7142857142857143,
+   "offset": 0.0
+  },
+  "Axle_02_L_swing": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -14.0,
+   "max": 27.0,
+   "mimic": "Trailer_deck_lift",
+   "ratio": 127.32395447351628,
+   "offset": 0.0
+  },
+  "Axle_02_L_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "Trailer_drive",
+   "ratio": 168.51699856788915,
+   "offset": 0.0
+  },
+  "Axle_02_L_ram_barrel": {
+   "joint": "aim",
+   "target": "Axle_02_L_ram_rod",
+   "rest_dir": [
+    0.0,
+    -0.9424280524253845,
+    -0.3344089090824127
+   ],
+   "role": "ram"
+  },
+  "Axle_02_L_ram_rod": {
+   "joint": "aim",
+   "target": "Axle_02_L_ram_barrel",
+   "rest_dir": [
+    -0.0,
+    0.9424280524253845,
+    0.3344089090824127
+   ],
+   "role": "ram"
+  },
+  "Axle_02_R_steer": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "trailer_steer",
+   "min": -60.0,
+   "max": 60.0,
+   "mimic": "Trailer_steer",
+   "ratio": 0.7142857142857143,
+   "offset": 0.0
+  },
+  "Axle_02_R_swing": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -14.0,
+   "max": 27.0,
+   "mimic": "Trailer_deck_lift",
+   "ratio": 127.32395447351628,
+   "offset": 0.0
+  },
+  "Axle_02_R_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "Trailer_drive",
+   "ratio": 168.51699856788915,
+   "offset": 0.0
+  },
+  "Axle_02_R_ram_barrel": {
+   "joint": "aim",
+   "target": "Axle_02_R_ram_rod",
+   "rest_dir": [
+    0.0,
+    -0.9424280524253845,
+    -0.3344089090824127
+   ],
+   "role": "ram"
+  },
+  "Axle_02_R_ram_rod": {
+   "joint": "aim",
+   "target": "Axle_02_R_ram_barrel",
+   "rest_dir": [
+    -0.0,
+    0.9424280524253845,
+    0.3344089090824127
+   ],
+   "role": "ram"
+  },
+  "Axle_03_L_steer": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "trailer_steer",
+   "min": -60.0,
+   "max": 60.0,
+   "mimic": "Trailer_steer",
+   "ratio": 0.42857142857142855,
+   "offset": 0.0
+  },
+  "Axle_03_L_swing": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -14.0,
+   "max": 27.0,
+   "mimic": "Trailer_deck_lift",
+   "ratio": 127.32395447351628,
+   "offset": 0.0
+  },
+  "Axle_03_L_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "Trailer_drive",
+   "ratio": 168.51699856788915,
+   "offset": 0.0
+  },
+  "Axle_03_L_ram_barrel": {
+   "joint": "aim",
+   "target": "Axle_03_L_ram_rod",
+   "rest_dir": [
+    0.0,
+    -0.9424275755882263,
+    -0.3344101905822754
+   ],
+   "role": "ram"
+  },
+  "Axle_03_L_ram_rod": {
+   "joint": "aim",
+   "target": "Axle_03_L_ram_barrel",
+   "rest_dir": [
+    -0.0,
+    0.9424275755882263,
+    0.3344101905822754
+   ],
+   "role": "ram"
+  },
+  "Axle_03_R_steer": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "trailer_steer",
+   "min": -60.0,
+   "max": 60.0,
+   "mimic": "Trailer_steer",
+   "ratio": 0.42857142857142855,
+   "offset": 0.0
+  },
+  "Axle_03_R_swing": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -14.0,
+   "max": 27.0,
+   "mimic": "Trailer_deck_lift",
+   "ratio": 127.32395447351628,
+   "offset": 0.0
+  },
+  "Axle_03_R_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "Trailer_drive",
+   "ratio": 168.51699856788915,
+   "offset": 0.0
+  },
+  "Axle_03_R_ram_barrel": {
+   "joint": "aim",
+   "target": "Axle_03_R_ram_rod",
+   "rest_dir": [
+    0.0,
+    -0.9424275755882263,
+    -0.3344101905822754
+   ],
+   "role": "ram"
+  },
+  "Axle_03_R_ram_rod": {
+   "joint": "aim",
+   "target": "Axle_03_R_ram_barrel",
+   "rest_dir": [
+    -0.0,
+    0.9424275755882263,
+    0.3344101905822754
+   ],
+   "role": "ram"
+  },
+  "Axle_04_L_steer": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "trailer_steer",
+   "min": -60.0,
+   "max": 60.0,
+   "mimic": "Trailer_steer",
+   "ratio": 0.14285714285714285,
+   "offset": 0.0
+  },
+  "Axle_04_L_swing": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -14.0,
+   "max": 27.0,
+   "mimic": "Trailer_deck_lift",
+   "ratio": 127.32395447351628,
+   "offset": 0.0
+  },
+  "Axle_04_L_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "Trailer_drive",
+   "ratio": 168.51699856788915,
+   "offset": 0.0
+  },
+  "Axle_04_L_ram_barrel": {
+   "joint": "aim",
+   "target": "Axle_04_L_ram_rod",
+   "rest_dir": [
+    0.0,
+    -0.9424278140068054,
+    -0.3344098925590515
+   ],
+   "role": "ram"
+  },
+  "Axle_04_L_ram_rod": {
+   "joint": "aim",
+   "target": "Axle_04_L_ram_barrel",
+   "rest_dir": [
+    -0.0,
+    0.9424278140068054,
+    0.3344098925590515
+   ],
+   "role": "ram"
+  },
+  "Axle_04_R_steer": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "trailer_steer",
+   "min": -60.0,
+   "max": 60.0,
+   "mimic": "Trailer_steer",
+   "ratio": 0.14285714285714285,
+   "offset": 0.0
+  },
+  "Axle_04_R_swing": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -14.0,
+   "max": 27.0,
+   "mimic": "Trailer_deck_lift",
+   "ratio": 127.32395447351628,
+   "offset": 0.0
+  },
+  "Axle_04_R_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "Trailer_drive",
+   "ratio": 168.51699856788915,
+   "offset": 0.0
+  },
+  "Axle_04_R_ram_barrel": {
+   "joint": "aim",
+   "target": "Axle_04_R_ram_rod",
+   "rest_dir": [
+    0.0,
+    -0.9424278140068054,
+    -0.3344098925590515
+   ],
+   "role": "ram"
+  },
+  "Axle_04_R_ram_rod": {
+   "joint": "aim",
+   "target": "Axle_04_R_ram_barrel",
+   "rest_dir": [
+    -0.0,
+    0.9424278140068054,
+    0.3344098925590515
+   ],
+   "role": "ram"
+  },
+  "Axle_05_L_steer": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "trailer_steer",
+   "min": -60.0,
+   "max": 60.0,
+   "mimic": "Trailer_steer",
+   "ratio": -0.14285714285714285,
+   "offset": 0.0
+  },
+  "Axle_05_L_swing": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -14.0,
+   "max": 27.0,
+   "mimic": "Trailer_deck_lift",
+   "ratio": 127.32395447351628,
+   "offset": 0.0
+  },
+  "Axle_05_L_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "Trailer_drive",
+   "ratio": 168.51699856788915,
+   "offset": 0.0
+  },
+  "Axle_05_L_ram_barrel": {
+   "joint": "aim",
+   "target": "Axle_05_L_ram_rod",
+   "rest_dir": [
+    0.0,
+    -0.9424278140068054,
+    -0.3344098627567291
+   ],
+   "role": "ram"
+  },
+  "Axle_05_L_ram_rod": {
+   "joint": "aim",
+   "target": "Axle_05_L_ram_barrel",
+   "rest_dir": [
+    -0.0,
+    0.9424278140068054,
+    0.3344098627567291
+   ],
+   "role": "ram"
+  },
+  "Axle_05_R_steer": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "trailer_steer",
+   "min": -60.0,
+   "max": 60.0,
+   "mimic": "Trailer_steer",
+   "ratio": -0.14285714285714285,
+   "offset": 0.0
+  },
+  "Axle_05_R_swing": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -14.0,
+   "max": 27.0,
+   "mimic": "Trailer_deck_lift",
+   "ratio": 127.32395447351628,
+   "offset": 0.0
+  },
+  "Axle_05_R_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "Trailer_drive",
+   "ratio": 168.51699856788915,
+   "offset": 0.0
+  },
+  "Axle_05_R_ram_barrel": {
+   "joint": "aim",
+   "target": "Axle_05_R_ram_rod",
+   "rest_dir": [
+    0.0,
+    -0.9424278140068054,
+    -0.3344098627567291
+   ],
+   "role": "ram"
+  },
+  "Axle_05_R_ram_rod": {
+   "joint": "aim",
+   "target": "Axle_05_R_ram_barrel",
+   "rest_dir": [
+    -0.0,
+    0.9424278140068054,
+    0.3344098627567291
+   ],
+   "role": "ram"
+  },
+  "Axle_06_L_steer": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "trailer_steer",
+   "min": -60.0,
+   "max": 60.0,
+   "mimic": "Trailer_steer",
+   "ratio": -0.42857142857142855,
+   "offset": 0.0
+  },
+  "Axle_06_L_swing": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -14.0,
+   "max": 27.0,
+   "mimic": "Trailer_deck_lift",
+   "ratio": 127.32395447351628,
+   "offset": 0.0
+  },
+  "Axle_06_L_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "Trailer_drive",
+   "ratio": 168.51699856788915,
+   "offset": 0.0
+  },
+  "Axle_06_L_ram_barrel": {
+   "joint": "aim",
+   "target": "Axle_06_L_ram_rod",
+   "rest_dir": [
+    0.0,
+    -0.9424278140068054,
+    -0.3344098925590515
+   ],
+   "role": "ram"
+  },
+  "Axle_06_L_ram_rod": {
+   "joint": "aim",
+   "target": "Axle_06_L_ram_barrel",
+   "rest_dir": [
+    -0.0,
+    0.9424278140068054,
+    0.3344098925590515
+   ],
+   "role": "ram"
+  },
+  "Axle_06_R_steer": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "trailer_steer",
+   "min": -60.0,
+   "max": 60.0,
+   "mimic": "Trailer_steer",
+   "ratio": -0.42857142857142855,
+   "offset": 0.0
+  },
+  "Axle_06_R_swing": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -14.0,
+   "max": 27.0,
+   "mimic": "Trailer_deck_lift",
+   "ratio": 127.32395447351628,
+   "offset": 0.0
+  },
+  "Axle_06_R_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "Trailer_drive",
+   "ratio": 168.51699856788915,
+   "offset": 0.0
+  },
+  "Axle_06_R_ram_barrel": {
+   "joint": "aim",
+   "target": "Axle_06_R_ram_rod",
+   "rest_dir": [
+    0.0,
+    -0.9424278140068054,
+    -0.3344098925590515
+   ],
+   "role": "ram"
+  },
+  "Axle_06_R_ram_rod": {
+   "joint": "aim",
+   "target": "Axle_06_R_ram_barrel",
+   "rest_dir": [
+    -0.0,
+    0.9424278140068054,
+    0.3344098925590515
+   ],
+   "role": "ram"
+  },
+  "Axle_07_L_steer": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "trailer_steer",
+   "min": -60.0,
+   "max": 60.0,
+   "mimic": "Trailer_steer",
+   "ratio": -0.7142857142857143,
+   "offset": 0.0
+  },
+  "Axle_07_L_swing": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -14.0,
+   "max": 27.0,
+   "mimic": "Trailer_deck_lift",
+   "ratio": 127.32395447351628,
+   "offset": 0.0
+  },
+  "Axle_07_L_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "Trailer_drive",
+   "ratio": 168.51699856788915,
+   "offset": 0.0
+  },
+  "Axle_07_L_ram_barrel": {
+   "joint": "aim",
+   "target": "Axle_07_L_ram_rod",
+   "rest_dir": [
+    0.0,
+    -0.9424278736114502,
+    -0.33440956473350525
+   ],
+   "role": "ram"
+  },
+  "Axle_07_L_ram_rod": {
+   "joint": "aim",
+   "target": "Axle_07_L_ram_barrel",
+   "rest_dir": [
+    -0.0,
+    0.9424278736114502,
+    0.33440956473350525
+   ],
+   "role": "ram"
+  },
+  "Axle_07_R_steer": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "trailer_steer",
+   "min": -60.0,
+   "max": 60.0,
+   "mimic": "Trailer_steer",
+   "ratio": -0.7142857142857143,
+   "offset": 0.0
+  },
+  "Axle_07_R_swing": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -14.0,
+   "max": 27.0,
+   "mimic": "Trailer_deck_lift",
+   "ratio": 127.32395447351628,
+   "offset": 0.0
+  },
+  "Axle_07_R_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "Trailer_drive",
+   "ratio": 168.51699856788915,
+   "offset": 0.0
+  },
+  "Axle_07_R_ram_barrel": {
+   "joint": "aim",
+   "target": "Axle_07_R_ram_rod",
+   "rest_dir": [
+    0.0,
+    -0.9424278736114502,
+    -0.33440956473350525
+   ],
+   "role": "ram"
+  },
+  "Axle_07_R_ram_rod": {
+   "joint": "aim",
+   "target": "Axle_07_R_ram_barrel",
+   "rest_dir": [
+    -0.0,
+    0.9424278736114502,
+    0.33440956473350525
+   ],
+   "role": "ram"
+  },
+  "Axle_08_L_steer": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "trailer_steer",
+   "min": -60.0,
+   "max": 60.0,
+   "mimic": "Trailer_steer",
+   "ratio": -1.0,
+   "offset": 0.0
+  },
+  "Axle_08_L_swing": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -14.0,
+   "max": 27.0,
+   "mimic": "Trailer_deck_lift",
+   "ratio": 127.32395447351628,
+   "offset": 0.0
+  },
+  "Axle_08_L_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "Trailer_drive",
+   "ratio": 168.51699856788915,
+   "offset": 0.0
+  },
+  "Axle_08_L_ram_barrel": {
+   "joint": "aim",
+   "target": "Axle_08_L_ram_rod",
+   "rest_dir": [
+    0.0,
+    -0.9424280524253845,
+    -0.3344089090824127
+   ],
+   "role": "ram"
+  },
+  "Axle_08_L_ram_rod": {
+   "joint": "aim",
+   "target": "Axle_08_L_ram_barrel",
+   "rest_dir": [
+    -0.0,
+    0.9424280524253845,
+    0.3344089090824127
+   ],
+   "role": "ram"
+  },
+  "Axle_08_R_steer": {
+   "joint": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "trailer_steer",
+   "min": -60.0,
+   "max": 60.0,
+   "mimic": "Trailer_steer",
+   "ratio": -1.0,
+   "offset": 0.0
+  },
+  "Axle_08_R_swing": {
+   "joint": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "role": "suspension",
+   "min": -14.0,
+   "max": 27.0,
+   "mimic": "Trailer_deck_lift",
+   "ratio": 127.32395447351628,
+   "offset": 0.0
+  },
+  "Axle_08_R_spin": {
+   "joint": "continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "role": "wheel",
+   "mimic": "Trailer_drive",
+   "ratio": 168.51699856788915,
+   "offset": 0.0
+  },
+  "Axle_08_R_ram_barrel": {
+   "joint": "aim",
+   "target": "Axle_08_R_ram_rod",
+   "rest_dir": [
+    0.0,
+    -0.9424280524253845,
+    -0.3344089090824127
+   ],
+   "role": "ram"
+  },
+  "Axle_08_R_ram_rod": {
+   "joint": "aim",
+   "target": "Axle_08_R_ram_barrel",
+   "rest_dir": [
+    -0.0,
+    0.9424280524253845,
+    0.3344089090824127
+   ],
+   "role": "ram"
+  }
+ }
+}

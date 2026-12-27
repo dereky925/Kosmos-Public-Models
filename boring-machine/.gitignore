@@ -1,0 +1,8 @@
+.godot/
+.DS_Store
+__pycache__/
+/build/
+/renders/
+# unpacked from the GLBs when Godot imports them
+/godot/assets/*.jpg
+/godot/assets/*.jpg.import

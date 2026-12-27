@@ -1,0 +1,36 @@
+{
+ "asset": "ring",
+ "parts": [
+  "ring"
+ ],
+ "triangles": 17807,
+ "tris_by_part": {
+  "ring": 17807
+ },
+ "size_xyz": [
+  4.06,
+  1.619,
+  4.06
+ ],
+ "min": [
+  -2.03,
+  0.001,
+  -2.03
+ ],
+ "max": [
+  2.03,
+  1.62,
+  2.03
+ ],
+ "n_joints": 0,
+ "markers": [
+  "Segment_01",
+  "Segment_02",
+  "Segment_03",
+  "Segment_04",
+  "Segment_05",
+  "Segment_06"
+ ],
+ "warnings": [],
+ "joints": {}
+}
